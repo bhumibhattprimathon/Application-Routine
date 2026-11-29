@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Associate Full Stack Engineer role at Wadhwani AI, drawn by the chance to build full-stack systems for real-world impact.
+
+I bring 1.5 years of full-stack engineering: Node.js and Express REST APIs on the backend, React on the front-end, and SQL and MongoDB for data. I work daily with Git, Docker and CI/CD pipelines and write tests with JUnit and Mockito — matching your emphasis on clean, tested, deployable code. My certified Distributed Payment Gateway project shows my ability to design scalable, fault-tolerant services end to end, and my research paper on Generative AI reflects genuine interest in applied AI.
+
+I am comfortable picking up Python with FastAPI or Flask to complement my JavaScript backend experience. As a fully-remote-ready immediate joiner and fast learner, I am ready to contribute to Wadhwani AI's mission from day one.
+
+Best regards,
+Bhumi Bhatt

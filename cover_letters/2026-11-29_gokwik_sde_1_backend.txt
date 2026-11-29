@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am writing to apply for the Software Development Engineer I (Backend) position at GoKwik, a role that fits my Node.js and REST API experience precisely.
+
+At Primathon I engineer backend syncing automation and custom admin APIs, and during my Paytm internship I optimized microservices powering real-time QR-code transaction notifications. I design and implement REST APIs in Node.js and Express, tune SQL and relational queries, and have hands-on experience with Redis caching and Kafka queuing — the exact backend concerns of caching, queuing and database optimisation your team values. I am comfortable pairing with AI-assisted development tools to ship faster.
+
+My certified Distributed Payment Gateway project (30 REST APIs, four services) demonstrates the scalable, high-throughput backend design GoKwik's commerce stack demands. As a 0-notice immediate joiner and quick learner, I can start contributing to your backend roadmap right away.
+
+Best regards,
+Bhumi Bhatt

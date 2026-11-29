@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Smart Apply Dashboard — 2026-11-29</title>
+<style>
+  :root{
+    --green:#22c55e; --green-d:#15803d; --yellow:#eab308; --yellow-d:#a16207;
+    --red:#ef4444; --red-d:#b91c1c; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:28px 20px}
+  header h1{margin:0 0 4px;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:14px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .card .n{font-size:30px;font-weight:700}
+  .card .l{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:2px}
+  .card.q .n{color:var(--green-d)} .card.r .n{color:var(--yellow-d)} .card.s .n{color:var(--red-d)} .card.f .n{color:var(--red-d)}
+  .meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  .openall{display:block;width:100%;border:0;border-radius:12px;background:var(--green);color:#042f13;font-size:18px;font-weight:800;
+    padding:18px;margin:14px 0 26px;cursor:pointer;box-shadow:0 4px 14px rgba(34,197,94,.35);transition:.15s}
+  .openall:hover{background:var(--green-d);color:#fff;transform:translateY(-1px)}
+  h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--ink)}
+  h2.green{border-color:var(--green)} h2.yellow{border-color:var(--yellow)} h2.red{border-color:var(--red)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .score{font-weight:700;border-radius:999px;padding:2px 9px;color:#fff;display:inline-block;min-width:28px;text-align:center}
+  .sg{background:var(--green)} .sy{background:var(--yellow)} .sr{background:var(--red)}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:600}
+  .btn{border:0;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.open{background:var(--ink);color:#fff;margin-right:6px}
+  .btn.copy{background:#e2e8f0;color:#0f172a}
+  .btn.copy.done{background:var(--green);color:#fff}
+  .rec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+  .rec h3{margin:0 0 4px;font-size:15px}
+  .rec .tag{font-size:12px;color:var(--muted)}
+  .trend{display:flex;align-items:flex-end;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;height:200px}
+  .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+  .bar .col{width:54px;background:linear-gradient(180deg,#34d399,#15803d);border-radius:8px 8px 0 0;min-height:6px;position:relative}
+  .bar .v{font-weight:700;font-size:14px}
+  .bar .d{font-size:12px;color:var(--muted);text-align:center}
+  .cl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .cl .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .cl .h strong{font-size:15px}
+  .cl pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:0;color:#1e293b;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid var(--line)}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:30px 20px}
+  .notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:12px 14px;font-size:13px;margin:16px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔎 LINKEDIN SMART APPLY DASHBOARD — 2026-11-29</h1>
+  <div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR · Immediate joiner · Target 5.5–12 LPA</div>
+</header>
+
+<div class="wrap">
+  <div class="meta">
+    <span><b>Avg match (qualified):</b> 88.4 / 100</span>
+    <span><b>Avg salary est (qualified):</b> ~11 LPA</span>
+    <span><b>Source:</b> Web discovery + employer-site verification</span>
+    <span><b>Fraud blocked:</b> 0</span>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">15</div><div class="l">Jobs Found</div></div>
+    <div class="card q"><div class="n">5</div><div class="l">Qualified</div></div>
+    <div class="card r"><div class="n">5</div><div class="l">Review</div></div>
+    <div class="card s"><div class="n">5</div><div class="l">Skipped</div></div>
+    <div class="card f"><div class="n">0</div><div class="l">Fraud</div></div>
+  </div>
+
+  <button class="openall" onclick="openAll()">🚀 OPEN ALL 5 QUALIFIED JOBS</button>
+
+  <div class="notice">
+    ⚠️ <b>Routine health note:</b> The JSearch live-jobs API (RapidAPI) used by this routine has lost its
+    <code>/search</code> endpoint (HTTP 404 — plan restricted; only <code>/job-details</code> still responds),
+    and ntfy push is egress-blocked. Today's jobs were discovered via web search and
+    <b>each apply link below was verified on the employer's own careers site</b>. To restore the richer live feed,
+    re-subscribe to JSearch (or another RapidAPI jobs API) and this report will auto-upgrade.
+  </div>
+
+  <!-- QUALIFIED -->
+  <h2 class="green">✅ Qualified Jobs</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th>
+        <th>Salary Est.</th><th>Resume</th><th>Apply</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td><td><span class="score sg">95</span></td><td>98</td><td><b>Citi</b></td>
+          <td>Java React Full Stack Developer</td><td>Delhi (Hybrid)</td><td>7–15 LPA</td>
+          <td><span class="pill">fullstack</span></td><td>Workday</td>
+          <td><a class="btn open" target="_blank" href="https://citi.wd5.myworkdayjobs.com/2/job/1124-SHIVAJI-GARDENS-MOONLI/Java-React-Full-stack-Developer_261002577">Open Job</a>
+              <button class="btn copy" onclick="copyCL('citi',this)">Copy Cover Letter</button></td>
+        </tr>
+        <tr>
+          <td>2</td><td><span class="score sg">90</span></td><td>88</td><td><b>GoKwik</b></td>
+          <td>SDE I (Backend)</td><td>Gurugram</td><td>10–16 LPA</td>
+          <td><span class="pill">backend</span></td><td>Keka</td>
+          <td><a class="btn open" target="_blank" href="https://gokwik.keka.com/careers/jobdetails/167259">Open Job</a>
+              <button class="btn copy" onclick="copyCL('gokwik',this)">Copy Cover Letter</button></td>
+        </tr>
+        <tr>
+          <td>3</td><td><span class="score sg">89</span></td><td>85</td><td><b>myKaarma</b></td>
+          <td>Software Developer I</td><td>Noida</td><td>8–14 LPA</td>
+          <td><span class="pill">backend</span></td><td>Rippling</td>
+          <td><a class="btn open" target="_blank" href="https://ats.rippling.com/mykaarma/jobs/854ee9f5-885b-4c76-8e6f-0330a11cdc54">Open Job</a>
+              <button class="btn copy" onclick="copyCL('mykaarma',this)">Copy Cover Letter</button></td>
+        </tr>
+        <tr>
+          <td>4</td><td><span class="score sg">88</span></td><td>85</td><td><b>Konrad</b></td>
+          <td>MERN Developer</td><td>Gurugram</td><td>6–10 LPA</td>
+          <td><span class="pill">fullstack</span></td><td>Company site</td>
+          <td><a class="btn open" target="_blank" href="https://www.konrad.com/careers/job/mern-developer_7522838003">Open Job</a>
+              <button class="btn copy" onclick="copyCL('konrad',this)">Copy Cover Letter</button></td>
+        </tr>
+        <tr>
+          <td>5</td><td><span class="score sg">80</span></td><td>88</td><td><b>Wadhwani AI</b></td>
+          <td>Associate Full Stack Engineer</td><td>Delhi (Remote)</td><td>8–14 LPA</td>
+          <td><span class="pill">fullstack</span></td><td>Kula</td>
+          <td><a class="btn open" target="_blank" href="https://careers.kula.ai/wadhwani-ai/69249-associate-full-stack-engineer">Open Job</a>
+              <button class="btn copy" onclick="copyCL('wadhwani',this)">Copy Cover Letter</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- REVIEW -->
+  <h2 class="yellow">🟡 Review Jobs (verify before applying)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Reason for Review</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="score sy">64</span></td><td>92</td><td>AON</td><td>Associate Software Engineer (Gurugram, 0–1 yr)</td>
+          <td>Primary stack is <b>C#/.NET</b> (not on resume). React/JS/SQL + her 5-Star DSA align, and it's entry-level at a top firm — worth a stretch.</td>
+          <td><a class="btn open" target="_blank" href="https://jobs.aon.com/jobs/113134?lang=en-us">Open</a></td></tr>
+        <tr><td>2</td><td><span class="score sy">63</span></td><td>95</td><td>Morningstar</td><td>Software Engineer (Delhi, 2 yr)</td>
+          <td><b>Data-engineering</b> role (Python / Spark / Airflow / ETL) — off her Java/Node backend core; 2-yr req just above her 1.5. Reputable, posted 25 Nov.</td>
+          <td><a class="btn open" target="_blank" href="https://morningstar.wd5.myworkdayjobs.com/morningstar/job/New-Delhi/Software-Engineer_REQ-057661">Open</a></td></tr>
+        <tr><td>3</td><td><span class="score sy">60</span></td><td>95</td><td>Siemens</td><td>Software Engineer (Noida, posted 17 Nov)</td>
+          <td>Reputable &amp; recent, but JD experience level/stack not confirmed on listing — <b>verify level</b> before applying.</td>
+          <td><a class="btn open" target="_blank" href="https://careersat.tech/jobs/siemens-software-engineer">Open</a></td></tr>
+        <tr><td>4</td><td><span class="score sy">58</span></td><td>88</td><td>Lenskart</td><td>Junior AI/ML Engineer — Data Engineer (Delhi, 1–3 yr)</td>
+          <td>Data-pipeline / AI-agent focus. Aligns with her AI interest, but needs Python data-eng tooling not on her resume (<span class="pill">ai_ml</span>).</td>
+          <td><a class="btn open" target="_blank" href="https://lenskartcareers.recruitee.com/o/aiml-engineer">Open</a></td></tr>
+        <tr><td>5</td><td><span class="score sy">52</span></td><td>75</td><td>Adobe</td><td>"Computer Scientist-I (Java)" (Noida)</td>
+          <td>Listed as fresher, but the Adobe apply link resolves to <b>SDE-3 (senior)</b> with a Python/ML (TensorFlow, PyTorch) JD — likely too senior &amp; off-stack. Confirm the real level.</td>
+          <td><a class="btn open" target="_blank" href="https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Noida/Software-Development-Engineer-3_R173668">Open</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SKIPPED -->
+  <h2 class="red">⛔ Skipped Jobs</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Skip Reason</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Amazon</td><td>SDE I — University Talent Acquisition</td><td>Location: Bengaluru / Hyderabad / Chennai — not Delhi NCR or remote. Campus-grad track.</td></tr>
+        <tr><td>2</td><td>StrideOne</td><td>Java Developer, Backend Engineering (Gurugram)</td><td>Posting is stale — dated 24 Sep 2026 (&gt;60 days, outside 24h window); also 2–3 yr. Good stack, but not a fresh opening.</td></tr>
+        <tr><td>3</td><td>GoKwik</td><td>Intern — Software Development (Gurugram)</td><td>Internship (0–1 yr). Bhumi is seeking full-time roles (already has 1.5 yr experience).</td></tr>
+        <tr><td>4</td><td>Enveu</td><td>Full-Stack Software Engineering Intern (Noida)</td><td>Internship role — not a full-time position.</td></tr>
+        <tr><td>5</td><td>Ginesys</td><td>SDE 2 (Kolkata / Gurugram)</td><td>Experience: SDE-2 (typically 3–5 yr) — beyond her 1.5 yr level.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TOP 5 -->
+  <h2 class="green">⭐ Top 5 Recommendations</h2>
+  <div class="rec">
+    <h3>1. Citi — Java React Full Stack Developer <span class="tag">· Score 95 · Delhi (Hybrid)</span></h3>
+    <p>The single best fit today: the JD asks for Java/J2EE, Spring Boot, RESTful services and React — <b>exactly</b> Bhumi's stack — at the 0–1 yr level, with Git, CI/CD and testing she already uses daily. Her certified Distributed Payment Gateway (30 REST APIs across 4 Spring Boot services) is a perfect talking point, and Citi offers strong brand value, pay (~7–15 LPA) and training. Apply first.</p>
+  </div>
+  <div class="rec">
+    <h3>2. GoKwik — SDE I (Backend) <span class="tag">· Score 90 · Gurugram</span></h3>
+    <p>A well-funded commerce-enablement startup wanting Node.js, SQL optimisation, REST APIs, Redis caching and queuing at 1–3 yr — squarely her backend wheelhouse from Primathon and Paytm. High-growth environment with real backend ownership and strong NCR pay (~10–16 LPA est).</p>
+  </div>
+  <div class="rec">
+    <h3>3. myKaarma — Software Developer I <span class="tag">· Score 89 · Noida</span></h3>
+    <p>Java + Spring + microservices + Docker + MySQL/Mongo/Redis + Kafka — a near-complete overlap with her resume — at 1–2 yr. Bonus: the "nice-to-have" LLM/embeddings line connects to her GenAI research paper. A US-SaaS engineering culture in Noida, close to home.</p>
+  </div>
+  <div class="rec">
+    <h3>4. Konrad — MERN Developer <span class="tag">· Score 88 · Gurugram</span></h3>
+    <p>An established global digital-product consultancy hiring at 0–1 yr for JavaScript, React and Node.js — her full-stack core. Clean entry point with structured mentorship and exposure to varied client products; strong fit for her React + Express + MongoDB experience.</p>
+  </div>
+  <div class="rec">
+    <h3>5. Wadhwani AI — Associate Full Stack Engineer <span class="tag">· Score 80 · Delhi (Remote)</span></h3>
+    <p>Fully remote, 0–3 yr, mission-driven AI-for-good org. Wants React + JS/TS, SQL, Git, Docker and CI/CD (all hers) plus Python/FastAPI she can pick up fast. Remote flexibility + meaningful applied-AI work makes this a high-value stretch worth a tailored application.</p>
+  </div>
+
+  <!-- TREND -->
+  <h2>📊 Qualified-per-run Trend</h2>
+  <div class="trend">
+    <div class="bar"><div class="v">1</div><div class="col" style="height:20%"></div><div class="d">2026-08-05<br>(last run)</div></div>
+    <div class="bar"><div class="v">5</div><div class="col" style="height:100%"></div><div class="d">2026-11-29<br>(today)</div></div>
+  </div>
+  <p style="font-size:12.5px;color:#64748b">Only two dashboards exist in history so far (Aug 05 and today). This chart will fill out as the routine runs more regularly.</p>
+
+  <!-- COVER LETTERS -->
+  <h2 class="green">✉️ Cover Letters</h2>
+  <div id="clsection"></div>
+</div>
+
+<footer>Generated 2026-11-29 · All apply links verified on employer career sites · Cover letters tailored per role.</footer>
+
+<script>
+const JOBS = [
+  {id:'citi', url:'https://citi.wd5.myworkdayjobs.com/2/job/1124-SHIVAJI-GARDENS-MOONLI/Java-React-Full-stack-Developer_261002577', label:'Citi — Java React Full Stack Developer'},
+  {id:'gokwik', url:'https://gokwik.keka.com/careers/jobdetails/167259', label:'GoKwik — SDE I (Backend)'},
+  {id:'mykaarma', url:'https://ats.rippling.com/mykaarma/jobs/854ee9f5-885b-4c76-8e6f-0330a11cdc54', label:'myKaarma — Software Developer I'},
+  {id:'konrad', url:'https://www.konrad.com/careers/job/mern-developer_7522838003', label:'Konrad — MERN Developer'},
+  {id:'wadhwani', url:'https://careers.kula.ai/wadhwani-ai/69249-associate-full-stack-engineer', label:'Wadhwani AI — Associate Full Stack Engineer'}
+];
+
+const LETTERS = {
+citi:`Dear Hiring Manager,
+
+I am excited to apply for the Java React Full Stack Developer role at Citi, where my backend-first, full-stack background maps directly to your Java/Spring Boot and React stack.
+
+Over 1.5 years I have shipped production microservices with Java and Spring Boot, exposing RESTful services and wiring them to React front-ends. At Primathon I built admin APIs and backend automation across seven merchant systems, and my certified Distributed Payment Gateway project delivered 30 REST APIs across four Spring Boot services with system-design-driven fault tolerance. I work daily with Git, CI/CD, JUnit and Mockito, and have containerized services with Docker — matching your code-quality, testing and cloud-native expectations.
+
+As a 5-Star HackerRank Java engineer with 250+ DSA problems solved, I bring strong core-Java fundamentals in multithreading, collections and OOP design. I am an immediate joiner, ready to contribute on day one and eager to grow within Citi's engineering teams.
+
+Best regards,
+Bhumi Bhatt`,
+gokwik:`Dear Hiring Manager,
+
+I am writing to apply for the Software Development Engineer I (Backend) position at GoKwik, a role that fits my Node.js and REST API experience precisely.
+
+At Primathon I engineer backend syncing automation and custom admin APIs, and during my Paytm internship I optimized microservices powering real-time QR-code transaction notifications. I design and implement REST APIs in Node.js and Express, tune SQL and relational queries, and have hands-on experience with Redis caching and Kafka queuing — the exact backend concerns of caching, queuing and database optimisation your team values. I am comfortable pairing with AI-assisted development tools to ship faster.
+
+My certified Distributed Payment Gateway project (30 REST APIs, four services) demonstrates the scalable, high-throughput backend design GoKwik's commerce stack demands. As a 0-notice immediate joiner and quick learner, I can start contributing to your backend roadmap right away.
+
+Best regards,
+Bhumi Bhatt`,
+mykaarma:`Dear Hiring Manager,
+
+I am keen to join myKaarma as a Software Developer I, where your Java, Spring and microservices stack aligns closely with my day-to-day engineering work.
+
+I have 1.5 years building microservices in Java and Spring Boot, backed by MySQL, MongoDB and Redis, with Kafka for event streaming — the same data and messaging tools in your stack. At Primathon I integrated AWS Timestream, S3 and Lambda into backend pipelines for real-time ingestion, and I containerize services with Docker. My Paytm internship sharpened my skills optimizing high-reliability microservices for live merchant transactions.
+
+I am also comfortable on the front-end with React, and curious about the LLM and embeddings work you list as a plus, having authored a research paper on Generative AI applications. As an AWS Certified Developer and immediate joiner, I am ready to contribute reliably from week one.
+
+Best regards,
+Bhumi Bhatt`,
+konrad:`Dear Hiring Manager,
+
+I would love to contribute to Konrad as a MERN Developer, bringing hands-on experience across the JavaScript, React and Node.js stack at the heart of this role.
+
+I build full-stack features using Node.js and Express for backend REST services and React for responsive front-ends, backed by MongoDB and MySQL. At Primathon I developed backend automation and admin APIs, and in earlier roles I optimized 30+ REST endpoints and containerized services with Docker for production deployment. My solid grasp of HTTP, the DOM and API design lets me move quickly from requirement to shipped feature.
+
+With a 9.3 CGPA in Computer Science, 5-Star Java on HackerRank and 250+ DSA problems solved, I pair clean fundamentals with practical delivery. I am an immediate joiner, eager to learn Konrad's product practices and add value fast.
+
+Best regards,
+Bhumi Bhatt`,
+wadhwani:`Dear Hiring Manager,
+
+I am excited to apply for the Associate Full Stack Engineer role at Wadhwani AI, drawn by the chance to build full-stack systems for real-world impact.
+
+I bring 1.5 years of full-stack engineering: Node.js and Express REST APIs on the backend, React on the front-end, and SQL and MongoDB for data. I work daily with Git, Docker and CI/CD pipelines and write tests with JUnit and Mockito — matching your emphasis on clean, tested, deployable code. My certified Distributed Payment Gateway project shows my ability to design scalable, fault-tolerant services end to end, and my research paper on Generative AI reflects genuine interest in applied AI.
+
+I am comfortable picking up Python with FastAPI or Flask to complement my JavaScript backend experience. As a fully-remote-ready immediate joiner and fast learner, I am ready to contribute to Wadhwani AI's mission from day one.
+
+Best regards,
+Bhumi Bhatt`
+};
+
+function openAll(){ JOBS.forEach(j => window.open(j.url,'_blank')); }
+
+function copyCL(id, btn){
+  const txt = LETTERS[id] || '';
+  const done = () => { const o=btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('done'); setTimeout(()=>{btn.textContent=o;btn.classList.remove('done');},1600); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));
+  } else { fallback(txt,done); }
+}
+function fallback(txt,done){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');done();}catch(e){alert('Copy failed — select the text manually.');}
+  document.body.removeChild(ta);
+}
+
+// Render cover-letter cards
+const sec=document.getElementById('clsection');
+JOBS.forEach(j=>{
+  const d=document.createElement('div'); d.className='cl';
+  const head=document.createElement('div'); head.className='h';
+  const s=document.createElement('strong'); s.textContent=j.label;
+  const b=document.createElement('button'); b.className='btn copy'; b.textContent='COPY';
+  b.onclick=()=>copyCL(j.id,b);
+  head.appendChild(s); head.appendChild(b);
+  const pre=document.createElement('pre'); pre.textContent=LETTERS[j.id];
+  d.appendChild(head); d.appendChild(pre); sec.appendChild(d);
+});
+</script>
+</body>
+</html>

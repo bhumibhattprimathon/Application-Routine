@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Java React Full Stack Developer role at Citi, where my backend-first, full-stack background maps directly to your Java/Spring Boot and React stack.
+
+Over 1.5 years I have shipped production microservices with Java and Spring Boot, exposing RESTful services and wiring them to React front-ends. At Primathon I built admin APIs and backend automation across seven merchant systems, and my certified Distributed Payment Gateway project delivered 30 REST APIs across four Spring Boot services with system-design-driven fault tolerance. I work daily with Git, CI/CD, JUnit and Mockito, and have containerized services with Docker — matching your code-quality, testing and cloud-native expectations.
+
+As a 5-Star HackerRank Java engineer with 250+ DSA problems solved, I bring strong core-Java fundamentals in multithreading, collections and OOP design. I am an immediate joiner, ready to contribute on day one and eager to grow within Citi's engineering teams.
+
+Best regards,
+Bhumi Bhatt

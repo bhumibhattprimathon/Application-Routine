@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I would love to contribute to Konrad as a MERN Developer, bringing hands-on experience across the JavaScript, React and Node.js stack at the heart of this role.
+
+I build full-stack features using Node.js and Express for backend REST services and React for responsive front-ends, backed by MongoDB and MySQL. At Primathon I developed backend automation and admin APIs, and in earlier roles I optimized 30+ REST endpoints and containerized services with Docker for production deployment. My solid grasp of HTTP, the DOM and API design lets me move quickly from requirement to shipped feature.
+
+With a 9.3 CGPA in Computer Science, 5-Star Java on HackerRank and 250+ DSA problems solved, I pair clean fundamentals with practical delivery. I am an immediate joiner, eager to learn Konrad's product practices and add value fast.
+
+Best regards,
+Bhumi Bhatt

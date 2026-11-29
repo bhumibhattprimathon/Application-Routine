@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am keen to join myKaarma as a Software Developer I, where your Java, Spring and microservices stack aligns closely with my day-to-day engineering work.
+
+I have 1.5 years building microservices in Java and Spring Boot, backed by MySQL, MongoDB and Redis, with Kafka for event streaming — the same data and messaging tools in your stack. At Primathon I integrated AWS Timestream, S3 and Lambda into backend pipelines for real-time ingestion, and I containerize services with Docker. My Paytm internship sharpened my skills optimizing high-reliability microservices for live merchant transactions.
+
+I am also comfortable on the front-end with React, and curious about the LLM and embeddings work you list as a plus, having authored a research paper on Generative AI applications. As an AWS Certified Developer and immediate joiner, I am ready to contribute reliably from week one.
+
+Best regards,
+Bhumi Bhatt
