@@ -1,0 +1,13 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the Backend Developer role at WorldRef Technologies in Noida, where building scalable services for a global B2B industrial-trade platform is exactly the kind of backend problem I want to work on.
+
+In my current role at Primathon I engineer Java and Spring Boot admin APIs and backend syncing automation across seven merchant systems, and earlier I built and optimized 30+ REST API endpoints with MySQL during microservice work at Paytm and CodeAlpha. My Distributed Payment Gateway project — 30 REST APIs across four Spring Boot services designed for fault tolerance — maps directly to the reliable backend services this role calls for, and my 5-Star Gold Java rating on HackerRank (250+ DSA problems solved) reflects the fundamentals I bring to API and data-layer work.
+
+As an immediate joiner with a zero-day notice period, I can start contributing to your Spring Boot services right away and ramp quickly on your codebase.
+
+Best regards,
+Bhumi Bhatt
+
+---
+NOTE (auto-generated 2026-11-30): This posting was last seen dated 22 Apr 2026 on cutshort.io. The live job API was unavailable this run, so freshness could not be confirmed — verify the role is still open before applying.

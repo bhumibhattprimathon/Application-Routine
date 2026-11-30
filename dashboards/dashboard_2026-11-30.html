@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-11-30</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header{background:#0b1220;color:#fff;padding:28px 20px}
+  header .wrap{max-width:1100px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:1.5rem;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:.9rem}
+  .main{max-width:1100px;margin:0 auto;padding:20px}
+  .banner{background:#fef2f2;border:1px solid var(--red);border-left:6px solid var(--red);border-radius:10px;padding:16px 18px;margin:18px 0}
+  .banner h2{margin:0 0 6px;color:#991b1b;font-size:1.05rem}
+  .banner p{margin:4px 0;color:#7f1d1d;font-size:.92rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:1.9rem;font-weight:700}
+  .card .l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .card.down .n{color:var(--red);font-size:1.15rem}
+  .btnbar{margin:18px 0}
+  .openall{display:inline-block;background:var(--yellow);color:#422006;border:none;border-radius:12px;padding:16px 24px;font-size:1.05rem;font-weight:700;cursor:pointer}
+  .openall.disabled{background:#cbd5e1;color:#475569;cursor:not-allowed}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:6px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+  section h2{margin:0 0 4px;font-size:1.15rem}
+  section .desc{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+  .tag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .tag.g{background:var(--green)} .tag.y{background:var(--yellow)} .tag.r{background:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .score{font-weight:700}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600}
+  .pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef9c3;color:#854d0e}.pill.r{background:#fee2e2;color:#991b1b}
+  .lnk{display:inline-block;background:#1e293b;color:#fff;text-decoration:none;padding:5px 10px;border-radius:7px;font-size:.78rem}
+  .copy{background:#e2e8f0;border:none;border-radius:7px;padding:5px 10px;font-size:.78rem;cursor:pointer;font-weight:600}
+  .empty{padding:18px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed var(--line);border-radius:10px}
+  .rec{border-left:4px solid var(--green);padding:10px 14px;margin:10px 0;background:#f8fafc;border-radius:0 8px 8px 0}
+  .rec h3{margin:0 0 4px;font-size:.98rem}
+  .rec p{margin:0;font-size:.88rem;color:#334155}
+  .trend{display:flex;align-items:flex-end;gap:24px;height:160px;padding:10px 4px;border-bottom:2px solid var(--line)}
+  .bar{width:70px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+  .bar .fill{width:100%;background:var(--green);border-radius:6px 6px 0 0;min-height:4px}
+  .bar .cap{font-size:.74rem;color:var(--muted);margin-top:6px;text-align:center}
+  .cl{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:#f8fafc}
+  .cl .clh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+  .cl pre{white-space:pre-wrap;font-family:inherit;font-size:.86rem;margin:0;color:#1e293b}
+  .fix{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px 16px}
+  .fix code{background:#dbeafe;padding:1px 5px;border-radius:4px;font-size:.82rem}
+  footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:.8rem}
+  @media(max-width:600px){ table{font-size:.8rem} th:nth-child(6),td:nth-child(6){display:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-11-30</h1>
+    <div class="sub">Bhumi Bhatt · Backend / Full-Stack · Delhi NCR · Immediate joiner · Target 5.5–12 LPA</div>
+  </div>
+</header>
+
+<div class="main">
+
+  <div class="banner">
+    <h2>⚠️ Live job data source is DOWN — today's run is degraded</h2>
+    <p><strong>JSearch (RapidAPI)</strong>, the API that supplies same-day &lt;24h LinkedIn postings, returned <strong>HTTP 404 "Endpoint does not exist"</strong> — the RapidAPI subscription has lapsed. The key is valid but no longer attached to JSearch.</p>
+    <p>Fallbacks were also unavailable: WebSearch returns only stale aggregator pages, LinkedIn's guest endpoint is bot-blocked (429), and foundit.in is 403. <strong>No verified jobs posted in the last 24h could be obtained.</strong></p>
+    <p>The leads below are <strong>real postings</strong> found on cutshort.io, but their dates are weeks-to-months old and <strong>could not be confirmed as currently open</strong>. No listings were fabricated.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">8</div><div class="l">Leads Evaluated</div></div>
+    <div class="card"><div class="n" style="color:var(--green)">0</div><div class="l">Fresh / Qualified</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">2</div><div class="l">Review</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">6</div><div class="l">Skipped</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Fraud Detected</div></div>
+    <div class="card down"><div class="n">API DOWN</div><div class="l">Data Source</div></div>
+  </div>
+  <p class="hint">Avg match score (review leads): <strong>73</strong> · Avg listed salary (review leads): <strong>~4.5 LPA</strong> · Verified &lt;24h postings today: <strong>0</strong></p>
+
+  <div class="btnbar">
+    <button id="openAllBtn" class="openall" onclick="openAll()">OPEN 2 REVIEW LEADS (verify each is still open) ↗</button>
+    <div class="hint">There are <strong>no qualified “apply now” jobs</strong> today because no fresh verified postings were available. This button opens the 2 best real leads so you can check whether they're still live.</div>
+  </div>
+
+  <section>
+    <h2><span class="tag g"></span>Qualified — Ready to Apply</h2>
+    <p class="desc">Fresh (&lt;24h), trusted, strong-match jobs.</p>
+    <div class="empty">No qualified jobs today. The live job API (JSearch/RapidAPI) is down, so no postings from the last 24 hours could be verified. Restore the data source (see “How to fix” below) to resume same-day apply-ready picks.</div>
+  </section>
+
+  <section>
+    <h2><span class="tag y"></span>Review — real leads, verify before applying</h2>
+    <p class="desc">Match 50–64 or trust 40–59, or strong match but unconfirmed freshness. Recency UNVERIFIED (API down).</p>
+    <table>
+      <thead><tr><th>#</th><th>Match</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary (listed)</th><th>Last dated</th><th>Open</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td><td class="score">84</td><td>78</td>
+          <td>WorldRef Technologies</td>
+          <td>Backend Developer (Java, Spring Boot)<br><span class="pill y">backend variant</span></td>
+          <td>Noida</td><td>5–7 LPA</td><td>22 Apr 2026</td>
+          <td><a class="lnk" target="_blank" rel="noopener" href="https://cutshort.io/job/Backend-Developer-Noida-63-WorldRef-Technologies-RIwYbka0">Open ↗</a>
+              <button class="copy" onclick="copyCL('cl-worldref')">Copy cover letter</button></td>
+        </tr>
+        <tr>
+          <td>2</td><td class="score">62</td><td>45</td>
+          <td>Emerald Business Ventures</td>
+          <td>Java Full Stack (Spring Boot + Angular)<br><span class="pill y">fullstack variant</span></td>
+          <td>Noida</td><td>2–3 LPA</td><td>15 Oct 2026</td>
+          <td><a class="lnk" target="_blank" rel="noopener" href="https://cutshort.io/job/Java-Full-Stack-Developer-Noida-Emerald-Business-Ventures-kM9k3loH">Open ↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:10px">Why only “review”: <strong>WorldRef</strong> is a genuinely good fit (Java/Spring Boot, 1–2 yrs, in-band pay, legit company founded 2017, ~4.6 Glassdoor) but its posting is ~7 months old — it may be closed. <strong>Emerald</strong> pays below your target and has no verifiable company reviews.</p>
+  </section>
+
+  <section>
+    <h2><span class="tag r"></span>Skipped</h2>
+    <p class="desc">Real postings that were filtered out, with the specific reason.</p>
+    <table>
+      <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Salary</th><th>Status</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>oneplacesolar</td><td>Software Developer</td><td>2–3 LPA</td><td><span class="pill r">salary</span></td><td>Listed ₹2–3 LPA — below your 5 LPA floor; basic HTML/CSS/JS fresher role under your level.</td></tr>
+        <tr><td>2</td><td>Webkul Software</td><td>Odoo Developer</td><td>4–7 LPA</td><td><span class="pill r">low match</span></td><td>Python + Odoo ERP framework — off your Java/Spring/Node stack (company itself is legit).</td></tr>
+        <tr><td>3</td><td>TestMu AI (LambdaTest)</td><td>Platform Engineer</td><td>15–20 LPA</td><td><span class="pill r">low match</span></td><td>SRE/observability role (New Relic, Sumo Logic, incident mgmt), 2–4 yrs — off-stack &amp; above level, despite great pay.</td></tr>
+        <tr><td>4</td><td>NAM Info</td><td>Backend Java Developer</td><td>5–9 LPA</td><td><span class="pill r">experience</span></td><td>Requires 3–6 yrs; you have 1.5.</td></tr>
+        <tr><td>5</td><td>Deqode</td><td>Java Developer</td><td>4–10 LPA</td><td><span class="pill r">experience</span></td><td>Requires 4–7 yrs (Spring Boot/microservices mandatory).</td></tr>
+        <tr><td>6</td><td>Sobhri Technologies</td><td>Senior SE (Full Stack)</td><td>5–8 LPA</td><td><span class="pill r">experience</span></td><td>“Senior”, 4–6 yrs — stack fits (Java/Spring/Node) but seniority doesn't.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Top Recommendations</h2>
+    <p class="desc">Honest ranking given today's degraded data.</p>
+    <div class="rec">
+      <h3>1. WorldRef Technologies — Backend Developer (Noida)</h3>
+      <p>Your single best profile fit this run: Java + Spring Boot + REST APIs, 1–2 yrs, ₹5–7 LPA (in your band), at an established B2B-trade company (founded 2017, 51–200 employees, ~4.6 Glassdoor). Your Primathon admin-API work and your 30-REST-API payment-gateway project map directly to it. One catch — the posting is dated Apr 2026, so <strong>confirm it's still open</strong> (or look for a newer WorldRef backend req) before investing time. A tailored cover letter is ready below.</p>
+    </div>
+    <div class="rec" style="border-left-color:var(--yellow)">
+      <h3>2. Emerald Business Ventures — Java Full Stack (Noida)</h3>
+      <p>Spring Boot core matches and it's an immediate-start full-stack role, but listed pay (₹2–3 LPA) is below your target and the company has no verifiable reviews. Only worth a quick look if you want volume; negotiate hard on comp.</p>
+    </div>
+    <div class="rec" style="border-left-color:var(--red)">
+      <h3>The real headline: fix the pipeline</h3>
+      <p>The most valuable action today isn't an application — it's <strong>restoring the live job feed</strong> so tomorrow's run can again surface fresh &lt;24h backend roles at your level and pay. See “How to fix” below. Until then, this routine can only show stale board leads like the two above.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Weekly Trend — Qualified jobs per scan</h2>
+    <p class="desc">Only two real scans exist so far. The drop to 0 is a data-source outage, not a dry market.</p>
+    <div class="trend">
+      <div class="bar"><div class="fill" style="height:120px"></div><div class="cap">2026-08-05<br><strong>1</strong> qualified</div></div>
+      <div class="bar"><div class="fill" style="height:4px;background:var(--red)"></div><div class="cap">2026-11-30<br><strong>0</strong> (API down)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cover Letters</h2>
+    <p class="desc">Generated only for leads with match ≥ 75 and trust ≥ 60. One today.</p>
+    <div class="cl">
+      <div class="clh">
+        <strong>WorldRef Technologies — Backend Developer</strong>
+        <button class="copy" onclick="copyCL('cl-worldref')">COPY</button>
+      </div>
+      <pre id="cl-worldref">Dear Hiring Manager,
+
+I'm writing to apply for the Backend Developer role at WorldRef Technologies in Noida, where building scalable services for a global B2B industrial-trade platform is exactly the kind of backend problem I want to work on.
+
+In my current role at Primathon I engineer Java and Spring Boot admin APIs and backend syncing automation across seven merchant systems, and earlier I built and optimized 30+ REST API endpoints with MySQL during microservice work at Paytm and CodeAlpha. My Distributed Payment Gateway project — 30 REST APIs across four Spring Boot services designed for fault tolerance — maps directly to the reliable backend services this role calls for, and my 5-Star Gold Java rating on HackerRank (250+ DSA problems solved) reflects the fundamentals I bring to API and data-layer work.
+
+As an immediate joiner with a zero-day notice period, I can start contributing to your Spring Boot services right away and ramp quickly on your codebase.
+
+Best regards,
+Bhumi Bhatt
+
+NOTE: Posting last dated 22 Apr 2026 — verify the role is still open before applying.</pre>
+    </div>
+  </section>
+
+  <section class="fix" style="background:#eff6ff">
+    <h2 style="color:#1e3a8a">🔧 How to fix the data source</h2>
+    <p class="desc" style="color:#1e40af">Pick one — the first restores the exact pipeline you had working on 2026-08-05.</p>
+    <ol style="font-size:.9rem;color:#1e3a8a">
+      <li>Re-activate the <strong>JSearch</strong> API on RapidAPI: <code>rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch</code> (free tier allows a daily quota). The environment already has <code>RAPIDAPI_KEY</code> — it just needs to be subscribed to JSearch again.</li>
+      <li>Or subscribe to an alternative jobs API (e.g. Active-Jobs-DB / LinkedIn Job Search API on RapidAPI) and tell the routine the host + endpoint to use.</li>
+      <li>Or provide a Naukri/LinkedIn export the routine can read locally.</li>
+    </ol>
+    <p class="desc" style="color:#1e40af;margin-top:6px">Once restored, the next morning run will again evaluate fresh &lt;24h postings, score them, auto-generate cover letters for strong matches, and fill the green “Ready to Apply” table.</p>
+  </section>
+
+</div>
+
+<footer>
+  Generated 2026-11-30 by the LinkedIn Morning Scan routine · Resume: resume_master.pdf · No listings fabricated · ntfy.sh disabled (egress-blocked); notification sent via routine push channel.
+</footer>
+
+<script>
+  // Only the 2 real review leads are opened — there are no qualified jobs today.
+  var urls = [
+    "https://cutshort.io/job/Backend-Developer-Noida-63-WorldRef-Technologies-RIwYbka0",
+    "https://cutshort.io/job/Java-Full-Stack-Developer-Noida-Emerald-Business-Ventures-kM9k3loH"
+  ];
+  function openAll(){
+    if(!urls.length){ alert("No leads to open today."); return; }
+    urls.forEach(function(u){ window.open(u, "_blank", "noopener"); });
+  }
+  function copyCL(id){
+    var el = document.getElementById(id);
+    var text = el ? el.innerText : "";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ flash(event); },
+        function(){ fallbackCopy(text); }
+      );
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea");
+    ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    alert("Cover letter copied.");
+  }
+  function flash(ev){
+    try{ var b=ev.target; var t=b.textContent; b.textContent="Copied ✓";
+      setTimeout(function(){ b.textContent=t; },1500);
+    }catch(e){ alert("Cover letter copied."); }
+  }
+</script>
+</body>
+</html>
