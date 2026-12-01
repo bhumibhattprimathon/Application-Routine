@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LinkedIn Smart Apply Dashboard — 2026-12-01</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444; --amber:#f59e0b;
+    --bg:#f1f5f9; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --head:#0b1220;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--head);color:#fff;padding:28px 20px}
+  header .wrap{max-width:1100px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#93a4bd;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto}
+  main{padding:20px}
+  .banner{border-radius:12px;padding:16px 18px;margin:0 0 20px;border:1px solid}
+  .banner.warn{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+  .banner h2{margin:0 0 6px;font-size:17px}
+  .banner p{margin:6px 0}
+  .banner code{background:#fff7e6;border:1px solid #fcd34d;border-radius:6px;padding:1px 6px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:30px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:4px}
+  .card.q .n{color:var(--green)} .card.r .n{color:var(--yellow)} .card.s .n{color:var(--red)} .card.f .n{color:var(--amber)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 20px}
+  section h2{margin:0 0 12px;font-size:18px}
+  .btn-all{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:#cbd5e1;color:#475569;font-size:16px;font-weight:700;cursor:not-allowed;margin:0 0 20px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef9c3;color:#854d0e}.pill.rd{background:#fee2e2;color:#991b1b}
+  .status-list li{margin:6px 0}
+  .ok{color:var(--green);font-weight:600}.down{color:var(--red);font-weight:600}
+  .trend{display:flex;align-items:flex-end;gap:28px;height:160px;padding:10px 6px 0}
+  .bar{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bar .col{width:54px;border-radius:8px 8px 0 0;background:var(--green)}
+  .bar.zero .col{background:#cbd5e1}
+  .bar .cap{font-size:12px;color:var(--muted);text-align:center}
+  .bar .val{font-size:13px;font-weight:700}
+  a.joblink{color:#2563eb;text-decoration:none}
+  a.joblink:hover{text-decoration:underline}
+  .muted{color:var(--muted)}
+  footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:12px}
+  @media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}.trend{gap:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-01</h1>
+    <div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR · Immediate joiner · Target 5.5–12 LPA</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner warn">
+    <h2>⚠ Discovery degraded — no verified new jobs today (data pipeline needs attention)</h2>
+    <p>Today's run could <strong>not</strong> retrieve fresh, verifiable job postings. All three discovery routes failed, so <strong>no jobs were invented or guessed</strong> — this dashboard reports the real state instead of a fabricated list.</p>
+    <p><strong>What broke:</strong></p>
+    <ul class="status-list">
+      <li><span class="down">JSearch API (the August pipeline)</span> — the <code>/search</code> endpoint now returns <code>HTTP 404 "Endpoint does not exist"</code>. The RapidAPI subscription is still active (<code>/job-details</code> and <code>/estimated-salary</code> return 200), but job <em>search</em> has been deprecated/removed for this key.</li>
+      <li><span class="down">WebSearch</span> — returns only evergreen aggregator <em>category</em> pages (e.g. LinkedIn <code>/jobs/back-end-developer-jobs-gurugram</code>, Indeed/foundit search pages). Individual links it did surface were verified <strong>stale/closed</strong> (GrayOpus — posted 2021, 2–6 yrs; CG Infinity — removed Jun 2026, 5+ yrs). No reliable &lt;24h filter.</li>
+      <li><span class="down">LinkedIn guest jobs API</span> — <code>HTTP 429</code> anti-bot block from the datacenter IP.</li>
+    </ul>
+    <p><strong>Fix (pick one):</strong> &nbsp;①&nbsp;Re-subscribe to <strong>JSearch</strong> on RapidAPI (restores the proven August pipeline), or subscribe this key to an alternative such as <strong>Active-Jobs-DB</strong> / <strong>LinkedIn Job Search API</strong>. &nbsp;②&nbsp;Or connect a jobs source the routine can query with an API key (Adzuna, Naukri partner feed). Once a working search endpoint is available, the full scan + scoring + cover letters resume automatically.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">0</div><div class="l">Verified found today</div></div>
+    <div class="card q"><div class="n">0</div><div class="l">Qualified</div></div>
+    <div class="card s"><div class="n">0</div><div class="l">Skipped</div></div>
+    <div class="card f"><div class="n">0</div><div class="l">Fraud detected</div></div>
+  </div>
+
+  <button class="btn-all" disabled title="No qualified jobs to open today">OPEN ALL QUALIFIED JOBS — 0 today (discovery degraded)</button>
+
+  <section>
+    <h2>Data-source status</h2>
+    <table>
+      <thead><tr><th>Source</th><th>Role in pipeline</th><th>Result today</th></tr></thead>
+      <tbody>
+        <tr><td>JSearch <code>/search</code> (RapidAPI)</td><td>Primary job discovery (used Aug 2026)</td><td><span class="down">404 — endpoint removed</span></td></tr>
+        <tr><td>JSearch <code>/job-details</code>, <code>/estimated-salary</code></td><td>Enrichment / salary estimation</td><td><span class="ok">200 — working</span></td></tr>
+        <tr><td>WebSearch (extended)</td><td>Fallback discovery</td><td><span class="down">Only aggregator category pages; stale individual links</span></td></tr>
+        <tr><td>LinkedIn guest jobs API</td><td>Fresh &lt;24h postings</td><td><span class="down">429 — bot-blocked</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Qualified jobs — today</h2>
+    <p class="muted">None. No posting could be verified as currently open and matching Bhumi's profile. Rather than list unverifiable aggregator results, this run reports zero. Fix the discovery source above and the next run will populate this table.</p>
+  </section>
+
+  <section>
+    <h2>For reference — last successful scan (2026-08-05)</h2>
+    <p class="muted">These are <strong>not</strong> today's results. They are ~4 months old and almost certainly closed — shown only so the dashboard isn't empty and to illustrate what a healthy run produces. Do not apply without re-checking the posting is live.</p>
+    <table>
+      <thead><tr><th>Status</th><th>Match</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary est.</th><th>Variant</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill g">qualified</span></td><td>89</td><td>82</td><td>TravClan</td><td><a class="joblink" href="https://travclan.freshteam.com/jobs/ar_enLDPPDzB/sde-1-backend-developer" target="_blank" rel="noopener">SDE 1 (Backend Developer)</a></td><td>New Delhi</td><td>7–11 LPA</td><td>backend</td></tr>
+        <tr><td><span class="pill y">review</span></td><td>79</td><td>65</td><td>Innova ESI</td><td>Java Full Stack Developer</td><td>Gurugram</td><td>12–18 LPA</td><td>fullstack</td></tr>
+        <tr><td><span class="pill y">review</span></td><td>72</td><td>78</td><td>Loop Subscriptions</td><td>Sr SDE (Full Stack)</td><td>Gurugram</td><td>18–30 LPA</td><td>fullstack</td></tr>
+        <tr><td><span class="pill y">review</span></td><td>67</td><td>80</td><td>CARPL.ai</td><td>Implementation Engineer</td><td>New Delhi</td><td>8–14 LPA</td><td>master</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:10px">Full history (17 jobs from the Aug scan): see <code>data/applications_log.json</code>.</p>
+  </section>
+
+  <section>
+    <h2>Run trend — qualified jobs per scan</h2>
+    <div class="trend">
+      <div class="bar"><div class="val">1</div><div class="col" style="height:70px"></div><div class="cap">2026-08-05<br>(JSearch)</div></div>
+      <div class="bar zero"><div class="val">0</div><div class="col" style="height:4px"></div><div class="cap">2026-12-01<br>(pipeline down)</div></div>
+    </div>
+    <p class="muted" style="margin-top:8px">Only these two scans have run. The drop to 0 is a tooling failure (no live search source), not a dry job market.</p>
+  </section>
+
+  <section>
+    <h2>Cover letters — today</h2>
+    <p class="muted">None generated. Cover letters are only written for verified jobs with match ≥ 75 and trust ≥ 60; there were no verified jobs today.</p>
+  </section>
+
+</main>
+
+<footer>
+  Generated by the LinkedIn morning scan routine · 2026-12-01 · Resume source: resumes/resume_master.pdf (read OK). No fabricated listings — Rule #2.
+</footer>
+</body>
+</html>

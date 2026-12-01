@@ -290,11 +290,17 @@
       "easy_apply": null
     }
   ],
-  "last_updated": "2026-08-05",
+  "last_updated": "2026-12-01",
   "source": "JSearch API (RapidAPI), date_posted=today, country=in",
   "total_found": 17,
   "total_applied": 1,
   "total_review": 6,
   "total_skipped": 10,
-  "fraud_detected": 2
+  "fraud_detected": 2,
+  "last_run": {
+    "date": "2026-12-01",
+    "new_jobs_added": 0,
+    "status": "degraded",
+    "reason": "No live job-search source available (JSearch /search 404, LinkedIn guest API 429, WebSearch returns only stale aggregator pages). No listings fabricated."
+  }
 }

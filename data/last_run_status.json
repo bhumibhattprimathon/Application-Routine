@@ -1,15 +1,22 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-01",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "status": "degraded",
+  "resume_source": "resumes/resume_master.pdf (read OK)",
+  "ntfy": "blocked by egress policy in prior runs; reported via routine push/email channel",
+  "discovery": "FAILED - no live job-search source available today",
+  "sources_tried": {
+    "jsearch_search_endpoint": "HTTP 404 - endpoint deprecated/removed for this key (subscription still active: /job-details and /estimated-salary return 200)",
+    "websearch_extended": "returns only evergreen aggregator category pages; individual links verified stale/closed (GrayOpus 2021, CG Infinity removed Jun 2026) and too senior",
+    "linkedin_guest_api": "HTTP 429 - anti-bot block from datacenter IP"
+  },
+  "jobs_found": 0,
+  "jobs_qualified": 0,
+  "jobs_review": 0,
+  "jobs_skipped": 0,
+  "fraud_detected": 0,
+  "cover_letters_generated": 0,
+  "fabricated_listings": 0,
+  "recommended_fix": "Re-subscribe to JSearch on RapidAPI OR subscribe this key to Active-Jobs-DB / LinkedIn Job Search API OR connect an alternative jobs feed (Adzuna, Naukri partner). Once a working search endpoint exists, full scan/scoring/cover-letters resume automatically.",
+  "notes": "No listings fabricated (Rule #2). Dashboard dashboards/dashboard_2026-12-01.html published with the degraded status, data-source table, and historical reference from the 2026-08-05 scan. User notified via routine push channel."
 }
