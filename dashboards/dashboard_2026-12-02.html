@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-02</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444; --blue:#3b82f6;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header{background:#0b1220;color:#fff;padding:28px 20px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header h1{margin:0 0 4px;font-size:1.5rem;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:.95rem}
+  main{padding:24px 0 60px}
+  .banner{border-radius:12px;padding:18px 20px;margin:20px 0;border:1px solid}
+  .banner.warn{background:#fffbeb;border-color:#fde68a;color:#78350f}
+  .banner h2{margin:0 0 6px;font-size:1.15rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:2rem;font-weight:700;line-height:1}
+  .card .l{color:var(--muted);font-size:.8rem;margin-top:6px;text-transform:uppercase;letter-spacing:.4px}
+  .card.q .n{color:var(--green)} .card.s .n{color:var(--red)} .card.r .n{color:var(--yellow)} .card.f .n{color:var(--red)}
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+  section.block h3{margin:0 0 12px;font-size:1.1rem}
+  ol,ul{margin:8px 0 0;padding-left:22px} li{margin:6px 0}
+  code{background:#f1f5f9;padding:1px 6px;border-radius:5px;font-size:.88em}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+  .pill.ok{background:#dcfce7;color:#166534} .pill.bad{background:#fee2e2;color:#991b1b} .pill.warn{background:#fef9c3;color:#854d0e}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .muted{color:var(--muted)}
+  .trend{display:flex;gap:26px;align-items:flex-end;height:150px;padding:10px 4px 0}
+  .bar{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 70px}
+  .bar .col{width:46px;background:var(--green);border-radius:6px 6px 0 0;min-height:4px}
+  .bar .col.zero{background:#cbd5e1}
+  .bar .cap{font-size:.78rem;color:var(--muted);text-align:center}
+  .bar .val{font-weight:700}
+  a{color:var(--blue)}
+  footer{color:var(--muted);font-size:.82rem;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-02</h1>
+    <div class="sub">Daily job scan for Bhumi Bhatt · Backend / Full-Stack · Delhi NCR &amp; Remote · entry-level (0–2 yrs)</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner warn">
+    <h2>⚠ Run completed, but the live job feed is unavailable — 0 verifiable new roles today</h2>
+    <p style="margin:0">The scan ran across all five role categories, but it could not pull any <strong>open job posted in the last 24 hours</strong> that matches your criteria. This is a <strong>data-source problem, not an empty job market</strong> — see "What happened" below. <strong>One action is needed from you to restore the live feed.</strong></p>
+  </div>
+
+  <div class="cards">
+    <div class="card q"><div class="n">0</div><div class="l">Qualified (verified)</div></div>
+    <div class="card r"><div class="n">0</div><div class="l">Review</div></div>
+    <div class="card s"><div class="n">0</div><div class="l">Skipped</div></div>
+    <div class="card f"><div class="n">0</div><div class="l">Fraud blocked</div></div>
+    <div class="card"><div class="n">6</div><div class="l">Searches run</div></div>
+    <div class="card"><div class="n">6</div><div class="l">Postings verified</div></div>
+  </div>
+
+  <section class="block">
+    <h3>What happened (why there are no jobs today)</h3>
+    <p>The last successful run (2026-08-05) found 17 live jobs using the <strong>JSearch jobs API</strong> (via RapidAPI). That API's job-<em>search</em> capability is no longer available on your current RapidAPI plan, and no accessible fallback could replace it:</p>
+    <table>
+      <thead><tr><th>Source attempted</th><th>Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>JSearch <code>/search</code> &amp; <code>/search-filters</code> (RapidAPI)</td><td>HTTP 404 — <em>"Endpoint does not exist"</em>. The key still works for <code>/job-details</code> &amp; <code>/estimated-salary</code> (both 200 OK), so the subscription is active but the <strong>search endpoints were dropped from the plan tier</strong>.</td><td><span class="pill bad">removed</span></td></tr>
+        <tr><td>WebSearch (6 queries, incl. 2 extended, across all 5 batches)</td><td>Returned mostly undated job-board <em>listing</em> pages and individual postings from Sep–Nov 2026 or older; senior-level or outside Delhi NCR. No confirmable last-24h matches.</td><td><span class="pill warn">stale / undated</span></td></tr>
+        <tr><td>foundit.in / Indeed job pages</td><td>HTTP 403 Forbidden to automated fetch — posting dates can't be verified.</td><td><span class="pill bad">blocked</span></td></tr>
+        <tr><td>cutshort.io (fetchable listing)</td><td>Newest posting 18 Nov 2026 (2 weeks old); roles mostly 4–12 yrs, Bengaluru/Hyderabad/Mumbai.</td><td><span class="pill warn">off-criteria</span></td></tr>
+        <tr><td>Remotive public API</td><td>Returned 16 roles, all US/EU/Worldwide, non-matching (free tier capped).</td><td><span class="pill warn">off-region</span></td></tr>
+        <tr><td>The Muse public API</td><td>HTTP 403.</td><td><span class="pill bad">blocked</span></td></tr>
+        <tr><td>Direct verification of 2 promising leads (Air India Backend – Gurugram; Successive Software)</td><td>Both already <strong>filled / removed</strong> when fetched.</td><td><span class="pill bad">closed</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:12px">India entry-level job data lives primarily on Naukri, LinkedIn, Foundit and Instahyre — all of which block automated access. The JSearch aggregator API was the one reliable machine-readable source, which is why restoring it is the fastest fix.</p>
+  </section>
+
+  <section class="block" style="border-color:#bfdbfe;background:#eff6ff">
+    <h3>✅ To get your jobs flowing again — pick one</h3>
+    <ol>
+      <li><strong>Re-enable JSearch search on RapidAPI (recommended, ~2 min).</strong> Go to <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" rel="noopener">RapidAPI → JSearch</a> with the account tied to your <code>RAPIDAPI_KEY</code>, and subscribe to a plan tier that includes the <code>/search</code> endpoint (the free "Basic" tier historically includes it with a monthly quota). The routine will auto-detect it on the next run.</li>
+      <li><strong>Or switch data source.</strong> Tell me to use an alternative live jobs API you have a key for (e.g. Adzuna — free tier, good India coverage; Jooble; or SerpApi's Google Jobs). Add the key and I'll wire it into the discovery step.</li>
+      <li><strong>Or hand me verified links.</strong> On a given morning, paste 5–10 LinkedIn/Naukri job URLs and I'll do the full fraud-check, resume-match scoring, and cover-letter prep on those — no live feed needed.</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h3>Run history</h3>
+    <div class="trend">
+      <div class="bar">
+        <div class="val" style="color:var(--green)">1</div>
+        <div class="col" style="height:120px"></div>
+        <div class="cap">2026-08-05<br><span class="muted">17 found · JSearch live</span></div>
+      </div>
+      <div class="bar">
+        <div class="val muted">0</div>
+        <div class="col zero" style="height:4px"></div>
+        <div class="cap">2026-12-02<br><span class="muted">feed down</span></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px">Qualified roles per run. The gap between runs reflects the schedule history in this repo, not daily cadence. Your profile (Java, Spring Boot, microservices, Node.js, AWS, 1.5 yrs, Delhi) is well-matched to the Delhi-NCR backend market — the blocker is purely the data pipe.</p>
+  </section>
+
+  <section class="block">
+    <h3>No fabricated listings</h3>
+    <p class="muted" style="margin:0">Per the routine's rules, this dashboard shows only jobs that were actually found and verified. Because none could be verified as open and posted in the last 24 hours today, no qualified table, cover letters, or "Open All" button are shown — rather than inventing placeholder roles or linking to postings that are already closed.</p>
+  </section>
+
+</main>
+
+<footer>Generated by the LinkedIn Smart Apply routine · 2026-12-02 · notifications via Claude Code push (ntfy disabled per your instruction)</footer>
+</body>
+</html>
