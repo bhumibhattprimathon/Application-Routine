@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'd love to join Netomi as an SDE I (Full Stack). Your product pairs real-time customer experience with solid engineering, which maps directly to my work: at Paytm I developed and optimized microservices managing the QR-code lifecycle that powered real-time transaction notifications for multiple merchants, and I build React.js front-ends on top of Node.js and Spring Boot services.
+
+I've shipped end-to-end features — from REST APIs and MySQL/MongoDB data layers to React UIs — and improved backend reliability by 67% through a cleaner microservice architecture. I'm an immediate joiner, comfortable owning a feature from database to interface, and quick to pick up a new codebase.
+
+Best regards,
+Bhumi Bhatt

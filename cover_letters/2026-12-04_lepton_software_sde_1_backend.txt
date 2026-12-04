@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm keen to join Lepton Software as an SDE-1 (Backend). Building scalable backend services is where I'm strongest: I designed a production-ready payment gateway with 30 REST APIs and applied system-design principles for scalability and fault tolerance, and at Primathon I integrated AWS (Timestream, S3, Lambda) into backend pipelines for real-time data ingestion.
+
+My core stack — Java, Spring Boot, Microservices, REST APIs, SQL — plus Kafka and Redis experience lets me build reliable, high-throughput services. I'm an immediate joiner with a 9.3 CGPA and a 5-Star Java rating, and I'm eager to grow within an established engineering team.
+
+Best regards,
+Bhumi Bhatt

@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm applying for the Junior Fullstack AI/ML Engineer role at SettleMint India, which sits right at the intersection of my full-stack skills and my AI interest. I build end-to-end applications with Node.js, React and Spring Boot, and I integrated AI-driven daily alerts into my payment-gateway project to surface transaction insights and monitor system health automatically. My B.Tech research paper explored Generative AI applications in personalized systems.
+
+I bridge model-backed features and solid app delivery, with AWS (Lambda, S3) and REST API experience to ship them. As an immediate joiner who learns fast, I'm eager to grow into AI-focused full-stack engineering.
+
+Best regards,
+Bhumi Bhatt

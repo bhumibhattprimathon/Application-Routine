@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-04</title>
+<style>
+  :root {
+    --green:#22c55e; --green-d:#16a34a; --yellow:#eab308; --yellow-d:#b45309;
+    --red:#ef4444; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.45; }
+  header { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:28px 20px 34px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  h1 { margin:0 0 4px; font-size:clamp(20px,3vw,30px); letter-spacing:.2px; }
+  .sub { color:#94a3b8; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:20px; }
+  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px 16px; }
+  .card .n { font-size:30px; font-weight:800; }
+  .card .l { font-size:12px; color:#cbd5e1; text-transform:uppercase; letter-spacing:.6px; }
+  .card.q .n{color:var(--green)} .card.s .n{color:#fca5a5} .card.f .n{color:#fca5a5}
+  main { max-width:1180px; margin:0 auto; padding:24px 16px 60px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 18px 22px; margin:18px 0; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  h2 { font-size:18px; margin:0 0 12px; display:flex; align-items:center; gap:9px; }
+  .dot { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  .g{background:var(--green)} .y{background:var(--yellow)} .r{background:var(--red)}
+  .openall { display:block; width:100%; border:0; cursor:pointer; background:linear-gradient(135deg,var(--green),var(--green-d));
+    color:#fff; font-size:19px; font-weight:800; padding:18px; border-radius:14px; letter-spacing:.3px;
+    box-shadow:0 6px 18px rgba(34,197,94,.35); }
+  .openall:active { transform:translateY(1px); }
+  .hint { text-align:center; font-size:12px; color:var(--muted); margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .scroll { overflow-x:auto; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); background:#f8fafc; position:sticky; top:0; }
+  tr:hover td { background:#f8fafc; }
+  .score { display:inline-block; min-width:30px; text-align:center; font-weight:800; color:#065f46; background:#d1fae5; border-radius:6px; padding:2px 6px; }
+  .btn { display:inline-block; font-size:12px; font-weight:700; border-radius:8px; padding:6px 11px; cursor:pointer; border:0; text-decoration:none; }
+  .btn-open { background:var(--ink); color:#fff; } .btn-open.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .btn-cl { background:#e0e7ff; color:#3730a3; margin-left:6px; }
+  .actions { white-space:nowrap; }
+  .pill { color:#fff; font-size:10px; font-weight:700; border-radius:20px; padding:1px 8px; margin-left:4px; vertical-align:middle; }
+  .variant { font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px; }
+  .v-backend{background:#dbeafe;color:#1e40af} .v-fullstack{background:#dcfce7;color:#166534}
+  .v-ai_ml{background:#fae8ff;color:#86198f} .v-master{background:#f1f5f9;color:#334155}
+  .reason { color:#475569; max-width:620px; }
+  .muted { color:var(--muted); }
+  .recs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .rec { border:1px solid var(--line); border-left:4px solid var(--green); border-radius:10px; padding:13px 15px; background:#fafffb; }
+  .rec-h { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .rec-co { font-weight:800; font-size:15px; } .rec-sc { font-size:11px; color:var(--muted); white-space:nowrap; }
+  .rec-role { font-size:13px; color:#334155; margin:2px 0 7px; font-weight:600; }
+  .rec p { margin:0; font-size:13px; color:#475569; }
+  .trend { display:flex; align-items:flex-end; gap:26px; height:210px; padding:10px 6px 0; }
+  .bar-col { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
+  .bar { width:66px; background:linear-gradient(180deg,var(--green),var(--green-d)); border-radius:8px 8px 0 0; position:relative; display:flex; align-items:flex-start; justify-content:center; }
+  .bar span { color:#fff; font-weight:800; font-size:13px; margin-top:5px; }
+  .bar-lbl { font-size:12px; color:var(--muted); margin-top:8px; }
+  .cl-box { border:1px solid var(--line); border-radius:10px; margin:12px 0; overflow:hidden; }
+  .cl-head { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; background:#f8fafc; border-bottom:1px solid var(--line); font-size:13px; }
+  .cl-box pre { margin:0; padding:14px; white-space:pre-wrap; font-family:inherit; font-size:13px; color:#1e293b; }
+  .note { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:12px 14px; font-size:13px; margin:16px 0; }
+  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--ink); color:#fff;
+    padding:11px 18px; border-radius:10px; font-size:13px; font-weight:600; opacity:0; transition:.3s; z-index:99; }
+  .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:30px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-04</h1>
+    <div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR &amp; Remote · immediate joiner · target 5.5–12 LPA</div>
+    <div class="cards">
+      <div class="card"><div class="n">31</div><div class="l">Jobs Found</div></div>
+      <div class="card q"><div class="n">13</div><div class="l">Qualified</div></div>
+      <div class="card"><div class="n">16</div><div class="l">To Review</div></div>
+      <div class="card s"><div class="n">2</div><div class="l">Skipped</div></div>
+      <div class="card f"><div class="n">0</div><div class="l">Fraud Blocked</div></div>
+      <div class="card"><div class="n">82</div><div class="l">Avg Match (qualified)</div></div>
+      <div class="card"><div class="n">10.9L</div><div class="l">Avg Salary Est.</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <button class="openall" onclick="openAll()">🚀 OPEN ALL 13 QUALIFIED JOBS</button>
+    <div class="hint">Opens each qualified posting in a new tab. If your browser blocks pop-ups, allow them for this page and click again.</div>
+  </div>
+
+  <div class="note">
+    <b>How this run was sourced.</b> LinkedIn's own job links expire quickly and the JSearch live-jobs API endpoint was unavailable today, so discovery used web search across the 5 role batches, then every company was legitimacy-checked and scored against Bhumi's résumé. Salary estimates are grounded in JSearch Glassdoor benchmarks for Delhi/NCR entry-level roles. Postings are tagged <span class="pill" style="background:#16a34a">fresh</span> (seen posted in the last few days), <span class="pill" style="background:#64748b">undated</span> (open but no visible date — verify), or <span class="pill" style="background:#b45309">dated</span> (older listing — confirm it's still open before applying).
+  </div>
+
+  <div class="panel">
+    <h2><span class="dot g"></span>Qualified — ready to apply (13)</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary Est.</th><th>Résumé</th><th>Apply via</th><th>Actions</th></tr></thead>
+      <tbody>
+    <tr>
+      <td>1</td>
+      <td><span class="score">91</span></td>
+      <td>95</td>
+      <td><b>Deloitte</b></td>
+      <td>Analyst - Backend Developer (Java) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Delhi</td>
+      <td>7-10 LPA (est)</td>
+      <td><span class="variant v-backend">backend</span></td>
+      <td>Company site</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://southasiacareers.deloitte.com/job/Delhi-Analyst-Backend-Developer-Java-Delhi-Operations%2C-Industry-&amp;-Domain-Solutions/51681944" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Deloitte")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><span class="score">90</span></td>
+      <td>82</td>
+      <td><b>Netomi</b></td>
+      <td>SDE I (Full Stack) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Remote - India</td>
+      <td>12-20 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>External ATS</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7/apply" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Netomi")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><span class="score">89</span></td>
+      <td>78</td>
+      <td><b>Interview Kickstart</b></td>
+      <td>Software Engineer 1, Fullstack <span class="pill" style="background:#16a34a">fresh</span></td>
+      <td>Remote - India</td>
+      <td>10-18 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://remotive.com/remote/jobs/software-development/software-engineer-1-fullstack-4639848" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Interview Kickstart")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><span class="score">88</span></td>
+      <td>68</td>
+      <td><b>Lepton Software</b></td>
+      <td>Software Development Engineer (SDE-1, Backend) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Gurugram</td>
+      <td>7-12 LPA (est)</td>
+      <td><span class="variant v-backend">backend</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.foundit.in/job/software-development-engineer-lepton-software-gurugram-58165157" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Lepton Software")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><span class="score">86</span></td>
+      <td>78</td>
+      <td><b>Uplers</b></td>
+      <td>Backend Engineer (Node.js) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Remote - Delhi (India)</td>
+      <td>15-25 LPA (est)</td>
+      <td><span class="variant v-backend">backend</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://career.io/job/remote-backend-engineer-nodejs-remote-uplers-994db47e69067701a45b82b441f06b7d" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Uplers")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><span class="score">85</span></td>
+      <td>82</td>
+      <td><b>New Era Technology</b></td>
+      <td>Associate Software Engineer <span class="pill" style="background:#64748b">undated</span></td>
+      <td>India (Remote/entry)</td>
+      <td>6-10 LPA (est)</td>
+      <td><span class="variant v-master">master</span></td>
+      <td>External ATS</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://job-boards.greenhouse.io/neweratech/jobs/8355576002" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("New Era Technology")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><span class="score">84</span></td>
+      <td>69</td>
+      <td><b>Recro</b></td>
+      <td>Node.js Developer (SDE 1 / SDE 2) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Noida / Delhi NCR</td>
+      <td>8-15 LPA (est)</td>
+      <td><span class="variant v-backend">backend</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.foundit.in/job/node-js-developer-recro-noida-61556515" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Recro")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><span class="score">83</span></td>
+      <td>88</td>
+      <td><b>Digital India Corporation</b></td>
+      <td>Full Stack Developer (20 positions, contractual) <span class="pill" style="background:#16a34a">fresh</span></td>
+      <td>Delhi / NCR</td>
+      <td>6-10 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>Company site</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://dic.gov.in/jobs/full-stack-developer-16/" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("Digital India Corporation")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><span class="score">80</span></td>
+      <td>72</td>
+      <td><b>QuickReply.ai</b></td>
+      <td>Full Stack Developer (Node and React) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Gurugram</td>
+      <td>10-16 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.foundit.in/job/full-stack-developer-node-and-react-quickreply-ai-gurugram-58327547" target="_blank" rel="noopener">Open job</a>
+        <button class="btn btn-cl" onclick="copyCL("QuickReply.ai")">Copy cover letter</button>
+      </td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><span class="score">74</span></td>
+      <td>60</td>
+      <td><b>Jobaaj (hiring for client)</b></td>
+      <td>Junior Angular And Express.js Full Stack Web Developer <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Delhi NCR</td>
+      <td>5-6 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.jobaaj.com/job/jobaaj-hiring-for-our-leading-clients-junior-angular-and-express-js-full-stack-web-developer-delhi-ncr-0-to-1-years-1658426" target="_blank" rel="noopener">Open job</a>
+        <span class="muted">—</span>
+      </td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td><span class="score">74</span></td>
+      <td>61</td>
+      <td><b>SupraITS</b></td>
+      <td>Junior Solution Engineer (Full-stack) <span class="pill" style="background:#16a34a">fresh</span></td>
+      <td>Delhi (Remote/Hybrid)</td>
+      <td>5-9 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.foundit.in/job/junior-solution-engineer-supra-its-delhi-58157674" target="_blank" rel="noopener">Open job</a>
+        <span class="muted">—</span>
+      </td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td><span class="score">72</span></td>
+      <td>66</td>
+      <td><b>Xcelore</b></td>
+      <td>MERN Stack Developer <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Noida</td>
+      <td>8-14 LPA (est)</td>
+      <td><span class="variant v-fullstack">fullstack</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.foundit.in/job/mern-stack-developer-xcelore-noida-54105876" target="_blank" rel="noopener">Open job</a>
+        <span class="muted">—</span>
+      </td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td><span class="score">70</span></td>
+      <td>82</td>
+      <td><b>AHEAD</b></td>
+      <td>Associate Cloud Engineer (AWS) <span class="pill" style="background:#64748b">undated</span></td>
+      <td>Gurugram</td>
+      <td>7-12 LPA (est)</td>
+      <td><span class="variant v-master">master</span></td>
+      <td>Job board</td>
+      <td class="actions">
+        <a class="btn btn-open" href="https://www.jobtarget.com/jobs/jt-dn2xfpbv04/associate-cloud-engineer-aws-gurugram-haryana" target="_blank" rel="noopener">Open job</a>
+        <span class="muted">—</span>
+      </td>
+    </tr></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>⭐ Top 5 recommendations</h2>
+    <div class="recs">
+    <div class="rec">
+      <div class="rec-h"><span class="rec-co">Deloitte</span><span class="rec-sc">Match / Trust 91 / 95</span></div>
+      <div class="rec-role">Analyst – Backend Developer (Java)</div>
+      <p>The single strongest fit today. It&#x27;s a Big-4 employer (trust 95) and the role is a core Java backend position at analyst/entry level — exactly Bhumi&#x27;s wheelhouse of Java, Spring Boot, microservices and REST APIs, backed by her 30-API payment-gateway project and 5-Star Java rating. On a trusted careers portal, so the link is durable.</p>
+    </div>
+    <div class="rec">
+      <div class="rec-h"><span class="rec-co">Netomi</span><span class="rec-sc">Match / Trust 90 / 82</span></div>
+      <div class="rec-role">SDE I (Full Stack)</div>
+      <p>A well-funded AI customer-experience product company hiring at the right level (SDE-1), fully remote in India, applied via a clean Lever link. Netomi&#x27;s React + Node stack maps directly onto Bhumi&#x27;s full-stack experience, and her Paytm real-time-notification microservices work is a strong talking point.</p>
+    </div>
+    <div class="rec">
+      <div class="rec-h"><span class="rec-co">Interview Kickstart</span><span class="rec-sc">Match / Trust 89 / 78</span></div>
+      <div class="rec-role">Software Engineer 1, Fullstack</div>
+      <p>The freshest posting in today&#x27;s batch (~2 days old), remote, and squarely at SE-1 level. The JS / React / Node full-stack requirement matches Bhumi&#x27;s toolkit, and her Dockerized microservices + CI/CD experience fits a modern product team. Apply while it&#x27;s new.</p>
+    </div>
+    <div class="rec">
+      <div class="rec-h"><span class="rec-co">Lepton Software</span><span class="rec-sc">Match / Trust 88 / 68</span></div>
+      <div class="rec-role">Software Development Engineer (SDE-1, Backend)</div>
+      <p>An established geospatial/telecom software firm (200+ employees, long review history) hiring an SDE-1 for scalable backend work. Bhumi&#x27;s system-design focus, Spring Boot services and AWS pipeline experience line up well; Gurugram location suits her NCR preference.</p>
+    </div>
+    <div class="rec">
+      <div class="rec-h"><span class="rec-co">Uplers</span><span class="rec-sc">Match / Trust 86 / 78</span></div>
+      <div class="rec-role">Backend Engineer (Node.js)</div>
+      <p>A reputable, well-reviewed talent company with a remote Node.js backend role and a strong 15–25 LPA band. Node.js and Express are central to Bhumi&#x27;s work, and her endpoint-optimization and Kafka/Redis experience back up the application.</p>
+    </div></div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="dot y"></span>To review — stretch, dated, or needs verifying (16)</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Why review</th><th></th></tr></thead>
+      <tbody>
+    <tr>
+      <td>1</td>
+      <td><span class="score">89</span></td>
+      <td>68</td>
+      <td><b>Abstrabit Technologies</b></td>
+      <td>Full Stack Engineer (0 to 2 Years) <span class="pill" style="background:#b45309">dated</span></td>
+      <td class="reason">0-2 yr remote fit; ~2 months old - verify open — posting looks dated — verify it&#x27;s still open</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://remotive.com/remote/jobs/software-development/full-stack-engineer-3368989" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><span class="score">88</span></td>
+      <td>57</td>
+      <td><b>NuvoRetail</b></td>
+      <td>Junior Full Stack Developer <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Junior React/Node full stack — trust 57 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://www.foundit.in/job/junior-full-stack-developer-nuvoretail-delhi-60657121" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><span class="score">87</span></td>
+      <td>50</td>
+      <td><b>Built In listing (Gurugram marketing-tech)</b></td>
+      <td>SDE 1 Backend <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Employer undisclosed on aggregator — verify before applying (match 87)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://builtin.com/job/sde-1-backend/6226558" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><span class="score">86</span></td>
+      <td>52</td>
+      <td><b>Conexus Tech Labs</b></td>
+      <td>Junior Backend Developer (Node.js / React.js / Python) <span class="pill" style="background:#b45309">dated</span></td>
+      <td class="reason">Node+React fit; Python a gap; posting from Mar 2026 - verify open — trust 52 (small/unverified), posting looks dated — verify it&#x27;s still open</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://getmereferred.com/job-listing/junior-backend-developer-nodejs-reactjs-python-conexus-tech-labs-delhi-to-3-years-experience-d25f8c7f-bd13-44b7-a202-5732e1ea300b" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><span class="score">86</span></td>
+      <td>45</td>
+      <td><b>RMT Engineering</b></td>
+      <td>Full Stack Developer (React, Node.js, Express.js) <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">React/Node/Express full stack — trust 45 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://www.foundit.in/job/full-stack-developer-react-node-js-express-js-ai-assisted-coding-rmt-engineering-gurgaon-gurugram-58877942" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><span class="score">85</span></td>
+      <td>40</td>
+      <td><b>Makunai Global</b></td>
+      <td>SDE-1 Backend Developer (Node.js, TypeScript, Strapi) <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Node/TS/Strapi SDE-1; 1-3 yr; Strapi/TS minor gap — trust 40 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://makunaiglobal.keka.com/careers/jobdetails/20745" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><span class="score">80</span></td>
+      <td>54</td>
+      <td><b>TekUncorked</b></td>
+      <td>Full Stack Developer (Node.js &amp; React) <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Node/React full stack; mid-level — trust 54 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://builtin.com/job/tekuncorked-full-stack-developer/9645340" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><span class="score">79</span></td>
+      <td>52</td>
+      <td><b>Elevator HQ Technologies</b></td>
+      <td>Backend Engineer <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Node/Express; asks 2-4 yr (stretch for 1.5) — trust 52 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://cutshort.io/job/Backend-Engineer-NCR-Delhi-Gurgaon-Noida-Elevator-HQ-Technologies-Pvt-Ltd-eD3hfe1o" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><span class="score">78</span></td>
+      <td>58</td>
+      <td><b>Vinove Software and Services</b></td>
+      <td>Java Developer (J2EE, Spring Boot, Hibernate) <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Java/Spring/Hibernate; exp not stated — trust 58 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://www.foundit.in/job/java-developer-vinove-software-and-services-gurugram-36640129" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><span class="score">77</span></td>
+      <td>63</td>
+      <td><b>Patch Infotech</b></td>
+      <td>Java Developer (Spring Boot) <span class="pill" style="background:#b45309">dated</span></td>
+      <td class="reason">Java/Spring Boot; asks 2-5 yr; Jul 2026 — posting looks dated — verify it&#x27;s still open</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://www.hirist.tech/j/java-developer-spring-boot-1650319" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td><span class="score">76</span></td>
+      <td>75</td>
+      <td><b>SettleMint India</b></td>
+      <td>Junior Fullstack AI/ML Engineer <span class="pill" style="background:#b45309">dated</span></td>
+      <td class="reason">Fullstack+AI; 1-3 yr; Apr 2026 posting — posting looks dated — verify it&#x27;s still open</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://www.foundit.in/job/junior-fullstack-ai-ml-engineer-settlemint-india-delhi-50275913" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td><span class="score">69</span></td>
+      <td>49</td>
+      <td><b>Magentic AI</b></td>
+      <td>Junior AI Engineer <span class="pill" style="background:#16a34a">fresh</span></td>
+      <td class="reason">Junior AI Eng 0-2 yr; likely needs Python/ML — trust 49 (small/unverified)</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://www.jobaaj.com/job/delhi-junior-ai-engineer-delhi-india-0-to-2-years-2153677" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td><span class="score">68</span></td>
+      <td>63</td>
+      <td><b>Gravity Engineering Services</b></td>
+      <td>Python Backend Developer <span class="pill" style="background:#b45309">dated</span></td>
+      <td class="reason">Python-centric (she lacks Python); posted 4 Oct — posting looks dated — verify it&#x27;s still open</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://cutshort.io/job/Python-Backend-Developer-Delhi-Gurugram-Noida-Ghaziabad-Faridabad-Kolkata-Mumbai-Hyderabad-Gravity-Engineering-Services-Pvt-Ltd-3IXLFZiA" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td><span class="score">64</span></td>
+      <td>73</td>
+      <td><b>Careerflow</b></td>
+      <td>AI Engineer (LLM Agents) <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">LLM-agents AI eng (Python/LLM gap) — match 64</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://jobs.techstars.com/companies/careerflow/jobs/61909475-ai-engineer-llm-agents-delhi-in-person" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td><span class="score">60</span></td>
+      <td>73</td>
+      <td><b>Derq</b></td>
+      <td>Associate ML Engineer <span class="pill" style="background:#b45309">dated</span></td>
+      <td class="reason">ML engineer (Python/ML gap); Apr 2026 — posting looks dated — verify it&#x27;s still open, match 60</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://jobs.techstars.com/companies/derq/jobs/73298545-associate-ml-engineer" target="_blank" rel="noopener">Open</a></td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td><span class="score">56</span></td>
+      <td>57</td>
+      <td><b>Coolboots</b></td>
+      <td>Agentic AI Developer (Fresher) <span class="pill" style="background:#64748b">undated</span></td>
+      <td class="reason">Agentic AI (Python/LLM gap); &#x27;recent grads only&#x27; — trust 57 (small/unverified), match 56</td>
+      <td class="actions"><a class="btn btn-open ghost" href="https://coolboots.keka.com/careers/jobdetails/143558" target="_blank" rel="noopener">Open</a></td>
+    </tr></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="dot r"></span>Skipped (2)</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Skip reason</th></tr></thead>
+      <tbody>
+    <tr>
+      <td>1</td>
+      <td><b>DigitalXNode</b></td>
+      <td>Fresher Software Engineer</td>
+      <td class="reason">Salary: est 3.5-5 LPA (est) — below 5 LPA floor</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><b>NEC India</b></td>
+      <td>Graduate Engineer Trainee</td>
+      <td class="reason">Salary: est 4-6 LPA (est) — below 5 LPA floor</td>
+    </tr></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>📈 Run trend — qualified per scan</h2>
+    <div class="trend">
+      <div class="bar-col">
+        <div class="bar" style="height:39px" title="1 qualified"><span>1</span></div>
+        <div class="bar-lbl">2026-08-05</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar" style="height:178px" title="13 qualified"><span>13</span></div>
+        <div class="bar-lbl">2026-12-04</div>
+      </div></div>
+    <div class="hint" style="text-align:left">Only two scans are on record so far (Aug 5 and today). The bar chart grows as more daily runs accumulate.</div>
+  </div>
+
+  <div class="panel">
+    <h2>✉️ Tailored cover letters (12)</h2>
+    <div class="muted" style="font-size:13px;margin-bottom:6px">One unique letter per high-confidence match (match ≥ 75 and trust ≥ 60). Each is also saved as a .txt in <code>cover_letters/</code>.</div>
+    
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Deloitte</b> · <span class="muted">Analyst - Backend Developer (Java)</span> <span class="muted">(match/trust 91/95)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Deloitte")">Copy</button>
+      </div>
+      <pre id="cl-Deloitte">Dear Hiring Manager,
+
+I&#x27;m excited to apply for the Analyst – Backend Developer (Java) role at Deloitte. Java and Spring Boot are the core of my day-to-day work: I architected a distributed payment gateway with 30 REST APIs across four microservices (Order, Payment, Merchant, Vault), applying system-design principles for scalability and fault tolerance. At Primathon I now build custom admin APIs and backend syncing automation across seven merchant systems, improving data flow and reliability.
+
+My 5-Star Gold Java rating on HackerRank (250+ DSA problems) reflects the engineering rigor I&#x27;d bring to Deloitte&#x27;s enterprise clients. As an immediate joiner, I can contribute from day one and ramp quickly in a team environment.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Netomi</b> · <span class="muted">SDE I Full Stack</span> <span class="muted">(match/trust 90/82)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Netomi")">Copy</button>
+      </div>
+      <pre id="cl-Netomi">Dear Hiring Manager,
+
+I&#x27;d love to join Netomi as an SDE I (Full Stack). Your product pairs real-time customer experience with solid engineering, which maps directly to my work: at Paytm I developed and optimized microservices managing the QR-code lifecycle that powered real-time transaction notifications for multiple merchants, and I build React.js front-ends on top of Node.js and Spring Boot services.
+
+I&#x27;ve shipped end-to-end features — from REST APIs and MySQL/MongoDB data layers to React UIs — and improved backend reliability by 67% through a cleaner microservice architecture. I&#x27;m an immediate joiner, comfortable owning a feature from database to interface, and quick to pick up a new codebase.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Interview Kickstart</b> · <span class="muted">Software Engineer 1 Fullstack</span> <span class="muted">(match/trust 89/78)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Interview Kickstart")">Copy</button>
+      </div>
+      <pre id="cl-Interview_Kickstart">Dear Hiring Manager,
+
+I&#x27;m applying for the Software Engineer 1, Fullstack position at Interview Kickstart. I work across the stack in JavaScript (ES6+), React.js, Node.js and Express, backed by SQL and MongoDB — the exact toolkit your platform runs on. At CodeAlpha I built order and payment microservices with REST APIs and MySQL, containerized with Docker, and optimized 30+ endpoints while automating build pipelines with Git Actions.
+
+Having 5-Star Java and 250+ solved DSA problems, I care about clean, well-tested code (JUnit, Mockito, Postman). As an immediate joiner who learns fast, I&#x27;m ready to contribute to your engineering team right away.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Lepton Software</b> · <span class="muted">SDE-1 Backend</span> <span class="muted">(match/trust 88/68)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Lepton Software")">Copy</button>
+      </div>
+      <pre id="cl-Lepton_Software">Dear Hiring Manager,
+
+I&#x27;m keen to join Lepton Software as an SDE-1 (Backend). Building scalable backend services is where I&#x27;m strongest: I designed a production-ready payment gateway with 30 REST APIs and applied system-design principles for scalability and fault tolerance, and at Primathon I integrated AWS (Timestream, S3, Lambda) into backend pipelines for real-time data ingestion.
+
+My core stack — Java, Spring Boot, Microservices, REST APIs, SQL — plus Kafka and Redis experience lets me build reliable, high-throughput services. I&#x27;m an immediate joiner with a 9.3 CGPA and a 5-Star Java rating, and I&#x27;m eager to grow within an established engineering team.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Uplers</b> · <span class="muted">Backend Engineer Node.js</span> <span class="muted">(match/trust 86/78)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Uplers")">Copy</button>
+      </div>
+      <pre id="cl-Uplers">Dear Hiring Manager,
+
+I&#x27;m excited about the Backend Engineer (Node.js) role at Uplers. Node.js and Express are central to my experience — I&#x27;ve built order and payment microservices and real-time notification services, and optimized 30+ REST endpoints for faster, more consistent responses. I complement this with event-driven work using Kafka and Redis and AWS deployments (EC2, S3, Lambda).
+
+At Primathon I reduced manual operational effort by 70% by automating backend workflows, so I focus on performance and maintainability, not just shipping. I&#x27;m an immediate joiner ready to take ownership of backend services from day one.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>New Era Technology</b> · <span class="muted">Associate Software Engineer</span> <span class="muted">(match/trust 85/82)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("New Era Technology")">Copy</button>
+      </div>
+      <pre id="cl-New_Era_Technology">Dear Hiring Manager,
+
+I&#x27;m applying for the Associate Software Engineer role at New Era Technology. I bring a solid full-stack foundation — Java, JavaScript, Spring Boot, Node.js, React, and SQL — along with Docker, Git and CI/CD practice from building containerized order/payment microservices and automating build pipelines with Git Actions.
+
+With a B.Tech in Computer Science (CGPA 9.3), AWS Developer – Associate certification, and 250+ DSA problems solved, I pick up new tools and domains quickly. As an immediate joiner, I&#x27;m eager to contribute to your engineering team and keep growing as a well-rounded software engineer.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Recro</b> · <span class="muted">Node.js Developer SDE 1 SDE 2</span> <span class="muted">(match/trust 84/69)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Recro")">Copy</button>
+      </div>
+      <pre id="cl-Recro">Dear Hiring Manager,
+
+I&#x27;m applying for the Node.js Developer (SDE 1/2) role at Recro, and I can start immediately. Node.js and Express are part of my daily toolkit: at Paytm I built and optimized microservices for the QR-code lifecycle powering real-time transaction notifications, and I&#x27;ve designed REST APIs backed by MySQL and MongoDB with Kafka/Redis for event handling.
+
+I enjoy being dropped into a product team and contributing fast — at Primathon I shipped admin APIs and syncing automation across seven merchant systems within weeks. With zero notice period and a strong DSA/system-design base, I&#x27;m ready to deliver from day one.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Digital India Corporation</b> · <span class="muted">Full Stack Developer Java Spring Boot</span> <span class="muted">(match/trust 83/88)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Digital India Corporation")">Copy</button>
+      </div>
+      <pre id="cl-Digital_India_Corporation">Dear Hiring Manager,
+
+I&#x27;m genuinely interested in the Full Stack Developer (Java, Spring Boot) position at Digital India Corporation and the chance to build technology for public impact. My core stack matches precisely — Java and Spring Boot on the backend, React.js on the front end — and I recently migrated a legacy mainframe travel solution (SABRE) to a modern Java/Spring stack, re-implementing core modules with XML and FreeMarker.
+
+I&#x27;ve also built a 30-API distributed payment gateway and production microservices, so I&#x27;m comfortable owning features end to end. As an immediate joiner, I can contribute to your delivery timelines right away.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>QuickReply.ai</b> · <span class="muted">Full Stack Developer Node and React</span> <span class="muted">(match/trust 80/72)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("QuickReply.ai")">Copy</button>
+      </div>
+      <pre id="cl-QuickReply_ai">Dear Hiring Manager,
+
+I&#x27;d love to contribute to QuickReply.ai as a Full Stack Developer (Node &amp; React). Building real-time, messaging-style products is familiar territory: at Paytm I developed microservices powering real-time transaction notifications, and I use Node.js, Express and React.js with Kafka and Redis to handle event-driven workloads at scale.
+
+I ship complete features — REST APIs, MongoDB/MySQL data models, and React interfaces — and I care about responsiveness, having optimized 30+ endpoints in past roles. As an immediate joiner excited by fast-moving SaaS startups, I&#x27;m ready to jump into your product and add value quickly.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Abstrabit Technologies</b> · <span class="muted">Full Stack Engineer</span> <span class="muted">(match/trust 89/68)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Abstrabit Technologies")">Copy</button>
+      </div>
+      <pre id="cl-Abstrabit_Technologies">Dear Hiring Manager,
+
+I&#x27;m applying for the Full Stack Engineer (0–2 years) role at Abstrabit Technologies. I work comfortably across a JavaScript/React front end and a Node.js or Spring Boot back end, backed by SQL and MongoDB, and I&#x27;ve delivered end-to-end systems like a 30-API distributed payment gateway and containerized order/payment microservices.
+
+For a client-focused software studio, I offer reliable delivery and quick ramp-up: at Primathon I automated backend workflows that cut manual effort by 70%. As a remote-ready immediate joiner with strong fundamentals (5-Star Java, 250+ DSA problems), I&#x27;d be glad to take on varied projects for your clients.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>Patch Infotech</b> · <span class="muted">Java Developer Spring Boot</span> <span class="muted">(match/trust 77/63)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("Patch Infotech")">Copy</button>
+      </div>
+      <pre id="cl-Patch_Infotech">Dear Hiring Manager,
+
+I&#x27;m excited to apply for the Java Developer (Spring Boot) role at Patch Infotech. Java, Spring Boot and layered backend design are my strongest areas — I built a production-ready payment gateway with 30 REST APIs across four Spring Boot services, applying system-design principles for scalability and fault tolerance, and I work with relational data through MySQL.
+
+My 5-Star Gold Java rating and Spring Boot Advanced certification (four real-world projects) reflect depth in the exact stack this role needs. I&#x27;m an immediate joiner, eager to take ownership of backend modules and grow with your team.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="cl-box">
+      <div class="cl-head">
+        <div><b>SettleMint India</b> · <span class="muted">Junior Fullstack AI ML Engineer</span> <span class="muted">(match/trust 76/75)</span></div>
+        <button class="btn btn-cl" onclick="copyCL("SettleMint India")">Copy</button>
+      </div>
+      <pre id="cl-SettleMint_India">Dear Hiring Manager,
+
+I&#x27;m applying for the Junior Fullstack AI/ML Engineer role at SettleMint India, which sits right at the intersection of my full-stack skills and my AI interest. I build end-to-end applications with Node.js, React and Spring Boot, and I integrated AI-driven daily alerts into my payment-gateway project to surface transaction insights and monitor system health automatically. My B.Tech research paper explored Generative AI applications in personalized systems.
+
+I bridge model-backed features and solid app delivery, with AWS (Lambda, S3) and REST API experience to ship them. As an immediate joiner who learns fast, I&#x27;m eager to grow into AI-focused full-stack engineering.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+<footer>Generated by Bhumi's LinkedIn morning scan · 2026-12-04 · 31 roles reviewed, 13 qualified, 12 cover letters</footer>
+
+<script>
+  const QUALIFIED_URLS = ["https://southasiacareers.deloitte.com/job/Delhi-Analyst-Backend-Developer-Java-Delhi-Operations%2C-Industry-&-Domain-Solutions/51681944", "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7/apply", "https://remotive.com/remote/jobs/software-development/software-engineer-1-fullstack-4639848", "https://www.foundit.in/job/software-development-engineer-lepton-software-gurugram-58165157", "https://career.io/job/remote-backend-engineer-nodejs-remote-uplers-994db47e69067701a45b82b441f06b7d", "https://job-boards.greenhouse.io/neweratech/jobs/8355576002", "https://www.foundit.in/job/node-js-developer-recro-noida-61556515", "https://dic.gov.in/jobs/full-stack-developer-16/", "https://www.foundit.in/job/full-stack-developer-node-and-react-quickreply-ai-gurugram-58327547", "https://www.jobaaj.com/job/jobaaj-hiring-for-our-leading-clients-junior-angular-and-express-js-full-stack-web-developer-delhi-ncr-0-to-1-years-1658426", "https://www.foundit.in/job/junior-solution-engineer-supra-its-delhi-58157674", "https://www.foundit.in/job/mern-stack-developer-xcelore-noida-54105876", "https://www.jobtarget.com/jobs/jt-dn2xfpbv04/associate-cloud-engineer-aws-gurugram-haryana"];
+  const COVER_LETTERS = {"Deloitte": "Dear Hiring Manager,\n\nI'm excited to apply for the Analyst \u2013 Backend Developer (Java) role at Deloitte. Java and Spring Boot are the core of my day-to-day work: I architected a distributed payment gateway with 30 REST APIs across four microservices (Order, Payment, Merchant, Vault), applying system-design principles for scalability and fault tolerance. At Primathon I now build custom admin APIs and backend syncing automation across seven merchant systems, improving data flow and reliability.\n\nMy 5-Star Gold Java rating on HackerRank (250+ DSA problems) reflects the engineering rigor I'd bring to Deloitte's enterprise clients. As an immediate joiner, I can contribute from day one and ramp quickly in a team environment.\n\nBest regards,\nBhumi Bhatt", "Netomi": "Dear Hiring Manager,\n\nI'd love to join Netomi as an SDE I (Full Stack). Your product pairs real-time customer experience with solid engineering, which maps directly to my work: at Paytm I developed and optimized microservices managing the QR-code lifecycle that powered real-time transaction notifications for multiple merchants, and I build React.js front-ends on top of Node.js and Spring Boot services.\n\nI've shipped end-to-end features \u2014 from REST APIs and MySQL/MongoDB data layers to React UIs \u2014 and improved backend reliability by 67% through a cleaner microservice architecture. I'm an immediate joiner, comfortable owning a feature from database to interface, and quick to pick up a new codebase.\n\nBest regards,\nBhumi Bhatt", "Interview Kickstart": "Dear Hiring Manager,\n\nI'm applying for the Software Engineer 1, Fullstack position at Interview Kickstart. I work across the stack in JavaScript (ES6+), React.js, Node.js and Express, backed by SQL and MongoDB \u2014 the exact toolkit your platform runs on. At CodeAlpha I built order and payment microservices with REST APIs and MySQL, containerized with Docker, and optimized 30+ endpoints while automating build pipelines with Git Actions.\n\nHaving 5-Star Java and 250+ solved DSA problems, I care about clean, well-tested code (JUnit, Mockito, Postman). As an immediate joiner who learns fast, I'm ready to contribute to your engineering team right away.\n\nBest regards,\nBhumi Bhatt", "Lepton Software": "Dear Hiring Manager,\n\nI'm keen to join Lepton Software as an SDE-1 (Backend). Building scalable backend services is where I'm strongest: I designed a production-ready payment gateway with 30 REST APIs and applied system-design principles for scalability and fault tolerance, and at Primathon I integrated AWS (Timestream, S3, Lambda) into backend pipelines for real-time data ingestion.\n\nMy core stack \u2014 Java, Spring Boot, Microservices, REST APIs, SQL \u2014 plus Kafka and Redis experience lets me build reliable, high-throughput services. I'm an immediate joiner with a 9.3 CGPA and a 5-Star Java rating, and I'm eager to grow within an established engineering team.\n\nBest regards,\nBhumi Bhatt", "Uplers": "Dear Hiring Manager,\n\nI'm excited about the Backend Engineer (Node.js) role at Uplers. Node.js and Express are central to my experience \u2014 I've built order and payment microservices and real-time notification services, and optimized 30+ REST endpoints for faster, more consistent responses. I complement this with event-driven work using Kafka and Redis and AWS deployments (EC2, S3, Lambda).\n\nAt Primathon I reduced manual operational effort by 70% by automating backend workflows, so I focus on performance and maintainability, not just shipping. I'm an immediate joiner ready to take ownership of backend services from day one.\n\nBest regards,\nBhumi Bhatt", "New Era Technology": "Dear Hiring Manager,\n\nI'm applying for the Associate Software Engineer role at New Era Technology. I bring a solid full-stack foundation \u2014 Java, JavaScript, Spring Boot, Node.js, React, and SQL \u2014 along with Docker, Git and CI/CD practice from building containerized order/payment microservices and automating build pipelines with Git Actions.\n\nWith a B.Tech in Computer Science (CGPA 9.3), AWS Developer \u2013 Associate certification, and 250+ DSA problems solved, I pick up new tools and domains quickly. As an immediate joiner, I'm eager to contribute to your engineering team and keep growing as a well-rounded software engineer.\n\nBest regards,\nBhumi Bhatt", "Recro": "Dear Hiring Manager,\n\nI'm applying for the Node.js Developer (SDE 1/2) role at Recro, and I can start immediately. Node.js and Express are part of my daily toolkit: at Paytm I built and optimized microservices for the QR-code lifecycle powering real-time transaction notifications, and I've designed REST APIs backed by MySQL and MongoDB with Kafka/Redis for event handling.\n\nI enjoy being dropped into a product team and contributing fast \u2014 at Primathon I shipped admin APIs and syncing automation across seven merchant systems within weeks. With zero notice period and a strong DSA/system-design base, I'm ready to deliver from day one.\n\nBest regards,\nBhumi Bhatt", "Digital India Corporation": "Dear Hiring Manager,\n\nI'm genuinely interested in the Full Stack Developer (Java, Spring Boot) position at Digital India Corporation and the chance to build technology for public impact. My core stack matches precisely \u2014 Java and Spring Boot on the backend, React.js on the front end \u2014 and I recently migrated a legacy mainframe travel solution (SABRE) to a modern Java/Spring stack, re-implementing core modules with XML and FreeMarker.\n\nI've also built a 30-API distributed payment gateway and production microservices, so I'm comfortable owning features end to end. As an immediate joiner, I can contribute to your delivery timelines right away.\n\nBest regards,\nBhumi Bhatt", "QuickReply.ai": "Dear Hiring Manager,\n\nI'd love to contribute to QuickReply.ai as a Full Stack Developer (Node & React). Building real-time, messaging-style products is familiar territory: at Paytm I developed microservices powering real-time transaction notifications, and I use Node.js, Express and React.js with Kafka and Redis to handle event-driven workloads at scale.\n\nI ship complete features \u2014 REST APIs, MongoDB/MySQL data models, and React interfaces \u2014 and I care about responsiveness, having optimized 30+ endpoints in past roles. As an immediate joiner excited by fast-moving SaaS startups, I'm ready to jump into your product and add value quickly.\n\nBest regards,\nBhumi Bhatt", "Abstrabit Technologies": "Dear Hiring Manager,\n\nI'm applying for the Full Stack Engineer (0\u20132 years) role at Abstrabit Technologies. I work comfortably across a JavaScript/React front end and a Node.js or Spring Boot back end, backed by SQL and MongoDB, and I've delivered end-to-end systems like a 30-API distributed payment gateway and containerized order/payment microservices.\n\nFor a client-focused software studio, I offer reliable delivery and quick ramp-up: at Primathon I automated backend workflows that cut manual effort by 70%. As a remote-ready immediate joiner with strong fundamentals (5-Star Java, 250+ DSA problems), I'd be glad to take on varied projects for your clients.\n\nBest regards,\nBhumi Bhatt", "Patch Infotech": "Dear Hiring Manager,\n\nI'm excited to apply for the Java Developer (Spring Boot) role at Patch Infotech. Java, Spring Boot and layered backend design are my strongest areas \u2014 I built a production-ready payment gateway with 30 REST APIs across four Spring Boot services, applying system-design principles for scalability and fault tolerance, and I work with relational data through MySQL.\n\nMy 5-Star Gold Java rating and Spring Boot Advanced certification (four real-world projects) reflect depth in the exact stack this role needs. I'm an immediate joiner, eager to take ownership of backend modules and grow with your team.\n\nBest regards,\nBhumi Bhatt", "SettleMint India": "Dear Hiring Manager,\n\nI'm applying for the Junior Fullstack AI/ML Engineer role at SettleMint India, which sits right at the intersection of my full-stack skills and my AI interest. I build end-to-end applications with Node.js, React and Spring Boot, and I integrated AI-driven daily alerts into my payment-gateway project to surface transaction insights and monitor system health automatically. My B.Tech research paper explored Generative AI applications in personalized systems.\n\nI bridge model-backed features and solid app delivery, with AWS (Lambda, S3) and REST API experience to ship them. As an immediate joiner who learns fast, I'm eager to grow into AI-focused full-stack engineering.\n\nBest regards,\nBhumi Bhatt"};
+  function openAll() {
+    if (!QUALIFIED_URLS.length) { toast('No qualified jobs to open'); return; }
+    QUALIFIED_URLS.forEach((u, i) => setTimeout(() => window.open(u, '_blank', 'noopener'), i * 350));
+    toast('Opening ' + QUALIFIED_URLS.length + ' jobs…');
+  }
+  function copyCL(company) {
+    const text = COVER_LETTERS[company];
+    if (!text) { toast('No cover letter for ' + company); return; }
+    const done = () => toast('Cover letter copied — ' + company);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) { alert('Copy failed — select the text manually.'); }
+    document.body.removeChild(ta);
+  }
+  let tid;
+  function toast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(tid); tid = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+</script>
+</body>
+</html>

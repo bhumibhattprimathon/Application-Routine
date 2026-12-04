@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm excited to apply for the Java Developer (Spring Boot) role at Patch Infotech. Java, Spring Boot and layered backend design are my strongest areas — I built a production-ready payment gateway with 30 REST APIs across four Spring Boot services, applying system-design principles for scalability and fault tolerance, and I work with relational data through MySQL.
+
+My 5-Star Gold Java rating and Spring Boot Advanced certification (four real-world projects) reflect depth in the exact stack this role needs. I'm an immediate joiner, eager to take ownership of backend modules and grow with your team.
+
+Best regards,
+Bhumi Bhatt

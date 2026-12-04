@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm excited to apply for the Analyst – Backend Developer (Java) role at Deloitte. Java and Spring Boot are the core of my day-to-day work: I architected a distributed payment gateway with 30 REST APIs across four microservices (Order, Payment, Merchant, Vault), applying system-design principles for scalability and fault tolerance. At Primathon I now build custom admin APIs and backend syncing automation across seven merchant systems, improving data flow and reliability.
+
+My 5-Star Gold Java rating on HackerRank (250+ DSA problems) reflects the engineering rigor I'd bring to Deloitte's enterprise clients. As an immediate joiner, I can contribute from day one and ramp quickly in a team environment.
+
+Best regards,
+Bhumi Bhatt

@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm excited about the Backend Engineer (Node.js) role at Uplers. Node.js and Express are central to my experience — I've built order and payment microservices and real-time notification services, and optimized 30+ REST endpoints for faster, more consistent responses. I complement this with event-driven work using Kafka and Redis and AWS deployments (EC2, S3, Lambda).
+
+At Primathon I reduced manual operational effort by 70% by automating backend workflows, so I focus on performance and maintainability, not just shipping. I'm an immediate joiner ready to take ownership of backend services from day one.
+
+Best regards,
+Bhumi Bhatt

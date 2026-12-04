@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm genuinely interested in the Full Stack Developer (Java, Spring Boot) position at Digital India Corporation and the chance to build technology for public impact. My core stack matches precisely — Java and Spring Boot on the backend, React.js on the front end — and I recently migrated a legacy mainframe travel solution (SABRE) to a modern Java/Spring stack, re-implementing core modules with XML and FreeMarker.
+
+I've also built a 30-API distributed payment gateway and production microservices, so I'm comfortable owning features end to end. As an immediate joiner, I can contribute to your delivery timelines right away.
+
+Best regards,
+Bhumi Bhatt

@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm applying for the Associate Software Engineer role at New Era Technology. I bring a solid full-stack foundation — Java, JavaScript, Spring Boot, Node.js, React, and SQL — along with Docker, Git and CI/CD practice from building containerized order/payment microservices and automating build pipelines with Git Actions.
+
+With a B.Tech in Computer Science (CGPA 9.3), AWS Developer – Associate certification, and 250+ DSA problems solved, I pick up new tools and domains quickly. As an immediate joiner, I'm eager to contribute to your engineering team and keep growing as a well-rounded software engineer.
+
+Best regards,
+Bhumi Bhatt

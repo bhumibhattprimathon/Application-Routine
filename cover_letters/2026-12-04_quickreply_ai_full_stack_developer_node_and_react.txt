@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'd love to contribute to QuickReply.ai as a Full Stack Developer (Node & React). Building real-time, messaging-style products is familiar territory: at Paytm I developed microservices powering real-time transaction notifications, and I use Node.js, Express and React.js with Kafka and Redis to handle event-driven workloads at scale.
+
+I ship complete features — REST APIs, MongoDB/MySQL data models, and React interfaces — and I care about responsiveness, having optimized 30+ endpoints in past roles. As an immediate joiner excited by fast-moving SaaS startups, I'm ready to jump into your product and add value quickly.
+
+Best regards,
+Bhumi Bhatt

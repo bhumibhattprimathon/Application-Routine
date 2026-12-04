@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm applying for the Node.js Developer (SDE 1/2) role at Recro, and I can start immediately. Node.js and Express are part of my daily toolkit: at Paytm I built and optimized microservices for the QR-code lifecycle powering real-time transaction notifications, and I've designed REST APIs backed by MySQL and MongoDB with Kafka/Redis for event handling.
+
+I enjoy being dropped into a product team and contributing fast — at Primathon I shipped admin APIs and syncing automation across seven merchant systems within weeks. With zero notice period and a strong DSA/system-design base, I'm ready to deliver from day one.
+
+Best regards,
+Bhumi Bhatt

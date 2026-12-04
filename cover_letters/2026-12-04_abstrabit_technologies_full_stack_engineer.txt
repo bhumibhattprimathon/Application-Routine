@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm applying for the Full Stack Engineer (0–2 years) role at Abstrabit Technologies. I work comfortably across a JavaScript/React front end and a Node.js or Spring Boot back end, backed by SQL and MongoDB, and I've delivered end-to-end systems like a 30-API distributed payment gateway and containerized order/payment microservices.
+
+For a client-focused software studio, I offer reliable delivery and quick ramp-up: at Primathon I automated backend workflows that cut manual effort by 70%. As a remote-ready immediate joiner with strong fundamentals (5-Star Java, 250+ DSA problems), I'd be glad to take on varied projects for your clients.
+
+Best regards,
+Bhumi Bhatt

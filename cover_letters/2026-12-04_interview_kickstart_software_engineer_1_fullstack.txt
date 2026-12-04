@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I'm applying for the Software Engineer 1, Fullstack position at Interview Kickstart. I work across the stack in JavaScript (ES6+), React.js, Node.js and Express, backed by SQL and MongoDB — the exact toolkit your platform runs on. At CodeAlpha I built order and payment microservices with REST APIs and MySQL, containerized with Docker, and optimized 30+ endpoints while automating build pipelines with Git Actions.
+
+Having 5-Star Java and 250+ solved DSA problems, I care about clean, well-tested code (JUnit, Mockito, Postman). As an immediate joiner who learns fast, I'm ready to contribute to your engineering team right away.
+
+Best regards,
+Bhumi Bhatt

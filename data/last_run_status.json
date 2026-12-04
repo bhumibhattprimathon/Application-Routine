@@ -1,15 +1,22 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-04",
   "run_type": "linkedin-morning-scan",
   "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "data_source": "WebSearch across 5 role batches (2 discovery agents) + JSearch /estimated-salary Glassdoor benchmarks for salary grounding",
+  "notes": "JSearch /search (live job discovery) endpoint returned 404 on this RapidAPI key this run (while /estimated-salary and /job-details returned 200), so discovery fell back to WebSearch per STEP 3. LinkedIn /jobs/view links expire fast, so durable employer-ATS/board links were preferred and each posting tagged fresh/undated/dated for honesty. ntfy.sh stays egress-blocked; reporting via routine push/email channel.",
+  "resume_source": "repo resumes/resume_master.pdf (real PDF, Bhumi Bhatt)",
+  "jobs_found": 31,
+  "jobs_qualified": 13,
+  "jobs_review": 16,
+  "jobs_skipped": 2,
+  "fraud_detected": 0,
+  "cover_letters_generated": 12,
+  "avg_match_qualified": 82,
+  "avg_salary_estimate_lpa": 10.9,
+  "top_pick": "Deloitte — Analyst Backend Developer (Java), match 91 / trust 95",
+  "deliverables": [
+    "dashboards/dashboard_2026-12-04.html",
+    "cover_letters/2026-12-04_*.txt (12)",
+    "data/applications_log.json (48 total entries, 31 added)"
+  ]
 }
