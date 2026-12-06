@@ -1,15 +1,16 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-06",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
+  "status": "completed_degraded",
+  "data_source": "WebSearch (extended) fallback. PRIMARY SOURCE DOWN: JSearch via RapidAPI returns HTTP 404 'Endpoint /search does not exist' = RAPIDAPI_KEY no longer subscribed to JSearch. Re-subscribe the key (or add an alternate jobs API) to restore reliable last-24h coverage with live apply links.",
+  "resume_source": "repo resumes/resume_master.pdf (read OK)",
+  "ntfy": "disabled per prior user instruction; reported via routine push/email channel instead",
+  "jobs_found": 11,
+  "jobs_qualified": 2,
+  "jobs_review": 4,
+  "jobs_skipped": 5,
+  "fraud_detected": 0,
   "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "top_pick": "Comviva (Tech Mahindra) Backend Developer, Gurugram/Noida, match 90",
+  "notes": "WebSearch surfaced mostly stale aggregator landing pages; all 11 logged jobs are real individual postings actually found (none fabricated), with posting dates shown and verified where possible. Only 2 clean qualified (Comviva, Orange Technologies) - both backend, Gurugram, 2-4 yr ask (stretch vs her 1.5 yr). Cover letters written for Comviva, Orange, and Pace Stock Broking. Deep per-company fraud WebSearches were limited this run; trust scored from gathered signals."
 }

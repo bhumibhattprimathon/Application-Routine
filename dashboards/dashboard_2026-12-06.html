@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-06</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444;
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+    --head:#0f172a; --line:#e2e8f0; --accent:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--head);color:#fff;padding:28px 20px}
+  header h1{margin:0 0 6px;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .card .n{font-size:30px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .c-found .n{color:var(--accent)} .c-qual .n{color:var(--green)} .c-skip .n{color:var(--red)} .c-fraud .n{color:#7c3aed}
+  .notice{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;font-size:14px;color:#92400e;margin:16px 0}
+  .notice b{color:#78350f}
+  .openall{display:block;width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;padding:18px;font-size:18px;font-weight:700;cursor:pointer;margin:18px 0;box-shadow:0 4px 12px rgba(34,197,94,.3)}
+  .openall:hover{filter:brightness(.95)}
+  h2{margin:34px 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .d-green{background:var(--green)} .d-yellow{background:var(--yellow)} .d-red{background:var(--red)}
+  .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .score{font-weight:700;border-radius:6px;padding:2px 8px;display:inline-block;color:#fff;font-size:12px}
+  .s-hi{background:var(--green)} .s-md{background:var(--yellow)} .s-lo{background:var(--red)}
+  .btn{display:inline-block;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+  .btn-open{background:var(--accent);color:#fff}
+  .btn-copy{background:#eef2ff;color:var(--accent);border-color:#c7d2fe;margin-top:4px}
+  .btn-copy.copied{background:var(--green);color:#fff;border-color:var(--green)}
+  .rec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .rec h4{margin:0 0 4px;font-size:15px}
+  .rec .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .rec p{margin:0;font-size:14px}
+  .trend{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .bar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+  .bar-row .lab{width:110px;font-size:13px;color:var(--muted)}
+  .bar{height:26px;background:var(--green);border-radius:6px;min-width:26px;display:flex;align-items:center;justify-content:flex-end;color:#fff;font-size:12px;font-weight:700;padding-right:8px}
+  .cl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .cl .cl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .cl .cl-head b{font-size:15px}
+  .cl pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:0;color:#334155;background:#f8fafc;border-radius:8px;padding:12px;border:1px solid var(--line)}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+  a{color:var(--accent)}
+  @media(max-width:560px){header h1{font-size:18px}.card .n{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-06</h1>
+  <div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR · Immediate joiner · Target 5.5–12 LPA</div>
+</header>
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card c-found"><div class="n">11</div><div class="l">Jobs Found</div></div>
+    <div class="card c-qual"><div class="n">2</div><div class="l">Qualified</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">4</div><div class="l">Review</div></div>
+    <div class="card c-skip"><div class="n">5</div><div class="l">Skipped</div></div>
+    <div class="card c-fraud"><div class="n">0</div><div class="l">Fraud Blocked</div></div>
+    <div class="card"><div class="n" style="color:var(--accent)">89</div><div class="l">Avg Match (Qualified)</div></div>
+    <div class="card"><div class="n" style="color:var(--ink);font-size:20px;padding-top:6px">~14–20 LPA</div><div class="l">Avg Salary Est (Qualified)</div></div>
+  </div>
+
+  <div class="notice">
+    <b>Data-source note (please read):</b> The live jobs API this routine normally uses (JSearch via RapidAPI) is returning <b>404 "endpoint does not exist" — the RapidAPI key is no longer subscribed</b>. Today's run fell back to WebSearch, which mostly returns aggregator landing pages, so reliably confirming "posted in the last 24 hours" with live apply links is limited. Every job below is a <b>real posting actually found in search</b> (none fabricated), with its posting date shown and verified where possible. To restore full daily coverage, re-subscribe the JSearch (RapidAPI) key or wire in an alternate jobs API.
+  </div>
+
+  <button class="openall" onclick="openAll()">🚀 OPEN ALL 2 QUALIFIED JOBS</button>
+
+  <h2><span class="dot d-green"></span> Qualified — Ready to Apply</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary Est.</th><th>Variant</th><th>Posted</th><th>Apply</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td><td><span class="score s-hi">90</span></td><td>92</td>
+        <td><b>Comviva</b><br><span style="color:var(--muted);font-size:12px">Tech Mahindra</span></td>
+        <td>Backend Developer</td><td>Gurugram / Noida</td><td>12–15 LPA</td><td>backend</td><td>12 Nov 2026</td>
+        <td><a class="btn btn-open" href="https://jobfound.org/job/comviva-is-hiring-for-backend-developer-gurugram-noida-india-12-november-2026" target="_blank" rel="noopener">Open Job</a><br>
+            <button class="btn btn-copy" data-cl="comviva">Copy Cover Letter</button></td>
+      </tr>
+      <tr>
+        <td>2</td><td><span class="score s-hi">88</span></td><td>62</td>
+        <td><b>Orange Technologies</b></td>
+        <td>Backend Developer (Java)</td><td>Gurugram</td><td>16–25 LPA</td><td>backend</td><td><b>04 Dec 2026</b><br><span style="color:var(--green);font-size:11px">freshest</span></td>
+        <td><a class="btn btn-open" href="https://jobfound.org/job/orange-technologies-is-hiring-for-backend-developer-java-gurugram-haryana-india-india-4-december-2026" target="_blank" rel="noopener">Open Job</a><br>
+            <button class="btn btn-copy" data-cl="orange">Copy Cover Letter</button></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">Note on both: these ask 2–4 yrs (Bhumi has 1.5) — close stretch; skills fit strongly. Orange uses email-apply via an aggregator, so verify the company on its official site/LinkedIn before sending your CV.</p>
+
+  <h2><span class="dot d-yellow"></span> Review — Worth a Look, Verify First</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Reason for Review</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="score s-hi">75</span></td><td>75</td><td>Pace Stock Broking</td><td>Backend Developer</td><td>Gurugram</td><td>Best experience fit (0–2 yrs) at a real SEBI-registered brokerage. Posting ~3 months old (confirm still open); language may be Python/Django not Java. <b>Cover letter ready.</b></td></tr>
+      <tr><td>2</td><td><span class="score s-hi">73</span></td><td>72</td><td>Kredmint</td><td>SDE-1</td><td>Gurugram/Noida/Delhi/Remote</td><td>Real fintech, SDE-1 in target, remote-friendly across Delhi NCR — but asks 2–4 yrs and JD not confirmed. Verify stack + recency on Cutshort.</td></tr>
+      <tr><td>3</td><td><span class="score s-md">60</span></td><td>50</td><td>Circuvent Technologies</td><td>Backend (Node.js / FastAPI)</td><td>Remote</td><td>Node.js remote fit with Easy Apply, but listed pay 2–3 LPA is well below target and company lightly verified.</td></tr>
+      <tr><td>4</td><td><span class="score s-md">50</span></td><td>50</td><td>CodeFire Technologies</td><td>Junior AI Research Eng. (GenAI)</td><td>Noida</td><td>Junior and AI-aligned (matches her GenAI research interest), but GenAI/Python research focus is off her core Java/JS backend stack; undated.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="dot d-red"></span> Skipped</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Skip Reason</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Virtualyyst</td><td>Junior AI Engineer</td><td><b>Salary:</b> 3–4 LPA listed — below her current 4 LPA and far under the 5.5 LPA target. Also Python/LLM-centric, off core stack.</td></tr>
+      <tr><td>2</td><td>Meesho</td><td>Full Stack Developer (React/Node)</td><td><b>Expired:</b> excellent fit (React+Node+Express, 0–1 yr, 11–16 LPA) but listing validity ended 27 Nov 2026. Watch for a repost — ideal target role.</td></tr>
+      <tr><td>3</td><td>ClanX</td><td>Junior Backend Engineer (Python)</td><td><b>Skill:</b> Python is the primary language — off her Java/JavaScript core. Remote junior role but weak stack overlap.</td></tr>
+      <tr><td>4</td><td>NirwanaAI</td><td>AI/ML Engineer</td><td><b>Stale:</b> posting dated 3 Feb 2025 (and 3–15 yrs / 12–50 LPA — senior). Not a current opening.</td></tr>
+      <tr><td>5</td><td>ShyftLabs</td><td>Backend Developer (Java/Spring)</td><td><b>Expired:</b> 0–2 yr Java/Spring Boot role was a good fit, but listing marked removed May 2025.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>⭐ Top Recommendations</h2>
+  <div class="rec">
+    <h4>1. Comviva (Tech Mahindra) — Backend Developer · match 90</h4>
+    <div class="meta">Gurugram / Noida · 12–15 LPA · 2–4 yrs</div>
+    <p>The single strongest match today. The JD reads almost like Bhumi's resume: Java, Spring Boot, REST APIs, microservices, JUnit/Mockito, Git/CI-CD — all core to her work at Primathon — plus desirable Kafka, Redis, Docker and MongoDB, all of which she has shipped. Comviva is an established Tech Mahindra subsidiary (high trust), and 12–15 LPA sits right in target. The only stretch is the 2–4 yr ask vs her 1.5 yrs; her Payment Gateway project and 5-star Java close that gap. Apply with the tailored cover letter.</p>
+  </div>
+  <div class="rec">
+    <h4>2. Orange Technologies — Backend Developer (Java) · match 88</h4>
+    <div class="meta">Gurugram · 16–25 LPA · 2–4 yrs · posted 04 Dec (freshest)</div>
+    <p>The most recently posted real role this run. Clean Java/Spring Boot/microservices/REST/AWS fit with her EC2/S3/Lambda and Docker/CI-CD experience. Salary is generous. Two caveats: 2–4 yrs experience and comp (16–25 LPA) imply a solid mid-level hire, and it's an email-apply via an aggregator — verify Orange Technologies on its official site/LinkedIn before sending the CV. Worth a confident stretch application.</p>
+  </div>
+  <div class="rec">
+    <h4>3. Pace Stock Broking — Backend Developer · match 75 (review)</h4>
+    <div class="meta">Gurugram · ~6–10 LPA · 0–2 yrs</div>
+    <p>The best experience match: an explicit 0–2 yr backend role at a real, SEBI-registered brokerage — exactly her level. Her Paytm real-time transaction-notification microservices translate directly to a trading backend. Flagged review only because the posting is ~3 months old (confirm it's still open) and may be Python/Django rather than Java. Cover letter is ready if it checks out.</p>
+  </div>
+  <div class="rec">
+    <h4>4. Kredmint — SDE-1 · match 73 (review)</h4>
+    <div class="meta">Gurugram / Noida / Delhi / Remote</div>
+    <p>A remote-friendly SDE-1 at a legitimate fintech, spanning all of Bhumi's preferred locations. SDE-1 is squarely in her target titles and the generalist scope suits her backend+full-stack range. Confirm the exact stack and that it's still open on Cutshort before applying.</p>
+  </div>
+  <div class="rec">
+    <h4>5. Meesho — Full Stack Developer (expired, watch for repost)</h4>
+    <div class="meta">Delhi NCR · 11–16 LPA · 0–1 yr</div>
+    <p>Listed as a recommendation because it is the ideal profile — React + Node + Express, 0–1 yr, 11–16 LPA at a top-trust company — and it should be re-targeted the moment Meesho reposts it. The current listing's validity ended 27 Nov 2026, so it's skipped today. Set a reminder to re-check Meesho's careers page.</p>
+  </div>
+
+  <h2>📊 Run Trend (qualified per scan)</h2>
+  <div class="trend">
+    <div class="bar-row"><div class="lab">2026-08-05</div><div class="bar" style="width:60px">1</div></div>
+    <div class="bar-row"><div class="lab">2026-12-06</div><div class="bar" style="width:120px">2</div></div>
+    <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Based on saved dashboards in <code>dashboards/</code>. The two runs fall in different weeks; shown as run-over-run. Qualified counts are low this run because the live jobs API is unavailable (see data-source note above).</p>
+  </div>
+
+  <h2>✉️ Cover Letters</h2>
+
+  <div class="cl">
+    <div class="cl-head"><b>Comviva — Backend Developer</b><button class="btn btn-copy" data-cl="comviva">COPY</button></div>
+    <pre id="cl-comviva">Dear Hiring Manager,
+
+I'm writing to apply for the Backend Developer role at Comviva, where building scalable microservices on Java and Spring Boot sits at the heart of the work I do every day.
+
+At Primathon I engineer production Java/Spring Boot services and custom admin APIs across seven merchant systems, and I've shipped REST APIs secured with JWT and tested with JUnit and Mockito — directly matching your mandatory requirements. I've also worked with Kafka for event streaming and Redis for caching, two of your desirable skills, and my Distributed Payment Gateway project put 30 REST APIs across four microservices into practice with real fault-tolerance work and query optimization on MySQL and MongoDB.
+
+As an immediate joiner with a 0-day notice period, I can start contributing to your backend team right away and ramp quickly on your stack.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+
+  <div class="cl">
+    <div class="cl-head"><b>Orange Technologies — Backend Developer (Java)</b><button class="btn btn-copy" data-cl="orange">COPY</button></div>
+    <pre id="cl-orange">Dear Hiring Manager,
+
+The Backend Developer (Java) opening at Orange Technologies maps closely to the Java and Spring Boot microservices work I build in production today.
+
+In my current role at Primathon I design admin APIs and backend syncing automation, and I've deployed services on AWS using EC2, S3 and Lambda — aligning with your Java, Spring Boot, REST API and AWS requirements. My CodeAlpha internship had me containerizing order and payment microservices with Docker and MySQL and wiring CI/CD pipelines with Git Actions, covering several of your good-to-have skills. With a 5-Star Gold rating in Java on HackerRank and 250+ DSA problems solved, I bring a strong engineering foundation alongside hands-on delivery.
+
+I'm an immediate joiner, available on a 0-day notice, and ready to contribute to your backend team from day one.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+
+  <div class="cl">
+    <div class="cl-head"><b>Pace Stock Broking — Backend Developer</b><button class="btn btn-copy" data-cl="pace">COPY</button></div>
+    <pre id="cl-pace">Dear Hiring Manager,
+
+I'm excited to apply for the Backend Developer role at Pace Stock Broking Services, where reliable, low-latency backend systems are essential to a trading platform.
+
+My experience fits your 0-2 year requirement precisely: over 1.5 years I've built REST APIs and microservices in Java and Spring Boot, worked with MySQL and MongoDB including query optimization, and handled real-time data pipelines on AWS Timestream and Lambda at Primathon. At Paytm I developed microservices powering real-time transaction notifications for merchants — experience that translates directly to the demands of a fintech trading environment. I'm comfortable on Linux, version-control with Git, and writing clean, tested code with JUnit.
+
+As an immediate joiner available on a 0-day notice, I'd welcome the chance to contribute to your engineering team quickly.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+
+  <footer>Generated 2026-12-06 · Self-contained — no external dependencies · Jobs verified real via WebSearch; none fabricated.</footer>
+</div>
+
+<script>
+  var QUALIFIED_URLS = [
+    "https://jobfound.org/job/comviva-is-hiring-for-backend-developer-gurugram-noida-india-12-november-2026",
+    "https://jobfound.org/job/orange-technologies-is-hiring-for-backend-developer-java-gurugram-haryana-india-india-4-december-2026"
+  ];
+  function openAll(){
+    if(!QUALIFIED_URLS.length){ alert("No qualified jobs to open today."); return; }
+    QUALIFIED_URLS.forEach(function(u){ window.open(u, "_blank"); });
+  }
+  function copyText(txt, btn){
+    var done = function(){
+      var orig = btn.textContent; btn.textContent = "✓ Copied"; btn.classList.add("copied");
+      setTimeout(function(){ btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt); done(); });
+    } else { fallback(txt); done(); }
+  }
+  function fallback(txt){
+    var ta = document.createElement("textarea"); ta.value = txt;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest(".btn-copy"); if(!b) return;
+    var key = b.getAttribute("data-cl");
+    var el = document.getElementById("cl-" + key);
+    if(el){ copyText(el.textContent, b); }
+  });
+</script>
+</body>
+</html>

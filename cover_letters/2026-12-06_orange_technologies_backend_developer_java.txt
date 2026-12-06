@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+The Backend Developer (Java) opening at Orange Technologies maps closely to the Java and Spring Boot microservices work I build in production today.
+
+In my current role at Primathon I design admin APIs and backend syncing automation, and I've deployed services on AWS using EC2, S3 and Lambda — aligning with your Java, Spring Boot, REST API and AWS requirements. My CodeAlpha internship had me containerizing order and payment microservices with Docker and MySQL and wiring CI/CD pipelines with Git Actions, covering several of your good-to-have skills. With a 5-Star Gold rating in Java on HackerRank and 250+ DSA problems solved, I bring a strong engineering foundation alongside hands-on delivery.
+
+I'm an immediate joiner, available on a 0-day notice, and ready to contribute to your backend team from day one.
+
+Best regards,
+Bhumi Bhatt

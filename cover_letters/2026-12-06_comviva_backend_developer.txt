@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the Backend Developer role at Comviva, where building scalable microservices on Java and Spring Boot sits at the heart of the work I do every day.
+
+At Primathon I engineer production Java/Spring Boot services and custom admin APIs across seven merchant systems, and I've shipped REST APIs secured with JWT and tested with JUnit and Mockito — directly matching your mandatory requirements. I've also worked with Kafka for event streaming and Redis for caching, two of your desirable skills, and my Distributed Payment Gateway project put 30 REST APIs across four microservices into practice with real fault-tolerance work and query optimization on MySQL and MongoDB.
+
+As an immediate joiner with a 0-day notice period, I can start contributing to your backend team right away and ramp quickly on your stack.
+
+Best regards,
+Bhumi Bhatt

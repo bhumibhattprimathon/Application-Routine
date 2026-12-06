@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'm excited to apply for the Backend Developer role at Pace Stock Broking Services, where reliable, low-latency backend systems are essential to a trading platform.
+
+My experience fits your 0-2 year requirement precisely: over 1.5 years I've built REST APIs and microservices in Java and Spring Boot, worked with MySQL and MongoDB including query optimization, and handled real-time data pipelines on AWS Timestream and Lambda at Primathon. At Paytm I developed microservices powering real-time transaction notifications for merchants — experience that translates directly to the demands of a fintech trading environment. I'm comfortable on Linux, version-control with Git, and writing clean, tested code with JUnit.
+
+As an immediate joiner available on a 0-day notice, I'd welcome the chance to contribute to your engineering team quickly.
+
+Best regards,
+Bhumi Bhatt
