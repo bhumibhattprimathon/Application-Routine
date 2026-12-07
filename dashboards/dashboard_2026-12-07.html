@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-07</title><style>
+*{box-sizing:border-box}:root{--g:#22c55e;--y:#eab308;--r:#ef4444;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9}
+html,body{margin:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:34px 0 30px}
+h1{margin:0 0 4px;font-size:26px}.sub{color:#94a3b8;font-size:14px;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.card .n{font-size:30px;font-weight:800}.card .l{font-size:12px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.card.g .n{color:#4ade80}.card.y .n{color:#fde047}.card.r .n{color:#f87171}
+.metrics{display:flex;gap:26px;margin-top:16px;color:#e2e8f0;font-size:14px;flex-wrap:wrap}.metrics b{color:#fff;font-size:18px}
+.statuspill{display:inline-block;margin-top:14px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.45);color:#fca5a5;padding:6px 12px;border-radius:20px;font-size:12.5px;font-weight:600}
+.alert{background:#fff7ed;border:1px solid #fdba74;border-left:6px solid #f97316;border-radius:16px;padding:18px 20px;margin-top:22px}
+.alert h2{margin:0 0 6px;font-size:18px;color:#9a3412}.alert p{margin:6px 0;font-size:14px;color:#7c2d12}.alert code{background:#ffedd5;padding:1px 6px;border-radius:5px;font-size:12.5px}
+.alert ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#7c2d12}.alert li{margin:4px 0}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:9px}h2 .dot{width:12px;height:12px;border-radius:50%}.d-g{background:var(--g)}.d-y{background:var(--y)}.d-r{background:var(--r)}
+.s-desc{color:var(--mut);font-size:13px;margin:0 0 14px}.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);background:#f8fafc}tr:hover td{background:#f8fafc}.co{font-weight:700}.reason{color:#475569;max-width:360px}
+.badge{display:inline-block;min-width:34px;text-align:center;padding:3px 8px;border-radius:8px;font-weight:800;color:#fff}.b-green{background:var(--g)}.b-yellow{background:var(--y);color:#422006}.b-red{background:var(--r)}
+.pill{background:#eef2ff;color:#3730a3;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.fresh{background:#ecfdf5;color:#047857;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.stale{background:#fef2f2;color:#b91c1c;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.acts{white-space:nowrap}
+.btn{display:inline-block;border:0;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;margin:2px 3px 2px 0}.btn-open{background:#0f172a;color:#fff}.btn-open.sm{padding:5px 10px}
+.rec{border:1px solid var(--line);border-left:5px solid var(--y);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fffdf5}.rec-h{display:flex;align-items:center;gap:12px}.rec-h .btn{margin-left:auto}
+.rec-n{background:var(--y);color:#422006;font-weight:800;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 30px}.rec-t{font-weight:800}.rec-m{font-size:12.5px;color:var(--mut)}.rec p{margin:10px 0 0;font-size:14px;color:#334155}
+.chart{display:flex;align-items:flex-end;gap:20px;height:170px;padding:10px 6px;border-bottom:2px solid var(--line)}.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}.bar{width:54px;background:linear-gradient(180deg,#4ade80,#16a34a);border-radius:8px 8px 0 0;display:flex;justify-content:center;color:#fff;font-weight:800;font-size:13px;padding-top:6px;min-height:22px}.bar.zero{background:linear-gradient(180deg,#cbd5e1,#94a3b8)}.bar-x{font-size:12px;color:var(--mut)}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;color:#713f12;margin-top:22px}.note b{color:#78350f}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:26px}@media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}}
+</style></head><body>
+<header><div class="wrap"><h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-07</h1>
+<div class="sub">Morning scan for Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR · Immediate joiner</div>
+<div class="cards">
+<div class="card"><div class="n">6</div><div class="l">Postings Verified</div></div>
+<div class="card g"><div class="n">0</div><div class="l">Qualified (apply now)</div></div>
+<div class="card y"><div class="n">4</div><div class="l">To Review</div></div>
+<div class="card r"><div class="n">2</div><div class="l">Skipped</div></div></div>
+<div class="metrics"><div>Fresh entry-level matches: <b>0</b></div><div>Cover letters generated: <b>0</b></div><div>Data source: <b>DEGRADED</b></div></div>
+<div class="statuspill">⚠ Live job-API (JSearch /search) unavailable today — results are a limited WebSearch fallback, not a full 24h scan</div>
+</div></header>
+<div class="wrap">
+
+<div class="alert">
+<h2>⚠ Action needed: the live job feed is down — today's scan is degraded</h2>
+<p>The discovery pipeline normally pulls fresh, &lt;24h postings from the <b>JSearch API (RapidAPI)</b>. Today that endpoint is gated out of the current RapidAPI plan, so no reliable fresh job feed was available. I fell back to plain web search, which only returns aggregator landing pages and stale/cached postings — not dependable same-day listings.</p>
+<p><b>What I checked:</b> <code>jsearch.p.rapidapi.com/search</code> → HTTP 404 "Endpoint does not exist" (plan no longer includes it). <code>/job-details</code> still returns 200, so the key itself is alive — only the <b>search</b> endpoint was dropped. Other RapidAPI job APIs return 403 "not subscribed". ntfy.sh push is still blocked by the egress policy (reported to the routine push/email channel instead).</p>
+<p><b>One-time fix to restore full daily scans:</b></p>
+<ul>
+<li>Re-subscribe/upgrade the <b>JSearch</b> API on RapidAPI so the <code>/search</code> endpoint is included again (the Basic plan includes it), <b>or</b></li>
+<li>Provide a key for an alternative jobs API (e.g. Active-Jobs-DB, LinkedIn-Jobs-Search) and I'll switch the pipeline over.</li>
+</ul>
+<p>Until then, the scan runs in this degraded WebSearch-only mode. The jobs below were found that way and <b>individually verified</b> — none are confirmed-open, entry-level (0–2 yr) matches, so none are recommended for one-click apply.</p>
+</div>
+
+<section><h2><span class="dot d-g"></span>Qualified Jobs (0)</h2>
+<p class="s-desc">Trust ≥ 60 and match ≥ 65, confirmed open and posted within 24h. None today — the live feed that surfaces same-day entry-level roles is down (see banner above). I did <b>not</b> fabricate listings to fill this section.</p>
+</section>
+
+<section><h2><span class="dot d-y"></span>Review — found via WebSearch, verified, each has a catch (4)</h2>
+<p class="s-desc">Real postings that touch Bhumi's profile, but each failed a check (seniority, stack, freshness, or confirmed-open). Listed newest/strongest first. Verify on the company's own careers page before applying.</p>
+<div class="tblwrap"><table><thead><tr><th>#</th><th>Match</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Posted</th><th>Catch / verification note</th><th></th></tr></thead><tbody>
+<tr><td>1</td><td><span class="badge b-yellow">80</span></td><td>55</td>
+<td class="co">Orange Technologies</td><td>Backend Developer (Java)</td><td>Gurugram</td><td><span class="fresh">04-Dec (3d)</span></td>
+<td class="reason">Near-perfect skill match (Java, Spring Boot, Microservices, REST, MySQL, AWS, Hibernate, Git). <b>But</b> asks 2–4 yrs (she has 1.5) and ₹16–25 LPA is above her 12 LPA ceiling — a senior stretch. Apply is by email only via an aggregator; company has limited independent web presence, so trust is moderate. Worth a stretch application if she wants to aim high.</td>
+<td><a class="btn btn-open sm" href="https://jobfound.org/job/orange-technologies-is-hiring-for-backend-developer-java-gurugram-haryana-india-india-4-december-2026" target="_blank" rel="noopener">Open</a></td></tr>
+<tr><td>2</td><td><span class="badge b-yellow">67</span></td><td>90</td>
+<td class="co">Paytm</td><td>Software Engineer (Python/Backend)</td><td>Noida</td><td><span class="fresh">recent</span></td>
+<td class="reason">Strong, credible fintech — and Bhumi <b>interned at Paytm</b> (QR-code microservices), so cultural + domain fit is high. Experience band 1–3 yrs fits her. <b>Catch:</b> JD leans Python/Django/Flask; her core is Java/Node, though backend fundamentals carry over. Verify the exact req on Paytm careers.</td>
+<td><a class="btn btn-open sm" href="https://cutshort.io/job/Java-Developer-Noida-Delhi-Gurugram-Ghaziabad-Faridabad-Paytm-ysYDiPbW" target="_blank" rel="noopener">Open</a></td></tr>
+<tr><td>3</td><td><span class="badge b-yellow">66</span></td><td>85</td>
+<td class="co">Aftershoot</td><td>SDE-1 (Backend) / SDET — Delhi</td><td>New Delhi</td><td><span class="stale">SDE-1 closed</span></td>
+<td class="reason">Credible Techstars AI product company (photo-editing, 100K+ users). The specific <b>SDE-1 Backend</b> listing shows "no longer accepting applications". Their careers page currently lists an <b>SDET</b> role — a real fit for her testing stack (JUnit, Mockito, Selenium, Playwright) — plus senior roles. Watch careers.aftershoot.com.</td>
+<td><a class="btn btn-open sm" href="https://careers.aftershoot.com/" target="_blank" rel="noopener">Open</a></td></tr>
+<tr><td>4</td><td><span class="badge b-yellow">58</span></td><td>80</td>
+<td class="co">Apna Mart</td><td>Backend Engineer (Python/Django)</td><td>Gurugram</td><td><span class="stale">~3 mo old</span></td>
+<td class="reason">Accel-backed retail startup, legit. <b>Catch:</b> the confirmed open role is Python/Django (off her Java/Node core), in-office, and the posting is ~3 months old. The "SDE-1 0–2yr" seen on an aggregator could not be confirmed on their own careers/Wellfound page.</td>
+<td><a class="btn btn-open sm" href="https://wellfound.com/company/apnamart/jobs" target="_blank" rel="noopener">Open</a></td></tr>
+</tbody></table></div></section>
+
+<section><h2><span class="dot d-r"></span>Skipped (2)</h2>
+<p class="s-desc">Verified and ruled out. Dozens of other hits (Naukri / Indeed / Foundit / Internshala) were aggregator <i>landing pages</i> with no verifiable individual fresh posting, so they are not counted here.</p>
+<div class="tblwrap"><table><thead><tr><th>#</th><th>Company</th><th>Role</th><th>Location</th><th>Posted</th><th>Skip reason</th><th></th></tr></thead><tbody>
+<tr><td>1</td><td class="co">Curaa</td><td>SDE 1</td><td>Delhi</td><td>?</td>
+<td class="reason">Experience mismatch + unverifiable: primary source (Jobaaj) says <b>2–5 yrs</b> (an aggregator claimed 0–2 yr). Company identity is ambiguous (healthcare-recruiter vs D2C kitchenware), no Glassdoor/AmbitionBox page under this exact name. Low trust (~40).</td>
+<td><a class="btn btn-open sm" href="https://www.jobaaj.com/job/curaa-sde-1-delhi-india-2-to-5-years-2183308" target="_blank" rel="noopener">Open</a></td></tr>
+<tr><td>2</td><td class="co">Kredmint</td><td>SDE-1 (Java/Spring)</td><td>Gurugram / Noida / Delhi</td><td><span class="stale">08-Nov-2022</span></td>
+<td class="reason">Stale: on verifying, the posting is dated <b>Nov 2022</b> — over 3 years old and almost certainly closed. Skill match is good (Java 8, Spring Boot, microservices) but the role is dead; a live search result surfaced a long-expired cache.</td>
+<td><a class="btn btn-open sm" href="https://cutshort.io/job/SDE-1-Gurugram-Noida-Delhi-Ghaziabad-Faridabad-Kredmint-7PtC1roH" target="_blank" rel="noopener">Open</a></td></tr>
+</tbody></table></div></section>
+
+<section><h2>Weekly / run trend — qualified jobs per scan</h2>
+<p class="s-desc">Qualified counts across available scan history. Today's zero reflects the data-source outage, not an empty market — the Aug 05 run (live JSearch feed) found a clean match.</p>
+<div class="chart">
+<div class="bar-wrap"><div class="bar" style="height:70px">1</div><div class="bar-x">Aug 05<br><span style="font-size:10px">JSearch (live)</span></div></div>
+<div class="bar-wrap"><div class="bar zero" style="height:22px">0</div><div class="bar-x">Dec 07<br><span style="font-size:10px">WebSearch (degraded)</span></div></div>
+</div>
+</section>
+
+<section><h2>Cover letters (0)</h2>
+<p class="s-desc">None generated. The rule is match ≥ 75 <b>and</b> trust ≥ 60 <b>and</b> a confirmed-open, appropriately-levelled role. Orange Technologies clears the match bar but is a 2–4 yr senior stretch with moderate trust (55); Paytm clears trust but not match (67). Writing a tailored letter for a closed or mis-levelled role would waste Bhumi's time, so none were written today.</p>
+</section>
+
+<div class="note"><b>How to read today:</b> This was an honest degraded run. No jobs were invented to fill the dashboard. The single most useful action is the one in the orange banner — restore the JSearch <code>/search</code> subscription (or hand me an alternate jobs-API key) — which brings back the full daily feed of fresh, same-day entry-level postings. Once that's done, tomorrow's 8 AM scan returns to normal.</div>
+
+<footer>Generated automatically for Bhumi Bhatt · 2026-12-07 · degraded (WebSearch fallback) run · all postings individually verified, none fabricated</footer>
+</div></body></html>
