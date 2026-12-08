@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-08</title>
+<style>
+  :root { --green:#22c55e; --yellow:#eab308; --red:#ef4444; --ink:#0f172a; --muted:#64748b;
+           --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink);
+          background:var(--bg); line-height:1.45; }
+  header { background:#0f172a; color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 4px; font-size:22px; letter-spacing:.3px; }
+  header .sub { color:#94a3b8; font-size:13px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 60px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; text-align:center; }
+  .card .n { font-size:28px; font-weight:700; }
+  .card .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:4px; }
+  .card.q .n { color:var(--green); } .card.s .n { color:var(--red); } .card.r .n { color:var(--yellow); }
+  .openall { display:block; width:100%; padding:18px; font-size:18px; font-weight:700; color:#fff;
+              background:var(--green); border:none; border-radius:12px; cursor:pointer; margin:8px 0 6px; }
+  .openall:hover { filter:brightness(.95); }
+  .hint { font-size:12px; color:var(--muted); text-align:center; margin-bottom:22px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px 6px;
+             margin:18px 0; }
+  h2 { font-size:16px; margin:2px 0 12px; display:flex; align-items:center; gap:8px; }
+  h2 .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+  .dot.g { background:var(--green);} .dot.y { background:var(--yellow);} .dot.rd { background:var(--red);}
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); }
+  .badge { display:inline-block; min-width:30px; text-align:center; padding:3px 8px; border-radius:20px;
+            color:#fff; font-weight:700; }
+  .badge.green { background:var(--green);} .badge.yellow { background:var(--yellow);}
+  .muted { color:var(--muted); font-size:11px; }
+  .variant { background:#e2e8f0; border-radius:6px; padding:2px 7px; font-size:11px; }
+  .reason { color:#334155; font-size:12px; max-width:420px; }
+  .status { background:#fee2e2; color:#b91c1c; border-radius:6px; padding:2px 7px; font-size:11px; }
+  .actions { white-space:nowrap; }
+  .btn { display:inline-block; border:none; border-radius:8px; padding:7px 11px; font-size:12px;
+          cursor:pointer; text-decoration:none; font-weight:600; }
+  .btn.open { background:#0f172a; color:#fff; }
+  .btn.copy { background:#e2e8f0; color:#0f172a; margin-left:6px; }
+  .btn.small { padding:5px 9px; }
+  .rec { border-left:4px solid var(--green); background:#f8fafc; padding:10px 14px; border-radius:8px; margin:10px 0; }
+  .rechead { font-size:14px; margin-bottom:4px; }
+  .rank { background:var(--green); color:#fff; border-radius:6px; padding:1px 8px; font-weight:700; }
+  .recscore { float:right; font-size:12px; color:var(--muted); }
+  .rec p { font-size:13px; color:#334155; margin:6px 0 10px; }
+  .barrow { display:flex; align-items:center; gap:10px; margin:7px 0; }
+  .barlabel { width:90px; font-size:12px; color:var(--muted); }
+  .bartrack { flex:1; background:#e2e8f0; border-radius:6px; overflow:hidden; }
+  .barfill { background:var(--green); color:#fff; font-size:11px; font-weight:700; text-align:right;
+              padding:3px 8px; border-radius:6px; min-width:22px; }
+  .clbox { border:1px solid var(--line); border-radius:10px; padding:12px; margin:12px 0; background:#f8fafc; }
+  .clhead { font-size:13px; margin-bottom:8px; }
+  .cltext { white-space:pre-wrap; font-family:inherit; font-size:13px; color:#1e293b; margin:0; }
+  .copybtn { float:right; background:var(--green); color:#fff; border:none; border-radius:6px;
+              padding:4px 10px; font-size:11px; cursor:pointer; font-weight:700; }
+  .note { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13px;
+           color:#92400e; margin:18px 0; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:30px; }
+  @media (max-width:640px) { .recscore{float:none; display:block;} th:nth-child(7),td:nth-child(7){display:none;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-08</h1>
+  <div class="sub">Morning scan for Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR · immediate joiner</div>
+</header>
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card"><div class="n">13</div><div class="l">Jobs Found</div></div>
+    <div class="card q"><div class="n">2</div><div class="l">Qualified</div></div>
+    <div class="card r"><div class="n">6</div><div class="l">Review</div></div>
+    <div class="card s"><div class="n">5</div><div class="l">Skipped</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Fraud Blocked</div></div>
+    <div class="card"><div class="n">85.0</div><div class="l">Avg Match (Qual)</div></div>
+  </div>
+
+  <button class="openall" onclick="openAll()">OPEN ALL 2 QUALIFIED JOBS</button>
+  <div class="hint">Opens each verified apply link in a new tab. If your browser blocks pop-ups, allow them for this page.</div>
+
+  <div class="note"><strong>Heads-up:</strong> The top pick — Associate Software Engineer at agilon health (MPHIN), Gurugram —
+    closes <strong>9 Dec 2026 (tomorrow)</strong>. Apply to that one first.
+    &nbsp;|&nbsp; Note: the JSearch live-feed API subscription has lapsed, so today's scan used web search + direct
+    verification of each listing. Renew the RapidAPI JSearch subscription to restore the higher-volume live feed.</div>
+
+  <section>
+    <h2><span class="dot g"></span>Qualified — Ready to Apply (2)</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th>
+        <th>Salary Est.</th><th>Resume</th><th>Apply</th><th>Actions</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td><span class="badge green">90</span></td>
+        <td>87</td>
+        <td>agilon health (MPHIN India)</td>
+        <td>Associate Software Engineer</td>
+        <td>Gurugram<br><span class="muted">30 Nov — apply by 9 Dec 2026</span></td>
+        <td>6–10 LPA (est)</td>
+        <td><span class="variant">backend</span></td>
+        <td>External (Workday)</td>
+        <td class="actions">
+          <a class="btn open" href="https://agilonhealth.wd1.myworkdayjobs.com/External/job/India_Gurgaon/Associate-Software-Engineer_R003700-1" target="_blank" rel="noopener">Open Job</a>
+          <button class="btn copy" onclick="copyCL('cl0')">Copy Cover Letter</button>
+        </td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><span class="badge green">80</span></td>
+        <td>92</td>
+        <td>NIIT</td>
+        <td>Associate Software Engineer</td>
+        <td>Gurugram<br><span class="muted">5 Dec 2026</span></td>
+        <td>4–6 LPA (est) — salary risk</td>
+        <td><span class="variant">master</span></td>
+        <td>External (NIIT Careers)</td>
+        <td class="actions">
+          <a class="btn open" href="https://jobs.niit.com/NIITMTS/job/Gurgaon%2C-Haryana-ASSOCIATE-SOFTWARE-ENGINEER/62105844/" target="_blank" rel="noopener">Open Job</a>
+          <button class="btn copy" onclick="copyCL('cl1')">Copy Cover Letter</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot g"></span>Top Recommendations</h2>
+    
+      <div class="rec">
+        <div class="rechead"><span class="rank">#1</span> <strong>Associate Software Engineer</strong> @ agilon health (MPHIN India)
+          <span class="recscore">Match 90 · Trust 87</span></div>
+        <p>Near-perfect skill match: the JD asks for Java, SQL + relational DBs, Git and CS fundamentals (all core to Bhumi), with nice-to-haves AWS, Docker, REST APIs, microservices, React and CI/CD — nearly every one already on her resume. The role is building APIs and data pipelines, exactly her Primathon/Paytm work. 0–2 yrs fits her 1.5. Gurugram, immediate joiner welcome. Verified live on agilon&#x27;s Workday ATS. DEADLINE 9 Dec — apply first.</p>
+        <a class="btn open small" href="https://agilonhealth.wd1.myworkdayjobs.com/External/job/India_Gurgaon/Associate-Software-Engineer_R003700-1" target="_blank" rel="noopener">Open Job</a>
+      </div>
+      <div class="rec">
+        <div class="rechead"><span class="rank">#2</span> <strong>Associate Software Engineer</strong> @ NIIT
+          <span class="recscore">Match 80 · Trust 92</span></div>
+        <p>Established, highly trusted brand (NIIT, founded 1981, 1,001–5,000 employees, HQ Gurugram). Entry role wanting Java / JavaScript / C++ fundamentals + strong problem-solving — Bhumi&#x27;s 5-Star Gold Java, 250+ DSA problems and 1.5 yrs of code-review / debugging experience put her ahead of the 0–1 yr bar. Clean Gurugram match, posted just 3 days ago. One caveat: entry NIIT pay may land near/just under her 5.5 LPA floor — confirm the offer band.</p>
+        <a class="btn open small" href="https://jobs.niit.com/NIITMTS/job/Gurgaon%2C-Haryana-ASSOCIATE-SOFTWARE-ENGINEER/62105844/" target="_blank" rel="noopener">Open Job</a>
+      </div>
+  </section>
+
+  <section>
+    <h2><span class="dot y"></span>Review — Verify Before Applying (6)</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th>
+        <th>Salary Est.</th><th>Reason</th><th></th></tr></thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td><span class="badge yellow">64</span></td>
+        <td>95</td>
+        <td>Pitney Bowes</td>
+        <td>Advisory Software Engineer</td>
+        <td>Noida</td>
+        <td>7–12 LPA (est)</td>
+        <td class="reason">Top NYSE-listed MNC, fresher batch 2024–26, verified live on Workday. All infra skills match (REST APIs, Docker, MongoDB, NoSQL, microservices, cloud, TDD, Jenkins) — BUT the primary language is GoLang, which isn&#x27;t on her resume. Very learnable for a strong Java dev; apply as a stretch and tailor the resume toward Go/cloud.</td>
+        <td><a class="btn open small" href="https://pitneybowes.wd1.myworkdayjobs.com/PBCareers/job/IN-Sector-142-Noida/Advisory-Software-Engineer_R22529" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><span class="badge yellow">70</span></td>
+        <td>80</td>
+        <td>CashKaro</td>
+        <td>MERN Stack Developer (Full Stack)</td>
+        <td>Gurugram</td>
+        <td>7–12 LPA (est)</td>
+        <td class="reason">Reputable funded Gurugram company; MERN (React/Node/MongoDB) is a clean fit for her full-stack variant. Listing surfaced via Indeed dated ~Oct 2026, so FRESHNESS UNCONFIRMED — verify it&#x27;s still open on CashKaro careers / LinkedIn before applying (link is a search).</td>
+        <td><a class="btn open small" href="https://www.google.com/search?q=CashKaro+MERN+Stack+Developer+Gurugram+careers" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><span class="badge yellow">73</span></td>
+        <td>50</td>
+        <td>PerfectKode Software Technologies</td>
+        <td>Java Spring Boot Developer</td>
+        <td>Noida</td>
+        <td>5–8 LPA (est)</td>
+        <td class="reason">Strong Java/Spring Boot fit and the 1–3 yr band includes her 1.5 yrs. Company is small / lightly verified — confirm legitimacy (website, employees, reviews) and that the posting is current (link is a search).</td>
+        <td><a class="btn open small" href="https://www.google.com/search?q=PerfectKode+Software+Technologies+Java+Spring+Boot+Developer+Noida" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><span class="badge yellow">72</span></td>
+        <td>52</td>
+        <td>Quicktouch Technologies</td>
+        <td>Backend Developer (Java / Spring Boot)</td>
+        <td>Pitampura, Delhi</td>
+        <td>5–8 LPA (est)</td>
+        <td class="reason">Java/Spring Boot, 1–2 yrs, and local to Delhi (Pitampura). Company lightly verified — check it out before applying (link is a search).</td>
+        <td><a class="btn open small" href="https://www.google.com/search?q=Quicktouch+Technologies+Backend+Developer+Java+Spring+Boot+Delhi" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><span class="badge yellow">66</span></td>
+        <td>58</td>
+        <td>Payomatix Technologies</td>
+        <td>Full Stack Developer (Java, Spring, Angular)</td>
+        <td>Delhi</td>
+        <td>6–10 LPA (est)</td>
+        <td class="reason">Fintech full-stack, explicitly immediate-joiner — a plus. But asks 2+ yrs (she&#x27;s 1.5) and is Angular + Java 8 / Tomcat (she&#x27;s React). Stretch; verify company and posting.</td>
+        <td><a class="btn open small" href="https://www.google.com/search?q=Payomatix+Technologies+Full+Stack+Developer+Delhi+careers" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><span class="badge yellow">65</span></td>
+        <td>70</td>
+        <td>Konrad</td>
+        <td>MERN Developer (entry-level)</td>
+        <td>Gurugram</td>
+        <td>6–10 LPA (est)</td>
+        <td class="reason">Listing is explicitly pitched at entry-level MERN developers — good level fit. Confirm Gurugram location and freshness (link is a search).</td>
+        <td><a class="btn open small" href="https://www.google.com/search?q=Konrad+MERN+Developer+Gurugram+entry+level+careers" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot rd"></span>Skipped (5)</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Location</th><th>Status</th><th>Skip Reason</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td>IBM</td>
+        <td>Full Stack Developer (1–2 yrs)</td>
+        <td>Delhi NCR</td>
+        <td><span class="status">expired_skip</span></td>
+        <td class="reason">EXPIRED (verified): closing date 29 Jul 2025 has passed — no longer accepting applications. Would otherwise have been a top match (Java/Python/Node, 1–2 yrs, hybrid Delhi).</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Atlys</td>
+        <td>Backend Engineer</td>
+        <td>Delhi</td>
+        <td><span class="status">experience_skip</span></td>
+        <td class="reason">Experience: posting (1 Dec 2026) asks 3–5 yrs backend; she has 1.5. Reputable funded startup — worth revisiting as she gains seniority.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>GIRI Consultancy / Pagaar India</td>
+        <td>Junior Machine Learning &amp; AI Engineer</td>
+        <td>Delhi NCR</td>
+        <td><span class="status">low_match_skip</span></td>
+        <td class="reason">Skill: Python + TensorFlow/PyTorch/Scikit-learn ML role — off her Java/JS backend stack. &#x27;Consultancy&#x27;, lightly verified; pay ~40–60k/mo (~5–7 LPA).</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Infosys</td>
+        <td>Generative AI (5–9 yrs)</td>
+        <td>Delhi NCR</td>
+        <td><span class="status">experience_skip</span></td>
+        <td class="reason">Experience: 5–9 yrs senior GenAI/Python role (listing tag said &#x27;Entry level&#x27; but title and years say senior) — beyond her level and off-stack.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Founding AI Engineer (startup, via Frontrunner)</td>
+        <td>Founding AI Engineer</td>
+        <td>Gurgaon</td>
+        <td><span class="status">low_match_skip</span></td>
+        <td class="reason">Skill: LLM-agent founding role (Python, LLM agents, CDP) — needs LLM/agent tooling not on her resume. High pay (₹20L–1Cr) but off-stack and likely senior.</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qualified per Scan (trend)</h2>
+    
+      <div class="barrow">
+        <div class="barlabel">2026-08-05</div>
+        <div class="bartrack"><div class="barfill" style="width:50%">1</div></div>
+      </div>
+      <div class="barrow">
+        <div class="barlabel">2026-12-08</div>
+        <div class="bartrack"><div class="barfill" style="width:100%">2</div></div>
+      </div>
+    <div class="muted" style="margin:6px 0 10px">Scans run intermittently, not daily — bars show qualified count per scan date on file.</div>
+  </section>
+
+  <section>
+    <h2>Cover Letters</h2>
+    
+    <div class="clbox">
+      <div class="clhead"><strong>agilon health (MPHIN India)</strong> — Associate Software Engineer
+        <button class="copybtn" onclick="copyCL('cl0')">COPY</button></div>
+      <pre id="cl0" class="cltext">Dear Hiring Manager,
+
+I&#x27;m applying for the Associate Software Engineer role at agilon health (MPHIN) in Gurugram, where building software that connects clinical, claims, and operational data maps directly to the backend systems work I do today.
+
+At Primathon I engineer admin APIs and backend syncing automation across seven merchant systems, and I&#x27;ve built REST APIs and data pipelines on AWS (Timestream, S3, Lambda) — the same API-and-data-pipeline responsibilities this role describes. My core stack is Java and SQL with MySQL and MongoDB, I version everything in Git, and I write unit and integration tests with JUnit and Mockito, so your required skills and CI/CD expectations line up with how I already work. I&#x27;ve also shipped production microservices at Paytm and on a 30-API distributed payment gateway.
+
+I&#x27;m an immediate joiner (zero notice), based in Delhi, and can contribute to feature delivery and code reviews from week one while quickly learning your healthcare data domain.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+    <div class="clbox">
+      <div class="clhead"><strong>NIIT</strong> — Associate Software Engineer
+        <button class="copybtn" onclick="copyCL('cl1')">COPY</button></div>
+      <pre id="cl1" class="cltext">Dear Hiring Manager,
+
+I&#x27;d like to apply for the Associate Software Engineer position at NIIT in Gurugram, and contribute to building, testing, and maintaining application code alongside your engineering team.
+
+My strongest foundations match what you&#x27;re looking for: 5-Star Gold Java certification on HackerRank with 250+ DSA problems solved, plus hands-on JavaScript and C++. Over 1.5 years at Primathon and Paytm I&#x27;ve written clean, documented code, taken part in code reviews, and debugged and optimized backend microservices — raising service reliability by 67% in one case. The work this role centers on is exactly what I enjoy: careful code, performance testing, and close collaboration with QA and product.
+
+As an immediate joiner based in Delhi with a 9.3 CGPA in Computer Science, I&#x27;m ready to ramp quickly and grow with emerging technologies at a company that has shaped India&#x27;s tech-skilling landscape since 1981.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+  </section>
+
+  <footer>Generated by Claude Code · LinkedIn morning scan · 2026-12-08 · 13 roles reviewed, 2 qualified</footer>
+</div>
+
+<script>
+  var QUAL_URLS = ["https://agilonhealth.wd1.myworkdayjobs.com/External/job/India_Gurgaon/Associate-Software-Engineer_R003700-1", "https://jobs.niit.com/NIITMTS/job/Gurgaon%2C-Haryana-ASSOCIATE-SOFTWARE-ENGINEER/62105844/"];
+  function openAll() {
+    if (!QUAL_URLS.length) { alert("No qualified jobs to open."); return; }
+    QUAL_URLS.forEach(function(u) { window.open(u, "_blank"); });
+  }
+  function copyCL(id) {
+    var el = document.getElementById(id);
+    var txt = el ? el.innerText : "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ flash(id); }, function(){ fallback(txt); });
+    } else { fallback(txt); }
+  }
+  function fallback(txt) {
+    var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+    t.select(); try { document.execCommand("copy"); } catch(e) {} document.body.removeChild(t);
+  }
+  function flash(id) {
+    var el = document.getElementById(id); if(!el) return;
+    el.style.outline = "2px solid #22c55e";
+    setTimeout(function(){ el.style.outline = "none"; }, 600);
+  }
+</script>
+</body>
+</html>

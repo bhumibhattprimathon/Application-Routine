@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'm applying for the Associate Software Engineer role at agilon health (MPHIN) in Gurugram, where building software that connects clinical, claims, and operational data maps directly to the backend systems work I do today.
+
+At Primathon I engineer admin APIs and backend syncing automation across seven merchant systems, and I've built REST APIs and data pipelines on AWS (Timestream, S3, Lambda) — the same API-and-data-pipeline responsibilities this role describes. My core stack is Java and SQL with MySQL and MongoDB, I version everything in Git, and I write unit and integration tests with JUnit and Mockito, so your required skills and CI/CD expectations line up with how I already work. I've also shipped production microservices at Paytm and on a 30-API distributed payment gateway.
+
+I'm an immediate joiner (zero notice), based in Delhi, and can contribute to feature delivery and code reviews from week one while quickly learning your healthcare data domain.
+
+Best regards,
+Bhumi Bhatt
