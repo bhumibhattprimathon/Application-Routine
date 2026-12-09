@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-09</title>
+<style>
+  :root{--bg:#0f172a;--panel:#fff;--ink:#0f172a;--muted:#64748b;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--border:#e2e8f0;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.5}
+  header{background:var(--bg);color:#fff;padding:28px 16px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+  h1{margin:0 0 4px;font-size:22px}
+  .sub{color:#94a3b8;font-size:14px}
+  main{padding:20px 0 60px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:28px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .banner{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid var(--yellow);border-radius:10px;padding:16px 18px;margin:18px 0}
+  .banner h2{margin:0 0 8px;font-size:17px;color:#b45309}
+  .banner code{background:#fef3c7;padding:1px 6px;border-radius:5px;font-size:13px}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin:16px 0}
+  .panel h2{margin:0 0 12px;font-size:17px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+  .tag.closed{background:#fee2e2;color:#b91c1c}
+  .tag.unver{background:#fef9c3;color:#854d0e}
+  ol{margin:8px 0 0;padding-left:20px}
+  ol li{margin:6px 0}
+  .steps{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 18px}
+  .steps h2{color:#1d4ed8}
+  a{color:#2563eb}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0}
+  .muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-09</h1>
+    <div class="sub">Morning scan for Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR &amp; Remote</div>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="cards">
+    <div class="card"><div class="n" style="color:var(--green)">0</div><div class="l">Live Qualified</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">2</div><div class="l">Unverified Leads</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">6</div><div class="l">Found but Expired</div></div>
+    <div class="card"><div class="n" style="color:var(--muted)">0</div><div class="l">Fraud Blocked</div></div>
+  </div>
+
+  <div class="banner">
+    <h2>⚠️ Degraded run — no live jobs delivered today</h2>
+    <p>The reliable discovery engine (<strong>JSearch API via RapidAPI</strong>) is down this morning. Its detail endpoints work
+    (<code>/estimated-salary</code> → 200, <code>/job-details</code> → 200), but the search endpoints that actually find jobs return
+    <strong>404 "Endpoint does not exist"</strong> (<code>/search</code>, <code>/search-filters</code>). The <code>RAPIDAPI_KEY</code>
+    is valid and subscribed — the <strong>/search route is not enabled on the current plan/quota</strong>, or JSearch gated it.</p>
+    <p>The WebSearch fallback can't reach LinkedIn postings (gated) and the individual postings it does surface are overwhelmingly
+    stale — <strong>6 of 6 verifiable candidates were confirmed closed or over a year old.</strong> Rather than fill this dashboard
+    with dead "apply" links, it documents the outage and the fix.</p>
+  </div>
+
+  <div class="steps">
+    <h2>🔧 To get live jobs flowing again</h2>
+    <ol>
+      <li>Open RapidAPI → <strong>JSearch</strong> subscription and confirm the plan includes the <code>/search</code> endpoint and has remaining monthly quota. The current key reaches JSearch but <code>/search</code> returns 404, which usually means the route isn't enabled for the active plan or the quota is exhausted.</li>
+      <li>If JSearch changed its API, update the routine's endpoint, or subscribe to an equivalent live jobs API (e.g. a jobs/LinkedIn data API) and swap the <code>RAPIDAPI_KEY</code> host/path.</li>
+      <li>Re-run the morning scan — with <code>/search</code> live, prior runs returned ~17 fresh &lt;24h postings with working apply links.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>Candidates found via WebSearch — verified status</h2>
+    <p class="muted">These matched Bhumi's profile on paper, but each was checked and is not actionable today. Listed for transparency.</p>
+    <table>
+      <thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Fit</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>EY</td><td>Backend Developer (Junior) — Java, Spring Boot, Kafka</td><td>Noida</td><td>Strong (&lt;3yr)</td><td><span class="tag closed">Closed · posted Jun 16</span></td></tr>
+        <tr><td>Kuvaka Tech</td><td>Backend Developer — Node.js / NestJS (~5-6 LPA)</td><td>Remote</td><td>Good (1.5+ yr)</td><td><span class="tag closed">Closed · HTTP 410</span></td></tr>
+        <tr><td>Makunai Global</td><td>SDE-1 — Python / FastAPI / Django</td><td>Noida</td><td>Partial</td><td><span class="tag closed">Closed</span></td></tr>
+        <tr><td>bigohtech</td><td>Full Stack Engineer — React + Spring Boot</td><td>NCR</td><td>Good (1-2 yr)</td><td><span class="tag closed">Closed</span></td></tr>
+        <tr><td>Capgemini</td><td>Cloud Engineer (AWS) — AWS, Docker, K8s</td><td>Gurugram</td><td>Partial (1-3 yr)</td><td><span class="tag closed">Closed · ~1yr old</span></td></tr>
+        <tr><td>CloudSufi</td><td>Associate Python Engineer</td><td>Noida / Delhi</td><td>Partial (0-2 yr)</td><td><span class="tag closed">Stale · Nov 2025</span></td></tr>
+        <tr><td>Digitalxnode</td><td>Junior DevOps Engineer — AWS, Docker</td><td>Gurugram</td><td>Partial</td><td><span class="tag unver">Unverified · Foundit 403 (search said ~10h old)</span></td></tr>
+        <tr><td>Zyient</td><td>SDE 1, Apps Team — Spring Boot microservices</td><td>Noida</td><td>Good (2-4 yr)</td><td><span class="tag unver">Unverified (search said dated Dec 7)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:12px">The two unverified leads could be live but couldn't be confirmed this run. Worth a manual check if JSearch stays down:
+    search "Zyient SDE 1 Noida" and "Digitalxnode Junior DevOps Gurugram" directly on the companies' pages / LinkedIn.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Run facts</h2>
+    <table>
+      <tbody>
+        <tr><th>Resume</th><td>Read OK — downloaded fresh from your Google Drive link; matches repo copy. Backend-focused, 1.5 yr, Java/Spring Boot/Node/React/AWS.</td></tr>
+        <tr><th>History</th><td>Read OK — last real scan was <strong>2026-08-05 (≈4 months ago)</strong>. Dedup history intact.</td></tr>
+        <tr><th>Searches run</th><td>11 WebSearches across all 5 batches + 10 WebFetch/API verification calls.</td></tr>
+        <tr><th>ntfy</th><td>Disabled per your earlier instruction; reported via push/email channel.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Generated 2026-12-09 · degraded run · no live apply links to show · fix JSearch /search to resume normal scans</footer>
+</main>
+</body>
+</html>

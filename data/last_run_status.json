@@ -1,15 +1,37 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-09",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "status": "degraded",
+  "data_source": "WebSearch fallback only — primary JSearch /search endpoint unavailable",
+  "resume_source": "downloaded fresh from user's Google Drive link; matches repo resumes/resume_master.pdf",
+  "ntfy": "disabled per user instruction; reported via routine push/email channel",
+  "primary_source_failure": {
+    "api": "JSearch (RapidAPI)",
+    "working_endpoints": ["/estimated-salary (200)", "/job-details (200)"],
+    "broken_endpoints": ["/search (404 'Endpoint does not exist')", "/search-filters (404 'Endpoint does not exist')"],
+    "diagnosis": "RAPIDAPI_KEY is valid and subscribed (detail endpoints respond 200), but the JSearch search-family endpoints return 404. This indicates the /search route is not enabled on the current RapidAPI plan/quota, or JSearch changed/gated the search route. Needs user action: check the JSearch subscription on RapidAPI (plan tier + monthly quota for /search).",
+    "action_required": "Re-enable or upgrade the JSearch subscription on RapidAPI so /search works again, OR point the routine at an alternative live jobs API."
+  },
+  "fallback_result": {
+    "method": "WebSearch across all 5 batches (backend, full-stack, software-eng, AI/ML, platform/cloud) + per-posting WebFetch verification",
+    "finding": "WebSearch returns no individual LinkedIn postings (gated) and the individual postings it does surface (Wellfound, Foundit, Keka, Recruitee, aggregators) are overwhelmingly STALE. 6 of 6 verifiable candidates were confirmed CLOSED or 1+ year old.",
+    "verified_closed": [
+      "Makunai Global — SDE-1 (Python/FastAPI/Django), Noida — CLOSED ('not available anymore')",
+      "bigohtech — Full Stack Engineer (React+Spring Boot) — CLOSED ('not available anymore')",
+      "Kuvaka Tech — Backend Developer (Node.js/NestJS), Remote, ~5-6 LPA — CLOSED (HTTP 410 Gone)",
+      "EY — Backend Developer (Junior), Noida, Java/Spring Boot/Kafka — CLOSED (posted 2026-06-16, no longer accepting)",
+      "Capgemini — Cloud Engineer (AWS), Gurugram, 1-3 yr — likely CLOSED (posted ~1 year ago)",
+      "CloudSufi — Associate Python Engineer, Noida/Delhi — STALE (dated 2025-11-19)"
+    ],
+    "unverified_recent_leads": [
+      "Digitalxnode — Junior DevOps Engineer, Gurugram (WebSearch indicated ~10h old; could not verify, Foundit returned HTTP 403)",
+      "Zyient — SDE 1 Apps Team, Noida, Spring Boot, 2-4 yr (WebSearch indicated dated Dec 7; could not verify live status)"
+    ]
+  },
+  "jobs_found_live_qualified": 0,
+  "jobs_qualified": 0,
+  "jobs_review": 2,
+  "jobs_skipped": 6,
+  "fraud_detected": 0,
+  "notes": "No confirmed-live, apply-ready jobs produced today because the reliable discovery engine (JSearch /search) is down and the WebSearch fallback only yields expired postings. Dashboard for 2026-12-09 documents the outage rather than presenting dead apply links. Resume + history read successfully; dedup history intact (last real scan 2026-08-05, 4 months ago)."
 }
