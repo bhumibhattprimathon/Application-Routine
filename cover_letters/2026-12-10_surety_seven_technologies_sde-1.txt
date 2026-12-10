@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the SDE-1 role at Surety Seven Technologies, where building reliable web services for a surety-bonds and insurance-tech platform maps directly onto the production systems I ship every day.
+
+At Primathon I engineer backend syncing automation and admin APIs across seven merchant systems, and at Paytm I built and optimized microservices powering real-time transaction flows. That work rests on exactly the stack in your posting: Node.js and Express on the server, React.js on the client, and SQL/MySQL for data — with REST APIs tying them together. I've also worked end-to-end, from schema design to deployment, which fits a lean SDE-1 who owns features across the stack.
+
+As a 0-day-notice immediate joiner, I can start contributing to your sprints right away, and I pick up new tooling (Next.js, TypeScript) quickly — I earned 5-Star Gold in Java on HackerRank by solving 250+ DSA problems, so new syntax rarely slows me down.
+
+I'd welcome the chance to help strengthen Surety Seven's platform.
+
+Best regards,
+Bhumi Bhatt

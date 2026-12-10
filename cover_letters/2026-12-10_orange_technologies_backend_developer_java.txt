@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I'm applying for the Backend Developer (Java) position at Orange Technologies, a role that reads almost line-for-line like the backend work I already do.
+
+My core strength is Java with Spring Boot and microservices: at Primathon I build admin APIs and automated backend workflows that cut manual operational effort by 70%, and I architected a distributed payment gateway of 30 REST APIs across four services, applying system-design principles for scalability and fault tolerance. Your required stack — Spring Framework, REST API design, MySQL with query optimization, Hibernate/JPA, and AWS deployment — is the same toolkit I used to integrate AWS Timestream, S3, and Lambda into real-time data pipelines. I also version with Git and build with Maven daily.
+
+I'm an immediate joiner with 0 days notice, ready to take ownership of services and ship from my first sprint, and my AWS Developer Associate certification means I'm already comfortable deploying backend services to the cloud.
+
+I'd be glad to discuss how my Spring Boot and microservices experience can contribute to your backend team.
+
+Best regards,
+Bhumi Bhatt

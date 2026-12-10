@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-10</title>
+<style>
+  :root{
+    --green:#22c55e; --green-d:#15803d; --yellow:#eab308; --yellow-d:#a16207;
+    --red:#ef4444; --red-d:#b91c1c; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:28px 20px}
+  header h1{margin:0 0 6px;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:13px}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:30px;font-weight:800;line-height:1}
+  .card .l{font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
+  .card.g .n{color:var(--green-d)} .card.y .n{color:var(--yellow-d)} .card.r .n{color:var(--red-d)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px}
+  .pill b{color:var(--ink)}
+  .cta{display:block;width:100%;border:0;cursor:pointer;background:var(--green);color:#042f14;font-weight:800;
+       font-size:18px;padding:18px;border-radius:14px;margin:6px 0 10px;box-shadow:0 6px 18px rgba(34,197,94,.35)}
+  .cta:hover{filter:brightness(1.05)}
+  .cta.secondary{background:#fde68a;color:#422006;box-shadow:none;font-size:15px;padding:13px}
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:13px;color:#713f12;margin:10px 0 24px}
+  h2{margin:30px 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .tag{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .tag.g{background:var(--green)} .tag.y{background:var(--yellow)} .tag.r{background:var(--red)}
+  .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+  .tbl th,.tbl td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{background:#f8fafc;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .tbl tr:last-child td{border-bottom:0}
+  .score{font-weight:800;border-radius:7px;padding:3px 8px;display:inline-block;color:#fff;font-size:12px}
+  .s-hi{background:var(--green-d)} .s-mid{background:var(--yellow-d)} .s-lo{background:var(--red-d)}
+  .btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;
+       cursor:pointer;text-decoration:none;color:var(--ink);margin:2px 4px 2px 0;white-space:nowrap}
+  .btn.open{background:#0f172a;color:#fff;border-color:#0f172a}
+  .btn.copy{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .rec{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .rec h3{margin:0 0 4px;font-size:15px} .rec .why{font-size:13px;color:#334155}
+  .rec .n{color:var(--muted);font-size:12px}
+  .cl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .cl h3{margin:0 0 8px;font-size:14px}
+  .cl pre{white-space:pre-wrap;font-family:inherit;font-size:13px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+  .trend{display:flex;gap:18px;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-height:150px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:90px}
+  .bar .fill{width:40px;background:var(--green);border-radius:6px 6px 0 0}
+  .bar .lab{font-size:11px;color:var(--muted);text-align:center}
+  .bar .val{font-size:12px;font-weight:700}
+  .hidden{display:none}
+  .foot{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
+  a{color:#2563eb}
+  @media(max-width:640px){.tbl{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔎 LINKEDIN SMART APPLY DASHBOARD — 2026-12-10</h1>
+  <div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR &amp; Remote · Immediate joiner (0-day notice)</div>
+</header>
+
+<div class="wrap">
+
+  <div class="note">
+    <b>How to read this:</b> Discovery ran via web search + live page verification (the dedicated jobs API used on earlier runs wasn't available today).
+    Because search engines don't reliably date-stamp postings, each job carries a <b>recency / verification</b> note — always open the link and confirm the posting is live before applying.
+    The "Qualified" list is deliberately strict: only clean, verified, in-range matches land there.
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">13</div><div class="l">Jobs Found</div></div>
+    <div class="card g"><div class="n">1</div><div class="l">Qualified</div></div>
+    <div class="card y"><div class="n">6</div><div class="l">Review</div></div>
+    <div class="card r"><div class="n">6</div><div class="l">Skipped</div></div>
+    <div class="card"><div class="n">1</div><div class="l">Unverified / Flagged</div></div>
+  </div>
+
+  <div class="meta">
+    <span class="pill">Avg match (qualified): <b>88</b></span>
+    <span class="pill">Avg salary (qualified): <b>₹6–12 LPA</b></span>
+    <span class="pill">Outright fraud: <b>0</b></span>
+    <span class="pill">Target band: <b>5.5–12 LPA</b></span>
+  </div>
+
+  <button class="cta" onclick="openAll('qualified')">🚀 OPEN THE 1 QUALIFIED JOB</button>
+  <button class="cta secondary" onclick="openAll('review')">Open all 6 Review jobs in tabs →</button>
+
+  <!-- ===================== QUALIFIED ===================== -->
+  <h2><span class="tag g"></span> Qualified — ready to apply</h2>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary Est.</th><th>Variant</th><th>Apply</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><span class="score s-hi">88</span></td>
+        <td>75</td>
+        <td><b>Surety Seven Technologies</b></td>
+        <td>SDE-1 (Software Development Engineer)</td>
+        <td>Delhi / Noida</td>
+        <td>₹6–12 LPA <span style="color:#15803d">(listed)</span></td>
+        <td>fullstack</td>
+        <td>External (Cutshort)</td>
+        <td>
+          <a class="btn open" target="_blank" href="https://cutshort.io/job/Software-Development-Engineer-1-Delhi-Noida-Surety-Seven-Technologies-KaGJZZLh">Open Job</a>
+          <button class="btn copy" onclick="copyCL('cl-surety')">Copy Cover Letter</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="font-size:12px;color:#475569;margin-top:6px">✅ Verified live (24 Nov 2026). Insurtech / surety-bonds platform — clean 1–2 yr React/Node/Next.js/SQL fit, salary squarely in band.</div>
+
+  <!-- ===================== REVIEW ===================== -->
+  <h2><span class="tag y"></span> Review — strong but needs a check</h2>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Reason to review</th><th>Open</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="score s-hi">90</span></td><td>52</td><td><b>Orange Technologies</b></td><td>Backend Developer (Java)</td><td>Gurugram</td>
+        <td>Near-perfect Java/Spring/microservices/AWS fit & recent (Dec 4), <b>but company identity is unverifiable online</b> (only "OrangeMantra" surfaces), applies by email, and asks 2–4 yrs. Verify legitimacy first. <button class="btn copy" onclick="copyCL('cl-orange')">Copy Cover Letter</button></td>
+        <td><a class="btn open" target="_blank" href="https://jobfound.org/job/orange-technologies-is-hiring-for-backend-developer-java-gurugram-haryana-india-india-4-december-2026">Open</a></td></tr>
+      <tr><td>2</td><td><span class="score s-mid">68</span></td><td>80</td><td><b>GoKwik</b></td><td>Software Development Engineer I</td><td>Gurugram / Bengaluru</td>
+        <td>Well-funded e-commerce enablement startup; SDE-1 is her ideal level. Stack & salary not confirmed from posting — apply via GoKwik's own careers page.</td>
+        <td><a class="btn open" target="_blank" href="https://offcampusjobs4u.com/gokwik-recruitment-2026-software-development-engineer-gurugram-bengaluru/">Open</a></td></tr>
+      <tr><td>3</td><td><span class="score s-mid">65</span></td><td>75</td><td><b>myKaarma</b></td><td>Software Developer I</td><td>Noida</td>
+        <td>Legit automotive-SaaS firm with a Noida engineering hub and a real entry-level "Developer I" role. Index page hides stack/salary — open the specific listing.</td>
+        <td><a class="btn open" target="_blank" href="https://ats.rippling.com/mykaarma/jobs/060215d0-b998-40ef-bdb1-0be95d3e5378">Open</a></td></tr>
+      <tr><td>4</td><td><span class="score s-mid">63</span></td><td>65</td><td><b>Recro</b></td><td>Node.js Developer</td><td>Noida / Delhi NCR</td>
+        <td>Node.js backend, immediate start, 1–6 yr range includes her — but it's a dev-staffing platform role (end client undisclosed); couldn't fetch page directly.</td>
+        <td><a class="btn open" target="_blank" href="https://www.foundit.in/job/node-js-developer-recro-noida-61556515">Open</a></td></tr>
+      <tr><td>5</td><td><span class="score s-mid">62</span></td><td>68</td><td><b>Uplers</b></td><td>Backend Engineer – Node.js (Remote)</td><td>Delhi / Remote</td>
+        <td>Node.js backend via Uplers marketplace; asks 2+ yrs and salary above her band (stretch). Confirm the opening is still live.</td>
+        <td><a class="btn open" target="_blank" href="https://career.io/job/remote-backend-engineer-nodejs-remote-uplers-994db47e69067701a45b82b441f06b7d">Open</a></td></tr>
+      <tr><td>6</td><td><span class="score s-mid">52</span></td><td>62</td><td><b>Simplifin.ai</b></td><td>Python Developer</td><td>Gurugram</td>
+        <td>Very recent fintech API role (~7h ago); API/fintech domain fits her payments background — <b>but it's Python-centric and her resume has no Python.</b></td>
+        <td><a class="btn open" target="_blank" href="https://www.foundit.in/job/python-developer-simplifinai-gurugram-gurgaon-gurugram-india-53309706">Open</a></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== SKIPPED ===================== -->
+  <h2><span class="tag r"></span> Skipped</h2>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Skip reason</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Kuvaka Tech</td><td>Backend Developer (Node.js)</td><td><b>Expired</b> — page returns HTTP 410 Gone.</td></tr>
+      <tr><td>2</td><td>Smart Working Solutions</td><td>Senior Backend Engineer – Node.js</td><td><b>Experience</b> — senior (3+ yrs), too senior for 1.5 yrs; contractual.</td></tr>
+      <tr><td>3</td><td>GlobalLogic</td><td>Full Stack (NodeJS/ReactJS)</td><td><b>Experience</b> — requires 5–10 yrs.</td></tr>
+      <tr><td>4</td><td>Colt Technology Services</td><td>Java Full Stack Developer</td><td><b>Seniority</b> — senior Angular+Spring Boot enterprise role (posted Dec 4, but above entry level).</td></tr>
+      <tr><td>5</td><td>Befisc</td><td>Python Developer (Django/Flask)</td><td><b>Low match</b> — Python/Django required; resume has no Python.</td></tr>
+      <tr><td>6</td><td>Air India</td><td>Engineer – Backend (Java)</td><td><b>Stale</b> — dated Aug 2026 (~3.5 months old), likely closed. Java fit otherwise fine.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== TOP 5 ===================== -->
+  <h2>⭐ Top 5 Recommendations</h2>
+  <div class="rec">
+    <h3>1. Surety Seven Technologies — SDE-1 <span class="n">· match 88 · trust 75 · ₹6–12 LPA</span></h3>
+    <div class="why">The single clean win today. It's an <b>SDE-1</b> (her exact target level) at a verified insurtech building a surety-bonds platform, asking for the exact stack she ships daily — React.js, Node.js, SQL/MySQL, REST APIs. Experience window (1–2 yrs) fits her 1.5 yrs, salary (₹6–12 LPA) sits dead-centre in her band, and it's Delhi/Noida. Apply first; cover letter ready.</div>
+  </div>
+  <div class="rec" style="border-left-color:var(--yellow)">
+    <h3>2. Orange Technologies — Backend Developer (Java) <span class="n">· skills 90 · trust 52 · 16–25 LPA</span></h3>
+    <div class="why">On skills this is the strongest match of the day — Java, Spring Boot, microservices, REST, MySQL, Hibernate, AWS, Git, Maven read almost verbatim off her resume, and it was posted Dec 4. The catch: the company doesn't verify cleanly online (only "OrangeMantra" exists), and it applies by email. Treat as a <b>stretch + verify</b>: confirm the employer is real before sending the (ready-made) cover letter.</div>
+  </div>
+  <div class="rec" style="border-left-color:var(--yellow)">
+    <h3>3. GoKwik — SDE I <span class="n">· match 68 · trust 80</span></h3>
+    <div class="why">A well-funded e-commerce enablement startup hiring at exactly her level. Strong brand to have on a CV and a genuine SDE-1 track. Verify the stack and compensation on GoKwik's official careers page, then apply directly (not via the aggregator link).</div>
+  </div>
+  <div class="rec" style="border-left-color:var(--yellow)">
+    <h3>4. myKaarma — Software Developer I <span class="n">· match 65 · trust 75</span></h3>
+    <div class="why">Established automotive-SaaS company with a real Noida engineering hub and a live entry-level "Developer I" opening. Open the specific listing to confirm the tech stack; if it's JVM/Node-based, it's a solid, stable backend seat.</div>
+  </div>
+  <div class="rec" style="border-left-color:var(--yellow)">
+    <h3>5. Recro — Node.js Developer <span class="n">· match 63 · trust 65</span></h3>
+    <div class="why">Node.js backend with an immediate start and a 1–6 yr window that includes her. It routes through a talent platform, so the end client is undisclosed — good for fast placement, but ask who the client is before committing.</div>
+  </div>
+
+  <!-- ===================== TREND ===================== -->
+  <h2>📈 Qualified-per-run trend</h2>
+  <div class="trend">
+    <div class="bar"><div class="val">1</div><div class="fill" style="height:40px"></div><div class="lab">2026-08-05<br>(prev run)</div></div>
+    <div class="bar"><div class="val">1</div><div class="fill" style="height:40px"></div><div class="lab">2026-12-10<br>(today)</div></div>
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:6px">Only two scan runs exist in history (prior run was Aug 2026, not this week). Entry-level, in-band, verified matches are genuinely scarce in Delhi NCR — ~1 clean qualifier per run is the realistic signal; the Review list is where most of the opportunity (with a verification step) lives.</div>
+
+  <!-- ===================== COVER LETTERS ===================== -->
+  <h2>✉️ Cover Letters</h2>
+  <div class="cl">
+    <h3>Surety Seven Technologies — SDE-1 <button class="btn copy" onclick="copyCL('cl-surety')">COPY</button></h3>
+    <pre id="cl-surety">Dear Hiring Manager,
+
+I'm writing to apply for the SDE-1 role at Surety Seven Technologies, where building reliable web services for a surety-bonds and insurance-tech platform maps directly onto the production systems I ship every day.
+
+At Primathon I engineer backend syncing automation and admin APIs across seven merchant systems, and at Paytm I built and optimized microservices powering real-time transaction flows. That work rests on exactly the stack in your posting: Node.js and Express on the server, React.js on the client, and SQL/MySQL for data — with REST APIs tying them together. I've also worked end-to-end, from schema design to deployment, which fits a lean SDE-1 who owns features across the stack.
+
+As a 0-day-notice immediate joiner, I can start contributing to your sprints right away, and I pick up new tooling (Next.js, TypeScript) quickly — I earned 5-Star Gold in Java on HackerRank by solving 250+ DSA problems, so new syntax rarely slows me down.
+
+I'd welcome the chance to help strengthen Surety Seven's platform.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+  <div class="cl">
+    <h3>Orange Technologies — Backend Developer (Java) <button class="btn copy" onclick="copyCL('cl-orange')">COPY</button> <span style="color:#a16207;font-size:12px">(verify employer first)</span></h3>
+    <pre id="cl-orange">Dear Hiring Manager,
+
+I'm applying for the Backend Developer (Java) position at Orange Technologies, a role that reads almost line-for-line like the backend work I already do.
+
+My core strength is Java with Spring Boot and microservices: at Primathon I build admin APIs and automated backend workflows that cut manual operational effort by 70%, and I architected a distributed payment gateway of 30 REST APIs across four services, applying system-design principles for scalability and fault tolerance. Your required stack — Spring Framework, REST API design, MySQL with query optimization, Hibernate/JPA, and AWS deployment — is the same toolkit I used to integrate AWS Timestream, S3, and Lambda into real-time data pipelines. I also version with Git and build with Maven daily.
+
+I'm an immediate joiner with 0 days notice, ready to take ownership of services and ship from my first sprint, and my AWS Developer Associate certification means I'm already comfortable deploying backend services to the cloud.
+
+I'd be glad to discuss how my Spring Boot and microservices experience can contribute to your backend team.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+
+  <div class="foot">
+    Generated by Bhumi's LinkedIn morning scan · 2026-12-10 · 13 jobs reviewed · Always verify a posting is live before applying.
+  </div>
+</div>
+
+<script>
+  var JOB_URLS = {
+    qualified: [
+      "https://cutshort.io/job/Software-Development-Engineer-1-Delhi-Noida-Surety-Seven-Technologies-KaGJZZLh"
+    ],
+    review: [
+      "https://jobfound.org/job/orange-technologies-is-hiring-for-backend-developer-java-gurugram-haryana-india-india-4-december-2026",
+      "https://offcampusjobs4u.com/gokwik-recruitment-2026-software-development-engineer-gurugram-bengaluru/",
+      "https://ats.rippling.com/mykaarma/jobs/060215d0-b998-40ef-bdb1-0be95d3e5378",
+      "https://www.foundit.in/job/node-js-developer-recro-noida-61556515",
+      "https://career.io/job/remote-backend-engineer-nodejs-remote-uplers-994db47e69067701a45b82b441f06b7d",
+      "https://www.foundit.in/job/python-developer-simplifinai-gurugram-gurgaon-gurugram-india-53309706"
+    ]
+  };
+  function openAll(which){
+    var urls = JOB_URLS[which] || [];
+    if(!urls.length){ alert("No jobs in this list."); return; }
+    urls.forEach(function(u){ window.open(u, "_blank"); });
+  }
+  function copyCL(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var text = el.innerText;
+    function ok(){
+      var btns = document.querySelectorAll('button');
+      btns.forEach(function(b){ if(b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(id)>-1){ var t=b.textContent; b.textContent='Copied ✓'; setTimeout(function(){b.textContent=t;},1500);} });
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, function(){ fallback(text); ok(); });
+    } else { fallback(text); ok(); }
+  }
+  function fallback(text){
+    var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
