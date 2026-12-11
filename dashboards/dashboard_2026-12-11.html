@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-11</title>
+<style>
+  :root{
+    --green:#22c55e; --green-d:#15803d;
+    --yellow:#eab308; --yellow-d:#a16207;
+    --red:#ef4444; --red-d:#b91c1c;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  header{background:#0b1220;color:#fff;padding:28px 20px}
+  header .wrap{max-width:1100px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:22px;letter-spacing:.3px}
+  .sub{color:#94a3b8;font-size:13px}
+  .wrap{max-width:1100px;margin:0 auto}
+  main{padding:20px;max-width:1100px;margin:0 auto}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .cards .c{background:#111c2e;border:1px solid #1e2b40;border-radius:12px;padding:14px}
+  .cards .n{font-size:26px;font-weight:700}
+  .cards .l{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+  .banner{background:#fef3c7;border:1px solid var(--yellow);color:#713f12;border-radius:10px;padding:12px 14px;margin:16px 0;font-size:14px}
+  .banner b{color:#92400e}
+  .metrics{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;color:#cbd5e1;font-size:13px}
+  .btnbig{display:block;width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:18px;font-weight:700;padding:16px;cursor:pointer;margin:18px 0}
+  .btnbig:hover{background:var(--green-d)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0}
+  h2{margin:0 0 12px;font-size:17px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+  .tag.g{background:var(--green)} .tag.y{background:var(--yellow)} .tag.r{background:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .score{font-weight:700}
+  .s-g{color:var(--green-d)} .s-y{color:var(--yellow-d)} .s-r{color:var(--red-d)}
+  a.job{display:inline-block;background:#0b1220;color:#fff;text-decoration:none;padding:5px 10px;border-radius:7px;font-size:12px;margin-right:6px;white-space:nowrap}
+  a.job:hover{background:#1e293b}
+  button.copy{background:#e2e8f0;border:1px solid #cbd5e1;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+  button.copy:hover{background:#cbd5e1}
+  .rec{border-left:4px solid var(--green);padding:10px 14px;margin:10px 0;background:#f0fdf4;border-radius:0 8px 8px 0}
+  .rec h3{margin:0 0 4px;font-size:15px}
+  .rec p{margin:0;font-size:13px;color:#334155}
+  .cl{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#fafafa}
+  .cl pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;margin:8px 0 0;color:#1e293b}
+  .trend{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px 4px;border-bottom:2px solid var(--line)}
+  .bar{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+  .bar .fill{width:70%;background:var(--green);border-radius:6px 6px 0 0;min-height:3px;transition:height .3s}
+  .bar .d{font-size:11px;color:var(--muted);text-align:center}
+  .bar .v{font-size:12px;font-weight:700}
+  .muted{color:var(--muted)}
+  .hidden{display:none}
+  .note{font-size:12px;color:var(--muted);margin-top:6px}
+  @media (max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}table{font-size:12px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-11</h1>
+    <div class="sub">Bhumi Bhatt · Backend / Full-Stack / SDE · Delhi NCR · Immediate joiner</div>
+    <div class="cards">
+      <div class="c"><div class="n">17</div><div class="l">Jobs Reviewed</div></div>
+      <div class="c"><div class="n">1</div><div class="l">Qualified</div></div>
+      <div class="c"><div class="n">6</div><div class="l">To Review</div></div>
+      <div class="c"><div class="n">6</div><div class="l">Skipped</div></div>
+    </div>
+    <div class="metrics">
+      <span>Avg match (qualified): <b>92</b></span>
+      <span>Avg salary est (qualified): <b>8–12 LPA</b></span>
+      <span>Fraud / scam blocked: <b>0</b></span>
+      <span>Dead / filled links caught: <b>6</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="banner">
+    <b>⚠ Degraded discovery run.</b> The primary job-feed API (JSearch / RapidAPI) returned
+    "endpoint does not exist" on every call — its subscription appears to have lapsed, so no live
+    24-hour LinkedIn feed was available today. This run fell back to web search + manual link
+    verification. Most surfaced postings were already <b>filled or expired</b>; only links I could
+    confirm live are marked Qualified. Six "To Review" rows are recent but <b>could not be
+    verified</b> (the aggregators block automated checks) — open and confirm them yourself.
+    Re-subscribing JSearch on RapidAPI will restore full daily coverage.
+  </div>
+
+  <button class="btnbig" onclick="openAll()">OPEN ALL 1 QUALIFIED JOB</button>
+
+  <section>
+    <h2><span class="tag g">QUALIFIED</span> &nbsp;Verified live · ready to apply</h2>
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary Est.</th><th>Resume</th><th>Apply</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="score s-g">92</td>
+          <td class="s-g">98</td>
+          <td><b>Paytm (One97)</b></td>
+          <td>Backend Software Engineer (SE)</td>
+          <td>Noida (also Pune/Bangalore)</td>
+          <td>8–12 LPA (est)</td>
+          <td>backend</td>
+          <td>External (Lever)</td>
+          <td>
+            <a class="job" href="https://jobs.lever.co/paytm/f147f2de-4afe-4e79-9fcd-09ee1dfb7da6" target="_blank" rel="noopener">Open Job</a>
+            <button class="copy" onclick="copyCL('cl-paytm')">Copy Cover Letter</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Verified live on 2026-12-11 — "Apply for this job" active. Requires Java, Spring Boot,
+    microservices, 1–3 yrs. Bhumi previously interned at Paytm on QR-code microservices — exceptional fit.</p>
+  </section>
+
+  <section>
+    <h2><span class="tag y">TO REVIEW</span> &nbsp;Recent but unverified, or partial-fit</h2>
+    <table>
+      <thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Reason to review</th><th>Open</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="score s-y">62</td><td class="s-y">80</td><td>SSRana &amp; Co</td><td>AI Engineer</td><td>South Delhi</td><td>Live &amp; entry-level (1–2 yrs), but stack is Python/LLM/LangGraph/RAG/.NET — Bhumi is Java-first. Stretch into AI.</td><td><a class="job" href="https://ssrana.in/job/ai-engineer/" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>2</td><td class="score s-y">74</td><td class="s-y">58</td><td>Antino Labs</td><td>MERN Stack Developer</td><td>Gurugram</td><td>Posted ~3d ago; React/Node fit. Could not auto-verify (foundit blocks bots) — confirm it's open.</td><td><a class="job" href="https://www.foundit.in/job/mern-stack-developer-antino-labs-gurugram-59852057" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>3</td><td class="score s-y">72</td><td class="s-y">55</td><td>Xcelore</td><td>MERN Developer</td><td>Noida</td><td>Posted ~1d ago — freshest full-stack lead. Unverified link; check it's live.</td><td><a class="job" href="https://www.foundit.in/job/mern-stack-developer-xcelore-noida-54105876" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>4</td><td class="score s-y">70</td><td class="s-y">55</td><td>Bellurbis Technologies</td><td>Full Stack (React + Node)</td><td>Gurugram</td><td>Posted ~6d ago. Unverified; confirm before applying.</td><td><a class="job" href="https://www.foundit.in/job/mern-stack-developer-bellurbis-technologies-gurugram-53599850" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>5</td><td class="score s-y">58</td><td class="s-y">60</td><td>micro1</td><td>Junior AI Engineer</td><td>Remote / NCR (hybrid)</td><td>Snippet says posted ~13h ago, 1–3 yrs. AI stretch; unverified aggregator link.</td><td><a class="job" href="https://www.foundit.in/job/junior-ai-engineer-india-micro1-india-48152597" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>6</td><td class="score s-y">55</td><td class="s-y">85</td><td>Capgemini</td><td>Associate Software Engineer</td><td>Noida</td><td>Posted ~Dec 1. Reputable, but est salary ~2.75–4.5 LPA = SALARY RISK (below 5.5 target). Verify band.</td><td><a class="job" href="https://www.capgemini.com/in-en/careers/" target="_blank" rel="noopener">Open careers</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="tag r">SKIPPED</span> &nbsp;Verified dead / filled / stale</h2>
+    <table>
+      <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Skip reason</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Makunai Global</td><td>SDE-1 Backend (Node.js/TypeScript/Strapi), Noida</td><td>Dead link — "Job posting is not available anymore" (deleted/hidden).</td></tr>
+        <tr><td>2</td><td>Air India</td><td>Engineer – Backend (Java), Gurugram</td><td>Filled — page reads "Sorry, this position has been filled."</td></tr>
+        <tr><td>3</td><td>Deloitte</td><td>Analyst · Backend Developer – Java, Delhi</td><td>Filled — page states position has been filled.</td></tr>
+        <tr><td>4</td><td>Boggletree / Xportel</td><td>Backend Developer (Java/Spring Boot), Naraina Delhi</td><td>Stale — posted 287 days ago, 231 applicants. Great skill fit but not fresh; 10–15 LPA.</td></tr>
+        <tr><td>5</td><td>Weekday Works</td><td>Generative AI Engineer (remote)</td><td>Dead — HTTP 404 (removed). Other Weekday GenAI roles require 4–5+ yrs (too senior).</td></tr>
+        <tr><td>6</td><td>Kuvaka Tech</td><td>Node.js Backend Developer (remote)</td><td>Gone — HTTP 410. Listing removed from Wellfound.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Top Recommendation</h2>
+    <div class="rec">
+      <h3>1 · Paytm — Backend Software Engineer (match 92)</h3>
+      <p>The single best match today and the only link verified live. The requirement list —
+      Java, Spring Boot, microservices, REST, plus Kafka/Redis/RDBMS/AWS at the "preferred" tier —
+      reads almost like Bhumi's resume. She already interned at Paytm building QR-code-lifecycle
+      microservices (improving reliability 67%), so she knows the domain and codebase culture.
+      1–3 yrs requested; she has 1.5. Noida is in-zone. Cover letter is ready below — apply today.</p>
+    </div>
+    <p class="muted" style="font-size:13px">Only one role cleared verification today because the live feed was down. If the
+    "To Review" aggregator links check out when you open them (esp. Xcelore ~1d and Antino ~3d for full-stack),
+    they're worth a quick MERN application too.</p>
+  </section>
+
+  <section>
+    <h2>Weekly Trend — qualified per run</h2>
+    <div class="trend">
+      <div class="bar"><div class="v">1</div><div class="fill" style="height:60%"></div><div class="d">Aug 05<br>(prev)</div></div>
+      <div class="bar"><div class="v muted">—</div><div class="fill" style="height:3px;background:#cbd5e1"></div><div class="d">no run</div></div>
+      <div class="bar"><div class="v muted">—</div><div class="fill" style="height:3px;background:#cbd5e1"></div><div class="d">no run</div></div>
+      <div class="bar"><div class="v muted">—</div><div class="fill" style="height:3px;background:#cbd5e1"></div><div class="d">no run</div></div>
+      <div class="bar"><div class="v">1</div><div class="fill" style="height:60%"></div><div class="d">Dec 11<br>(today)</div></div>
+    </div>
+    <p class="note">Only two scan runs are on record in this repo (2026-08-05 and today). Daily runs will fill this chart
+    once the discovery feed is restored.</p>
+  </section>
+
+  <section>
+    <h2>Cover Letters</h2>
+    <div class="cl">
+      <div><b>Paytm — Backend Software Engineer</b> <button class="copy" onclick="copyCL('cl-paytm')">COPY</button></div>
+      <pre id="cl-paytm">Dear Hiring Manager,
+
+I'm writing to apply for the Backend Software Engineer role at Paytm in Noida, a team whose scale and payments focus align closely with where I've spent the last year and a half.
+
+At Primathon I build and automate backend services across seven merchant systems, and during my earlier Paytm internship I developed microservices managing the QR-code lifecycle for merchants, improving service reliability by 67%. My day-to-day stack maps directly to this role: Java and Spring Boot for the services, microservices architecture, REST APIs, plus Kafka, Redis, MySQL and AWS for scaling and performance tuning. I also architected a distributed payment gateway with 30 REST APIs across four services, so the problem domain is familiar ground.
+
+As a 5-Star Gold Java engineer (250+ DSA problems) and an immediate joiner with a zero-day notice period, I can contribute to server-side delivery from week one and ramp quickly on your storage and queueing layers.
+
+I'd welcome the chance to bring this backend experience back to Paytm.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+  </section>
+
+  <p class="muted" style="font-size:12px">Generated 2026-12-11. Scores are heuristic estimates from the resume-vs-JD rubric; salary figures are estimates unless the posting stated a band. Always confirm a posting is open before applying.</p>
+</main>
+
+<script>
+  var urls = ["https://jobs.lever.co/paytm/f147f2de-4afe-4e79-9fcd-09ee1dfb7da6"];
+  function openAll(){ urls.forEach(function(u){ window.open(u,'_blank'); }); }
+  function copyCL(id){
+    var el=document.getElementById(id); if(!el) return;
+    var txt=el.innerText||el.textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){flash(id);},function(){fallback(txt,id);});
+    } else { fallback(txt,id); }
+  }
+  function fallback(txt,id){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); flash(id);
+  }
+  function flash(id){
+    var btns=document.querySelectorAll('button.copy'); btns.forEach(function(b){
+      if(b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(id)>-1){
+        var t=b.textContent; b.textContent='Copied ✓'; setTimeout(function(){b.textContent=t;},1400);
+      }
+    });
+  }
+</script>
+</body>
+</html>

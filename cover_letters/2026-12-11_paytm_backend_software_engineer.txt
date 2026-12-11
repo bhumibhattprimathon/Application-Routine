@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the Backend Software Engineer role at Paytm in Noida, a team whose scale and payments focus align closely with where I've spent the last year and a half.
+
+At Primathon I build and automate backend services across seven merchant systems, and during my earlier Paytm internship I developed microservices managing the QR-code lifecycle for merchants, improving service reliability by 67%. My day-to-day stack maps directly to this role: Java and Spring Boot for the services, microservices architecture, REST APIs, plus Kafka, Redis, MySQL and AWS for scaling and performance tuning. I also architected a distributed payment gateway with 30 REST APIs across four services, so the problem domain is familiar ground.
+
+As a 5-Star Gold Java engineer (250+ DSA problems) and an immediate joiner with a zero-day notice period, I can contribute to server-side delivery from week one and ramp quickly on your storage and queueing layers.
+
+I'd welcome the chance to bring this backend experience back to Paytm.
+
+Best regards,
+Bhumi Bhatt
