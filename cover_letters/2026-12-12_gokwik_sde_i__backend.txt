@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the SDE I (Backend) role at GoKwik, where building reliable, high-throughput commerce backends is exactly the work I do today.
+
+At Primathon I engineer custom admin APIs and backend syncing automation across seven merchant systems, and during my Paytm internship I built and optimized microservices powering the QR-code lifecycle and real-time transaction notifications — directly relevant to GoKwik's checkout and payments scale. My day-to-day stack maps closely to yours: Node.js and Express for services, MongoDB for data, Redis and Kafka for caching and event streaming, all deployed on AWS. I've also shipped a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant, and Vault services, applying system-design principles for fault tolerance.
+
+As a 0-day-notice immediate joiner, I can start contributing to your backend team right away and ramp quickly on NestJS and PostgreSQL.
+
+Best regards,
+Bhumi Bhatt

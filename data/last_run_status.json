@@ -1,15 +1,14 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-12",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "status": "degraded",
+  "data_source": "PRIMARY DOWN: JSearch /search returns HTTP 404 'Endpoint does not exist' on current RapidAPI plan (/job-details and /estimated-salary still 200; all other job-API hosts 403 not-subscribed). Fallback: WebSearch across backend/fullstack/SDE/AI-ML/remote, Delhi NCR/Gurugram/Noida/Remote.",
+  "resume_source": "resumes/resume_master.pdf (present, parsed)",
+  "ntfy": "disabled per user instruction; reported via routine push/email channel",
+  "jobs_found_verified_fresh": 0,
+  "leads_to_verify": 5,
+  "jobs_qualified": 0,
+  "fraud_detected": 0,
+  "action_required": "Fix RapidAPI JSearch subscription so /search works again (confirm active plan includes the search endpoint, or swap to an equivalent jobs API and update RAPIDAPI_KEY/host).",
+  "notes": "No last-24h jobs could be confirmed. Web-fallback surfaced only aggregator pages and undated/old individual postings. 5 real, profile-relevant leads logged as 'review' with freshness unverified. 1 tailored cover letter generated (GoKwik SDE I). No listings fabricated."
 }

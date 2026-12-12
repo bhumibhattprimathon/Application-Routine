@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-12</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444; --ink:#0f172a;
+    --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#0b1220;color:#fff;padding:28px 20px}
+  header h1{margin:0 0 6px;font-size:1.4rem;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:.9rem}
+  .wrap{max-width:1040px;margin:0 auto;padding:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:1.8rem;font-weight:700}
+  .card .l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .banner{border-radius:12px;padding:18px 20px;margin:16px 0;border:1px solid}
+  .banner.alert{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+  .banner.info{background:#fffbeb;border-color:#fde68a;color:#78350f}
+  .banner h2{margin:0 0 8px;font-size:1.05rem}
+  .banner ol{margin:8px 0 0 18px;padding:0}
+  .banner code{background:rgba(0,0,0,.06);padding:1px 6px;border-radius:5px;font-size:.85em}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+  section h2{margin:0 0 4px;font-size:1.05rem}
+  section .hint{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+  .bar-yellow{height:6px;background:var(--yellow);border-radius:12px 12px 0 0;margin:-18px -20px 14px}
+  .openall{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:1.05rem;font-weight:700;color:#1f2937;background:var(--yellow);cursor:pointer;margin-bottom:6px}
+  .openall:hover{filter:brightness(.96)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:600}
+  .pill.y{background:#fef3c7;color:#92400e}
+  .btn{display:inline-block;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#f8fafc;color:#1f2937;text-decoration:none;font-size:.8rem;cursor:pointer}
+  .btn:hover{background:#eef2f7}
+  .btn.open{border-color:#fcd34d;background:#fffbeb}
+  .rec{border-left:3px solid var(--yellow);padding:4px 0 4px 14px;margin:14px 0}
+  .rec b{display:block;margin-bottom:2px}
+  .cl{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:#fafafa}
+  .cl pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;font-size:.86rem;line-height:1.5}
+  .trend{display:flex;align-items:flex-end;gap:24px;height:120px;padding:8px 0}
+  .trend .col{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+  .trend .b{width:46px;background:var(--green);border-radius:6px 6px 0 0}
+  .foot{color:var(--muted);font-size:.8rem;text-align:center;padding:20px}
+  a{color:#2563eb}
+</style>
+</head>
+<body>
+<header>
+  <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-12</h1>
+  <div class="sub">Daily morning scan · Bhumi Bhatt · <b style="color:#fca5a5">Discovery source OFFLINE — see status below</b></div>
+</header>
+
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card"><div class="n" style="color:var(--muted)">0</div><div class="l">Verified-fresh qualified</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">5</div><div class="l">Leads to verify</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">OFF</div><div class="l">Live job API</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Fraud blocked</div></div>
+  </div>
+
+  <div class="banner alert">
+    <h2>⚠ Live discovery is down — no "last-24h" jobs could be confirmed today</h2>
+    <p>The routine's live job feed is the <b>JSearch API (RapidAPI)</b>. The API key still works for its
+    <code>/job-details</code> and <code>/estimated-salary</code> endpoints (HTTP&nbsp;200), but the discovery
+    endpoint <code>/search</code> now returns <b>HTTP&nbsp;404 "Endpoint '/search' does not exist"</b>, and no
+    other jobs API is subscribed (all return 403 "not subscribed"). This means the current RapidAPI plan no
+    longer includes JSearch job search.</p>
+    <p style="margin-bottom:0"><b>To restore daily fresh-job discovery:</b></p>
+    <ol>
+      <li>Open RapidAPI → <b>JSearch</b> (OpenWeb Ninja) → <b>Pricing / Subscriptions</b>.</li>
+      <li>Confirm the subscription is active and on a plan that includes the <code>/search</code> endpoint (free Basic tier includes it; a lapsed/downgraded plan drops it).</li>
+      <li>If JSearch pricing changed, re-subscribe or swap to an equivalent jobs API and update <code>RAPIDAPI_KEY</code> / host in the routine environment.</li>
+    </ol>
+  </div>
+
+  <div class="banner info">
+    <h2>What ran instead</h2>
+    <p style="margin-bottom:0">As a fallback I ran the routine's web-search discovery across backend, full-stack,
+    SDE, AI/ML and remote roles for Delhi&nbsp;NCR / Gurugram / Noida / Remote. Web search returns aggregator
+    pages and individual postings whose <b>posting dates could not be confirmed as within 24h</b> (several were
+    dated mid-2026 or older). The 5 genuinely relevant, real postings found are below as <b>verify-first leads</b>
+    — not confirmed-fresh applications. <b>Check each one is still open before applying.</b></p>
+  </div>
+
+  <section>
+    <div class="bar-yellow"></div>
+    <h2>Verify-first leads (freshness unverified)</h2>
+    <p class="hint">Real roles matched to Bhumi's backend / full-stack profile, with official ATS links. Match scores are estimates; confirm the posting is still open.</p>
+    <button class="openall" onclick="openAll()">OPEN ALL 5 LEADS IN NEW TABS</button>
+    <p class="hint" style="margin:6px 0 12px">(If your browser blocks pop-ups, allow them for this page, or use the individual Open buttons.)</p>
+    <table>
+      <thead><tr><th>#</th><th>Match (est)</th><th>Company</th><th>Role</th><th>Location</th><th>Exp</th><th>Salary est</th><th>Variant</th><th>Open</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td><td><span class="pill y">~85</span></td><td>GoKwik</td>
+          <td>SDE I (Backend)</td><td>Gurugram / Bengaluru</td><td>1–3 yr</td><td>12–20 LPA</td><td>backend</td>
+          <td><a class="btn open" href="https://gokwik.keka.com/careers/jobdetails/152892" target="_blank" rel="noopener">Open</a></td>
+        </tr>
+        <tr>
+          <td>2</td><td><span class="pill y">~78</span></td><td>GreyOrange</td>
+          <td>SDE (Entry level)</td><td>Gurugram</td><td>0–2 yr</td><td>8–14 LPA</td><td>backend</td>
+          <td><a class="btn open" href="https://app.turbohire.co/job/publicjobs/EdW3ZBmEyDFs1mSRgYstrLuTZwBhcQm0b90eYg5NTQo6_C%2FodF_3kSfPiGQmMJk7?so=li" target="_blank" rel="noopener">Open</a></td>
+        </tr>
+        <tr>
+          <td>3</td><td><span class="pill y">~72</span></td><td>Successive Software</td>
+          <td>AI Engineer (0–2 yr)</td><td>Noida / Pune</td><td>0–2 yr</td><td>6–9 LPA</td><td>ai_ml</td>
+          <td><a class="btn open" href="https://successivesoftware.keka.com/careers/jobdetails/122709" target="_blank" rel="noopener">Open</a></td>
+        </tr>
+        <tr>
+          <td>4</td><td><span class="pill y">~68</span></td><td>Cloudesign</td>
+          <td>Backend Developer (Node.js &amp; Python)</td><td>Remote</td><td>2–4 yr (stretch)</td><td>7–11 LPA</td><td>backend</td>
+          <td><a class="btn open" href="https://cloudesign.keka.com/careers/jobdetails/86662" target="_blank" rel="noopener">Open</a></td>
+        </tr>
+        <tr>
+          <td>5</td><td><span class="pill y">~60</span></td><td>Intellinet Systems</td>
+          <td>Junior AI Engineer (0–1 yr)</td><td>Gurugram</td><td>0–1 yr</td><td>5–7 LPA</td><td>ai_ml</td>
+          <td><a class="btn open" href="https://intellinetsystem.keka.com/careers/jobdetails/105156" target="_blank" rel="noopener">Open</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Why these leads fit Bhumi</h2>
+    <div class="rec"><b>1 · GoKwik — SDE I (Backend)</b>Strongest match. The stack (Node.js, MongoDB, Redis, Kafka, AWS, REST APIs) overlaps almost exactly with her Primathon + Paytm backend work and her distributed payment-gateway project. GoKwik is a funded checkout/payments company — directly relevant domain. Caveat: the posting is dated 25 Jul 2026, so verify it's still open on GoKwik's careers page. A tailored cover letter is ready below.</div>
+    <div class="rec"><b>2 · GreyOrange — SDE (Entry level, 0–2 yr)</b>Best experience fit: explicitly entry-level for recent batches, which matches her 1.5 yr exactly. Established robotics/automation company in Gurugram. Verify role details and status via the ATS link.</div>
+    <div class="rec"><b>3 · Successive Software — AI Engineer (0–2 yr)</b>Entry-level, strong-Python + GenAI/LLM interest — aligns with her research paper on Generative AI and her payment-gateway AI alerting. Noida/Pune location; confirm Noida availability.</div>
+    <div class="rec"><b>4 · Cloudesign — Backend Developer (Node.js &amp; Python), Remote</b>Node/Express + Python backend, fully remote. Asks 2–4 yr, so a slight stretch at 1.5 yr, but her microservices + REST API depth makes it worth a targeted application.</div>
+    <div class="rec"><b>5 · Intellinet Systems — Junior AI Engineer (0–1 yr)</b>True entry-level AI role in Gurugram. Lower on stack match (ML-first, not backend), but immediate-joiner friendly and local.</div>
+  </section>
+
+  <section>
+    <h2>Tailored cover letter — GoKwik SDE I (Backend)</h2>
+    <p class="hint">Unique, &lt;200 words, technology-specific. Saved at <code>cover_letters/2026-12-12_gokwik_sde_i__backend.txt</code></p>
+    <div class="cl">
+      <button class="btn" onclick="copyCL()">COPY COVER LETTER</button>
+      <pre id="cl">Dear Hiring Manager,
+
+I'm writing to apply for the SDE I (Backend) role at GoKwik, where building reliable, high-throughput commerce backends is exactly the work I do today.
+
+At Primathon I engineer custom admin APIs and backend syncing automation across seven merchant systems, and during my Paytm internship I built and optimized microservices powering the QR-code lifecycle and real-time transaction notifications — directly relevant to GoKwik's checkout and payments scale. My day-to-day stack maps closely to yours: Node.js and Express for services, MongoDB for data, Redis and Kafka for caching and event streaming, all deployed on AWS. I've also shipped a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant, and Vault services, applying system-design principles for fault tolerance.
+
+As a 0-day-notice immediate joiner, I can start contributing to your backend team right away and ramp quickly on NestJS and PostgreSQL.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scan trend</h2>
+    <p class="hint">Qualified-per-run. Today shows 0 verified-fresh because the live source was offline (leads are not counted as qualified).</p>
+    <div class="trend">
+      <div class="col"><div class="b" style="height:40px"></div>1<br>Aug 05</div>
+      <div class="col"><div class="b" style="height:4px;background:var(--red)"></div>0<br>Dec 12</div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Generated 2026-12-12 · ntfy disabled per user instruction — report delivered via routine push/email.<br>
+    No job listings were fabricated. Leads are real postings found via web fallback; confirm each is open before applying.
+  </div>
+</div>
+
+<script>
+  var urls = [
+    "https://gokwik.keka.com/careers/jobdetails/152892",
+    "https://app.turbohire.co/job/publicjobs/EdW3ZBmEyDFs1mSRgYstrLuTZwBhcQm0b90eYg5NTQo6_C%2FodF_3kSfPiGQmMJk7?so=li",
+    "https://successivesoftware.keka.com/careers/jobdetails/122709",
+    "https://cloudesign.keka.com/careers/jobdetails/86662",
+    "https://intellinetsystem.keka.com/careers/jobdetails/105156"
+  ];
+  function openAll(){ urls.forEach(function(u){ window.open(u,'_blank'); }); }
+  function copyCL(){
+    var t = document.getElementById('cl').innerText;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ alert('Cover letter copied.'); },
+        function(){ fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t){
+    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); alert('Cover letter copied.'); }catch(e){ alert('Copy failed — select the text manually.'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
