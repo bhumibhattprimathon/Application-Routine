@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'm excited to apply for the SDE-1 (Backend) role at GoKwik, where high-throughput Node.js services power checkout and e-commerce enablement at scale.
+
+At Primathon I build backend automation and admin APIs across seven merchant systems, and I reduced manual operational effort by 70% through automated analytics and meta-event workflows. My backend work spans Node.js and Express alongside Java and Spring Boot, with Kafka and Redis for event-driven, low-latency processing — the kind of stack GoKwik runs to keep conversions fast and reliable. At Paytm I owned microservices in the merchant QR-code lifecycle, so I understand the transaction-critical, merchant-facing systems GoKwik operates.
+
+With a 0-day notice period I'm available to join immediately, and I'm comfortable owning backend features end to end from day one.
+
+Best regards,
+Bhumi Bhatt

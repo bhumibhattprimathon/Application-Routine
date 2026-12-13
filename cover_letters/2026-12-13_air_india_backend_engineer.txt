@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the Backend Engineer role at Air India, where building reliable Java and Spring Boot services is central to the work.
+
+In my current role at Primathon, I engineer custom admin APIs and backend syncing automation across seven merchant systems using Java and Spring Boot, and I integrated AWS (Timestream, S3, Lambda) into production pipelines for real-time data ingestion. Earlier, at Paytm, I built and optimized microservices for the merchant QR-code lifecycle, improving service reliability by 67%. My Distributed Payment Gateway project put 30 REST APIs across four Spring Boot services into a fault-tolerant design, which maps directly to the scalable backend systems this role calls for.
+
+As an immediate joiner with a 0-day notice period, I can start contributing to Air India's engineering team right away, and I pick up new domains and tooling quickly.
+
+Best regards,
+Bhumi Bhatt

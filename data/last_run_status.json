@@ -1,15 +1,24 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-13",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "status": "completed_with_discovery_limitation",
+  "data_source": "WebSearch (US-region) only; verified candidate postings via WebFetch",
+  "resume_source": "repo resumes/resume_master.pdf (read OK)",
+  "ntfy": "disabled/blocked by egress policy; reported via routine push/email channel (PushNotification)",
+  "discovery_blocker": "No job auto-confirmable as posted within last 24h. US-region WebSearch returns stale India job links; every specific posting opened this run (Makunai, Spyne, GoKwik, NAKAD, CloudSEK) was already closed/removed. Live careers indexes (Keka) are JS-rendered and opaque to WebFetch. LinkedIn is auth-walled. The JSearch/RapidAPI feed that powered the 2026-08-05 run is NOT connected in this environment.",
+  "recommended_fix": "Reconnect a job-search API (JSearch/RapidAPI or similar) with India + date_posted=today support, or run discovery where an India-capable search is available, to restore dated 24h auto-discovery.",
+  "leads_surfaced": 9,
+  "strong_matches": 7,
+  "review": 2,
+  "fraud_detected": 0,
+  "avg_match_strong": 81,
+  "cover_letters_generated": 3,
+  "deliverables": [
+    "dashboards/dashboard_2026-12-13.html",
+    "cover_letters/2026-12-13_air_india_backend_engineer.txt",
+    "cover_letters/2026-12-13_gokwik_sde_1_backend.txt",
+    "cover_letters/2026-12-13_spyne_sde_i_backend.txt",
+    "data/applications_log.json (9 verify-live leads appended)"
+  ],
+  "notes": "All 9 entries logged as status=review (verify-live leads), NOT ready_to_apply, because no single posting could be confirmed open and <24h. Leads are real companies actively recruiting for Bhumi's backend/Node/Java profile in Delhi NCR/Noida. Dashboard 'Verify & Apply' buttons open scoped LinkedIn past-week searches so she lands on the current live listing."
 }

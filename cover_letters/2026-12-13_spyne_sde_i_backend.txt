@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I'd like to apply for the SDE-I Backend role at Spyne, where backend services support an AI-driven product used by automotive and retail customers.
+
+My backend experience centers on Node.js, Express, and REST API design, with strong Java and Spring Boot foundations and hands-on work with MongoDB, MySQL, Redis, and Kafka. At Primathon I integrated AWS Timestream, S3, and Lambda into real-time ingestion pipelines, and my certified Distributed Payment Gateway project delivered 30 REST APIs across four services with a focus on scalability and fault tolerance. I also built AI-driven daily alerts into that system, so I'm comfortable working alongside the ML-powered features Spyne ships.
+
+As an immediate joiner (0-day notice), I can ramp up on Spyne's backend quickly and start delivering from the first week.
+
+Best regards,
+Bhumi Bhatt

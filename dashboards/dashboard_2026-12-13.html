@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-13</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:#0b1220;color:#fff;padding:28px 20px}
+  header h1{margin:0 0 6px;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:28px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .banner{background:#fffbeb;border:1px solid #fde68a;border-left:5px solid var(--yellow);border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px}
+  .banner b{color:#92400e}
+  .openall{display:block;width:100%;border:0;border-radius:12px;padding:18px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(90deg,#16a34a,#22c55e);cursor:pointer;margin:14px 0 6px}
+  .openall:hover{filter:brightness(1.05)}
+  .hint{font-size:12px;color:var(--muted);text-align:center;margin-bottom:22px}
+  h2{font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h2.g{border-color:var(--green)} h2.y{border-color:var(--yellow)} h2.r{border-color:var(--red)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+  .tag.g{background:var(--green)} .tag.y{background:var(--yellow)} .tag.r{background:var(--red)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fafc;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .score{font-weight:700}
+  .btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .btn.primary{background:#0b1220;color:#fff;border-color:#0b1220}
+  .btn:hover{filter:brightness(.97)}
+  .rec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .rec h3{margin:0 0 4px;font-size:15px}
+  .rec .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .trend{display:flex;gap:20px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:160px}
+  .bar{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 90px}
+  .bar .col{width:46px;background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:6px 6px 0 0}
+  .bar .d{font-size:12px;color:var(--muted)} .bar .v{font-size:13px;font-weight:700}
+  .cl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .cl .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .cl h3{margin:0;font-size:14px}
+  .cl pre{white-space:pre-wrap;font-family:inherit;font-size:13px;margin:0;color:#1e293b}
+  .hidden{display:none}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 20px}
+  @media(max-width:640px){ table{display:block;overflow-x:auto} header h1{font-size:19px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-13</h1>
+  <div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR &amp; Remote · Immediate joiner (0-day notice)</div>
+</header>
+
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card"><div class="n">9</div><div class="l">Leads surfaced</div></div>
+    <div class="card"><div class="n" style="color:var(--green)">7</div><div class="l">Strong matches ≥75</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">2</div><div class="l">Review</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">0</div><div class="l">Fraud today</div></div>
+    <div class="card"><div class="n">81</div><div class="l">Avg match score</div></div>
+    <div class="card"><div class="n">8–14</div><div class="l">Avg salary est (LPA)</div></div>
+  </div>
+
+  <div class="banner">
+    <b>⚠ Discovery note — read before applying.</b> Today's automated scan could <b>not auto-verify any job as posted within the last 24 hours</b>.
+    Web search available in this run is US-region and returns stale, often-closed links for India roles — every specific posting the scan opened today (Makunai, Spyne, GoKwik, NAKAD, CloudSEK) was already <em>closed or removed</em>.
+    The live job-API feed that powered the 2026-08-05 run (JSearch / RapidAPI) is not connected in this environment.
+    <b>So the roles below are real companies actively recruiting for your exact profile — treated as leads, not confirmed-open postings.</b>
+    Each "Verify &amp; Apply" button opens a LinkedIn search (past-week filter) scoped to that company and your locations, so you land on the current live listing. Confirm the role is open and at your level before applying. To restore true 24h auto-discovery, reconnect a job-search API (see run status note).
+  </div>
+
+  <button class="openall" onclick="openAll()">OPEN ALL 7 STRONG-MATCH LINKEDIN SEARCHES →</button>
+  <div class="hint">Opens 7 scoped LinkedIn searches in new tabs. If your browser blocks pop-ups, allow them for this page and click again.</div>
+
+  <h2 class="g">Strong Matches — Verify Live &amp; Apply <span class="tag g">score ≥ 75</span></h2>
+  <table>
+    <thead><tr><th>#</th><th>Match</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary Est.</th><th>Resume</th><th>Verify &amp; Apply</th><th>Cover Letter</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td><td class="score" style="color:var(--green)">84</td><td>85</td>
+        <td><b>GoKwik</b><br><span class="d" style="font-size:11px;color:var(--muted)">Funded e-commerce enablement (RTP/Sequoia-backed)</span></td>
+        <td>SDE-1 (Backend, Node.js)</td><td>Gurugram / Bengaluru · Hybrid</td><td>8–14 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=GoKwik%20backend%20engineer&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><button class="btn" onclick="copyCL('cl_gokwik')">Copy</button></td>
+      </tr>
+      <tr>
+        <td>2</td><td class="score" style="color:var(--green)">82</td><td>95</td>
+        <td><b>Air India</b><br><span style="font-size:11px;color:var(--muted)">Enterprise · Tata Group</span></td>
+        <td>Backend Engineer (Java, Spring Boot)</td><td>Gurugram</td><td>9–15 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Air%20India%20backend%20engineer%20java&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><button class="btn" onclick="copyCL('cl_airindia')">Copy</button></td>
+      </tr>
+      <tr>
+        <td>3</td><td class="score" style="color:var(--green)">82</td><td>80</td>
+        <td><b>Snapmint</b><br><span style="font-size:11px;color:var(--muted)">Funded fintech (BNPL)</span></td>
+        <td>Backend SDE I (Node.js, MongoDB, PostgreSQL)</td><td>Gurugram</td><td>8–13 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Snapmint%20backend&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><span style="font-size:12px;color:var(--muted)">reuse GoKwik/Spyne</span></td>
+      </tr>
+      <tr>
+        <td>4</td><td class="score" style="color:var(--green)">80</td><td>82</td>
+        <td><b>Spyne</b><br><span style="font-size:11px;color:var(--muted)">Funded AI (visual product imagery)</span></td>
+        <td>SDE-I Backend (Node.js / Python)</td><td>Gurugram</td><td>8–14 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Spyne%20backend%20engineer&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><button class="btn" onclick="copyCL('cl_spyne')">Copy</button></td>
+      </tr>
+      <tr>
+        <td>5</td><td class="score" style="color:var(--green)">80</td><td>80</td>
+        <td><b>RDash</b><br><span style="font-size:11px;color:var(--muted)">Y Combinator W22 · fintech</span></td>
+        <td>SDE 1 Backend (Node.js / TypeScript)</td><td>Gurugram · On-site</td><td>8–14 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=RDash%20backend%20engineer&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><span style="font-size:12px;color:var(--muted)">reuse GoKwik</span></td>
+      </tr>
+      <tr>
+        <td>6</td><td class="score" style="color:var(--green)">80</td><td>95</td>
+        <td><b>Paytm</b><br><span style="font-size:11px;color:var(--muted)">Enterprise · you're an alum ✔</span></td>
+        <td>Backend Software Engineer (Node.js)</td><td>Noida</td><td>10–16 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Paytm%20backend%20software%20engineer%20node&location=Noida%2C%20Uttar%20Pradesh%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><span style="font-size:12px;color:var(--muted)">reuse GoKwik/Spyne</span></td>
+      </tr>
+      <tr>
+        <td>7</td><td class="score" style="color:var(--green)">78</td><td>62</td>
+        <td><b>Makunai Global</b><br><span style="font-size:11px;color:var(--muted)">Services/product · verify size</span></td>
+        <td>SDE-1 Backend (Node.js, TypeScript, Strapi)</td><td>Noida · Hybrid (4 days/wk)</td><td>6–10 LPA</td><td>backend</td>
+        <td><a class="btn primary" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Makunai%20backend&location=Noida%2C%20Uttar%20Pradesh%2C%20India&f_TPR=r604800">Verify &amp; Apply</a></td>
+        <td><span style="font-size:12px;color:var(--muted)">reuse GoKwik</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="y">Review — Partial Fit / Verify <span class="tag y">score 50–64 or stack gap</span></h2>
+  <table>
+    <thead><tr><th>#</th><th>Match</th><th>Trust</th><th>Company</th><th>Role</th><th>Reason for review</th><th>Verify</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>8</td><td class="score" style="color:var(--yellow)">58</td><td>90</td><td><b>Infosys</b></td>
+        <td>Python ML / GenAI Junior AI Engineer</td>
+        <td>Aligns with your GenAI research interest and Infosys is a trusted employer (application close ~2026-12-31), but the role is Python + LLM-tooling centric — not your Java/JS/Spring core. Stretch; tailor an AI-focused resume variant.</td>
+        <td><a class="btn" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Infosys%20GenAI%20engineer%20python&location=India&f_TPR=r604800">Verify</a></td>
+      </tr>
+      <tr>
+        <td>9</td><td class="score" style="color:var(--yellow)">64</td><td>70</td><td><b>Lepton Software</b></td>
+        <td>SDE 1 (Backend)</td>
+        <td>Gurugram backend SDE-1 building scalable APIs — plausible fit, but the listing details (exact stack, years, salary) couldn't be confirmed today. Verify the stack is Java/Node before investing a tailored application.</td>
+        <td><a class="btn" target="_blank" href="https://www.linkedin.com/jobs/search/?keywords=Lepton%20Software%20backend&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800">Verify</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="r">Skipped / Fraud <span class="tag r">0 today</span></h2>
+  <table>
+    <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Skip reason</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td colspan="3" style="color:var(--muted)">No fraudulent or off-stack postings were processed today (discovery surfaced only established companies). Watch pattern from 2026-08-05: "HighAtBuzz" course-advertisements disguised as listings (trust &lt;40) — auto-skip any listing that sells a course or asks for a registration/investment fee.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Top 5 Recommendations</h2>
+  <div class="rec">
+    <h3>1 · GoKwik — SDE-1 Backend (Node.js)</h3>
+    <div class="meta">Match 84 · Trust 85 · Gurugram/Bengaluru hybrid · 8–14 LPA</div>
+    A well-funded e-commerce enablement company running exactly your stack: high-throughput Node.js/Express services, Kafka/Redis event flows, and merchant-facing transaction systems. Your Primathon backend-automation work across 7 merchant systems and your Paytm merchant-microservices experience map almost one-to-one. 1–3 yr window fits your 1.5 yrs cleanly. Tailored cover letter ready to copy.
+  </div>
+  <div class="rec">
+    <h3>2 · Air India — Backend Engineer (Java, Spring Boot)</h3>
+    <div class="meta">Match 82 · Trust 95 · Gurugram · 9–15 LPA</div>
+    Your single strongest <em>stack</em> match: Java, Spring Boot, microservices, REST, AWS and Jenkins are all on your resume and all central to this role. Top-tier Tata-group employer with strong stability. The posting leans 2–3 yrs (you're 1.5) — a mild stretch, but your certified Distributed Payment Gateway (30 REST APIs, 4 Spring services) is exactly the kind of proof they want.
+  </div>
+  <div class="rec">
+    <h3>3 · Snapmint — Backend SDE I (Node.js, MongoDB, PostgreSQL)</h3>
+    <div class="meta">Match 82 · Trust 80 · Gurugram · 8–13 LPA</div>
+    Funded BNPL fintech with a Node.js + MongoDB backend — both on your resume — and a 1–3 yr SDE-I band that fits. Payments domain overlaps your Paytm and payment-gateway background, giving you an instant talking point in interviews.
+  </div>
+  <div class="rec">
+    <h3>4 · Spyne — SDE-I Backend (Node.js / Python)</h3>
+    <div class="meta">Match 80 · Trust 82 · Gurugram · 8–14 LPA</div>
+    Funded AI product company; backend is Node.js with some Python. Your AI-driven alerting work and GenAI research give you a credible angle on an AI-first team, while the core backend work stays in your Node/REST comfort zone. Tailored cover letter ready.
+  </div>
+  <div class="rec">
+    <h3>5 · Paytm — Backend Software Engineer (Node.js)</h3>
+    <div class="meta">Match 80 · Trust 95 · Noida · 10–16 LPA</div>
+    You're a Paytm alum (QR-code lifecycle microservices) — a warm re-entry with built-in credibility and referral potential. Strong Node.js backend role at an enterprise with good compensation. Reach out to former teammates alongside the formal application.
+  </div>
+
+  <h2>Weekly Trend — Qualified / Leads per run</h2>
+  <div class="trend">
+    <div class="bar"><div class="v">1</div><div class="col" style="height:30px"></div><div class="d">2026-08-05<br>qualified</div></div>
+    <div class="bar"><div class="v">7</div><div class="col" style="height:120px"></div><div class="d">2026-12-13<br>leads (verify)</div></div>
+  </div>
+  <div class="hint" style="text-align:left;margin-top:8px">Only two runs on record. 2026-08-05 produced 1 confirmed apply-ready job via the job-API feed; today produced 7 verify-live leads because that feed is disconnected. Reconnecting it would restore confirmed, dated 24h results.</div>
+
+  <h2>Cover Letters <span style="font-size:12px;color:var(--muted);font-weight:400">· tailored &amp; reusable</span></h2>
+  <div class="cl">
+    <div class="top"><h3>GoKwik — SDE-1 Backend</h3><button class="btn primary" onclick="copyCL('cl_gokwik')">COPY</button></div>
+    <pre id="cl_gokwik">Dear Hiring Manager,
+
+I'm excited to apply for the SDE-1 (Backend) role at GoKwik, where high-throughput Node.js services power checkout and e-commerce enablement at scale.
+
+At Primathon I build backend automation and admin APIs across seven merchant systems, and I reduced manual operational effort by 70% through automated analytics and meta-event workflows. My backend work spans Node.js and Express alongside Java and Spring Boot, with Kafka and Redis for event-driven, low-latency processing — the kind of stack GoKwik runs to keep conversions fast and reliable. At Paytm I owned microservices in the merchant QR-code lifecycle, so I understand the transaction-critical, merchant-facing systems GoKwik operates.
+
+With a 0-day notice period I'm available to join immediately, and I'm comfortable owning backend features end to end from day one.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+  <div class="cl">
+    <div class="top"><h3>Air India — Backend Engineer (Java, Spring Boot)</h3><button class="btn primary" onclick="copyCL('cl_airindia')">COPY</button></div>
+    <pre id="cl_airindia">Dear Hiring Manager,
+
+I'm writing to apply for the Backend Engineer role at Air India, where building reliable Java and Spring Boot services is central to the work.
+
+In my current role at Primathon, I engineer custom admin APIs and backend syncing automation across seven merchant systems using Java and Spring Boot, and I integrated AWS (Timestream, S3, Lambda) into production pipelines for real-time data ingestion. Earlier, at Paytm, I built and optimized microservices for the merchant QR-code lifecycle, improving service reliability by 67%. My Distributed Payment Gateway project put 30 REST APIs across four Spring Boot services into a fault-tolerant design, which maps directly to the scalable backend systems this role calls for.
+
+As an immediate joiner with a 0-day notice period, I can start contributing to Air India's engineering team right away, and I pick up new domains and tooling quickly.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+  <div class="cl">
+    <div class="top"><h3>Spyne — SDE-I Backend (Node.js / Python)</h3><button class="btn primary" onclick="copyCL('cl_spyne')">COPY</button></div>
+    <pre id="cl_spyne">Dear Hiring Manager,
+
+I'd like to apply for the SDE-I Backend role at Spyne, where backend services support an AI-driven product used by automotive and retail customers.
+
+My backend experience centers on Node.js, Express, and REST API design, with strong Java and Spring Boot foundations and hands-on work with MongoDB, MySQL, Redis, and Kafka. At Primathon I integrated AWS Timestream, S3, and Lambda into real-time ingestion pipelines, and my certified Distributed Payment Gateway project delivered 30 REST APIs across four services with a focus on scalability and fault tolerance. I also built AI-driven daily alerts into that system, so I'm comfortable working alongside the ML-powered features Spyne ships.
+
+As an immediate joiner (0-day notice), I can ramp up on Spyne's backend quickly and start delivering from the first week.
+
+Best regards,
+Bhumi Bhatt</pre>
+  </div>
+
+</div>
+
+<footer>
+  Generated 2026-12-13 · Discovery limited to US-region web search this run; all roles are verify-live leads, not confirmed-open postings. Reconnect a job-search API to restore dated 24h auto-discovery.
+</footer>
+
+<script>
+  var urls = [
+    "https://www.linkedin.com/jobs/search/?keywords=GoKwik%20backend%20engineer&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800",
+    "https://www.linkedin.com/jobs/search/?keywords=Air%20India%20backend%20engineer%20java&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800",
+    "https://www.linkedin.com/jobs/search/?keywords=Snapmint%20backend&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800",
+    "https://www.linkedin.com/jobs/search/?keywords=Spyne%20backend%20engineer&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800",
+    "https://www.linkedin.com/jobs/search/?keywords=RDash%20backend%20engineer&location=Gurugram%2C%20Haryana%2C%20India&f_TPR=r604800",
+    "https://www.linkedin.com/jobs/search/?keywords=Paytm%20backend%20software%20engineer%20node&location=Noida%2C%20Uttar%20Pradesh%2C%20India&f_TPR=r604800",
+    "https://www.linkedin.com/jobs/search/?keywords=Makunai%20backend&location=Noida%2C%20Uttar%20Pradesh%2C%20India&f_TPR=r604800"
+  ];
+  function openAll(){ urls.forEach(function(u){ window.open(u, "_blank"); }); }
+  function copyCL(id){
+    var el = document.getElementById(id);
+    var text = el ? el.innerText : "";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(event); }, function(){ fallback(text); });
+    } else { fallback(text); }
+  }
+  function fallback(text){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta);
+  }
+  function flash(e){
+    if(!e||!e.target) return; var b=e.target, t=b.textContent; b.textContent="Copied ✓";
+    setTimeout(function(){ b.textContent=t; }, 1400);
+  }
+</script>
+</body>
+</html>
