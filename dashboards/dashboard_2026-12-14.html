@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Smart Apply — 2026-12-14</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--ink);color:#fff;padding:28px 20px}
+  header h1{margin:0 0 6px;font-size:1.35rem;letter-spacing:.3px}
+  header .sub{color:#cbd5e1;font-size:.9rem}
+  .wrap{max-width:1040px;margin:0 auto;padding:20px}
+  .banner{border-left:6px solid var(--yellow);background:#fef9c3;color:#713f12;padding:16px 18px;border-radius:8px;margin:18px 0}
+  .banner strong{display:block;font-size:1.05rem;margin-bottom:4px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+  .card .n{font-size:1.8rem;font-weight:700}
+  .card .l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .card.ok .n{color:var(--green)} .card.warn .n{color:var(--yellow)} .card.bad .n{color:var(--red)}
+  h2{font-size:1.05rem;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  .sec-yellow{border-color:var(--yellow)} .sec-red{border-color:var(--red)} .sec-green{border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.86rem}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fafc;font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:.8rem;border:none;cursor:pointer}
+  .btn.open{background:#2563eb}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600}
+  .pill.y{background:#fef9c3;color:#713f12} .pill.r{background:#fee2e2;color:#7f1d1d} .pill.g{background:#dcfce7;color:#14532d}
+  .openall{display:block;width:100%;background:var(--muted);color:#fff;border:none;border-radius:10px;padding:16px;font-size:1rem;font-weight:700;cursor:pointer;margin:6px 0 2px}
+  .openall.live{background:var(--green)}
+  .note{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .fix{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:10px}
+  .fix ol{margin:8px 0 0;padding-left:20px} .fix li{margin:6px 0}
+  code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-size:.82em}
+  .trend{display:flex;align-items:flex-end;gap:18px;height:140px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .bar{display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;flex:1}
+  .bar .fill{width:46px;border-radius:6px 6px 0 0;background:var(--green)}
+  .bar .fill.zero{background:var(--line)}
+  .bar .d{font-size:.72rem;color:var(--muted);text-align:center}
+  footer{color:var(--muted);font-size:.78rem;text-align:center;padding:24px}
+  a{color:#2563eb}
+</style>
+</head>
+<body>
+<header>
+  <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-14</h1>
+  <div class="sub">Daily morning scan for Bhumi Bhatt · Backend / Full-Stack · Delhi NCR &amp; Remote · Immediate joiner</div>
+</header>
+<div class="wrap">
+
+  <div class="banner">
+    <strong>⚠️ Data source degraded — today's scan could NOT confirm any job as "posted in the last 24 hours."</strong>
+    The live, date-filtered jobs feed this routine relies on (JSearch <code>/search</code> on RapidAPI) is no longer
+    available on the current API plan — the gateway returns <em>"Endpoint '/search' does not exist"</em>, while the
+    key's other JSearch endpoints still respond. Plain web search was used as a fallback, but (as this routine's own
+    prior run recorded) it returns mostly aggregator index pages and stale/undated listings. Spot-checks confirmed it:
+    one listing was already closed, another's link was dead. <strong>No jobs are presented as verified-fresh today.</strong>
+    The items below are <em>unverified leads</em> — manually confirm each is open before applying.
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">0</div><div class="l">Verified fresh (&lt;24h)</div></div>
+    <div class="card ok"><div class="n">0</div><div class="l">Qualified today</div></div>
+    <div class="card warn"><div class="n">5</div><div class="l">Leads to verify</div></div>
+    <div class="card bad"><div class="n">1</div><div class="l">Confirmed closed</div></div>
+    <div class="card"><div class="n">N/A</div><div class="l">Avg match score</div></div>
+    <div class="card"><div class="n">—</div><div class="l">Fraud blocked</div></div>
+  </div>
+
+  <h2 class="sec-yellow">Leads to verify manually (freshness NOT confirmed)</h2>
+  <p class="note">These surfaced via web search and are plausibly relevant to Bhumi's profile, but none is confirmed
+    posted in the last 24h and none has passed the full trust check. The <em>Fit</em> column is a resume-match read only;
+    treat <em>Freshness</em> and <em>Trust</em> as unverified. Open each and confirm it is live and entry-level before spending time.</p>
+
+  <button class="openall" onclick="openAll()">Open all 5 leads in new tabs</button>
+  <p class="note">If the button is blocked by your pop-up blocker, use the individual "Open" buttons below.</p>
+
+  <table style="margin-top:12px">
+    <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Location</th><th>Fit (resume)</th><th>Flags</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td><td>Scoutit (client)</td><td>Software Engineer (freshers) — Java / Spring Boot</td><td>Gurugram</td>
+        <td><span class="pill g">Strong</span> core Java + Spring Boot match</td>
+        <td><span class="pill y">Undated</span> <span class="pill y">Client masked</span></td>
+        <td><a class="btn open" href="https://offcampusjobs4u.com/scoutit-recruitment-2026-software-engineer-gurugram" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>2</td><td>myKaarma</td><td>Software Developer I</td><td>Noida</td>
+        <td><span class="pill g">Strong</span> backend SDE-1, legit SaaS</td>
+        <td><span class="pill y">Verify role on board</span></td>
+        <td><a class="btn open" href="https://ats.rippling.com/mykaarma/jobs" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>3</td><td>Rezifi</td><td>Fresher Backend SDE — Node, TypeScript, Postgres, Docker</td><td>Remote</td>
+        <td><span class="pill g">Good</span> Node/backend, fresher-targeted</td>
+        <td><span class="pill y">Undated</span> <span class="pill y">Early-stage</span></td>
+        <td><a class="btn open" href="https://wellfound.com/jobs/5269014-fresher-backend-sde" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>4</td><td>Data Eminence</td><td>AI/ML Engineer (0–2 yrs) — Python, PyTorch, TensorFlow</td><td>Remote (India)</td>
+        <td><span class="pill y">Moderate</span> Python/ML not core; AI-project exposure helps</td>
+        <td><span class="pill y">Aggregator</span> <span class="pill y">Closes 9 Feb 2027</span></td>
+        <td><a class="btn open" href="https://www.jobaaj.com/job/data-eminence-ai-ml-engineer-india-0-to-2-years-2283444" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+      <tr>
+        <td>5</td><td>Movodream</td><td>Machine Learning Engineer (~1 yr)</td><td>Delhi / Remote</td>
+        <td><span class="pill y">Moderate</span> ML-leaning</td>
+        <td><span class="pill r">Salary ₹2–3L &lt; floor</span> <span class="pill y">Undated</span></td>
+        <td><a class="btn open" href="https://wellfound.com/jobs/4450744-machine-learning-engineer" target="_blank" rel="noopener">Open</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-red">Confirmed not worth time</h2>
+  <table>
+    <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Vinove</td><td>Associate Software Engineer (Noida)</td>
+        <td><span class="pill r">Closed</span> Verified via careers page: "The job posting is not available anymore."</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-green">Top recommendations</h2>
+  <p class="note">With no verified-fresh jobs today, the highest-value action is to check the two strongest-fit leads and,
+    more importantly, restore the live feed so tomorrow's scan works.</p>
+  <ol>
+    <li><strong>Scoutit — Software Engineer (Java/Spring Boot, freshers), Gurugram.</strong> This is the closest match to
+      Bhumi's core stack (Java, Spring Boot, microservices, REST). If still open, it's a clean entry-level fit — but the
+      client is masked and the posting is undated, so confirm the real employer and role level first.</li>
+    <li><strong>myKaarma — Software Developer I, Noida.</strong> An established automotive-SaaS product company with a live
+      careers board showing an SDE-I in Noida. Product company, likely in the target salary band. Verify the exact role on
+      their board, then apply with the <code>backend</code> resume variant.</li>
+    <li><strong>Fix the data feed (most important).</strong> Until the live jobs API is restored, this routine can't deliver
+      a trustworthy morning list. See "How to restore" below.</li>
+  </ol>
+
+  <h2>How to restore the live jobs feed</h2>
+  <div class="fix">
+    The routine's reliable source was <strong>JSearch (RapidAPI)</strong> with <code>date_posted=today&amp;country=in</code>.
+    The API key is still present and valid, but the <code>/search</code> endpoint now returns 404 at the gateway —
+    i.e. it is not included in the current subscription tier (its <code>/job-details</code> and <code>/estimated-salary</code>
+    endpoints still work, confirming the key itself is live).
+    <ol>
+      <li>Re-subscribe / upgrade the JSearch plan on RapidAPI so the <code>/search</code> endpoint is included again, <em>or</em></li>
+      <li>Provide a key for an equivalent live jobs API (e.g. Active-Jobs-DB / LinkedIn-Jobs-Search on RapidAPI) and update the routine to call it, <em>or</em></li>
+      <li>If you want LinkedIn specifically, connect an authenticated source — plain web search cannot return a live "last 24h" LinkedIn feed.</li>
+    </ol>
+    Once the feed is back, this dashboard returns to showing scored, deduplicated, fraud-checked jobs with cover letters.
+  </div>
+
+  <h2>Weekly trend — qualified jobs per run</h2>
+  <div class="trend">
+    <div class="bar"><div class="fill" style="height:20px" title="1 qualified"></div><div class="d">Aug 5<br>1</div></div>
+    <div class="bar"><div class="fill zero" style="height:4px" title="feed down"></div><div class="d">Dec 14<br>0*</div></div>
+  </div>
+  <p class="note">*Dec 14 = 0 because the live feed was unavailable, not because no jobs exist. Prior run (2026-08-05):
+    17 found, 1 qualified (TravClan SDE-1), 6 review, 10 skipped, 2 fraud.</p>
+
+</div>
+<footer>
+  Generated 2026-12-14 · Data source degraded (JSearch /search unavailable) · ntfy disabled per user; reported via routine push/email channel.<br>
+  No job listings were fabricated. Leads above are unverified and must be confirmed before applying.
+</footer>
+
+<script>
+  // Only the manually-verifiable leads — no fabricated "qualified" URLs.
+  var urls = [
+    "https://offcampusjobs4u.com/scoutit-recruitment-2026-software-engineer-gurugram",
+    "https://ats.rippling.com/mykaarma/jobs",
+    "https://wellfound.com/jobs/5269014-fresher-backend-sde",
+    "https://www.jobaaj.com/job/data-eminence-ai-ml-engineer-india-0-to-2-years-2283444",
+    "https://wellfound.com/jobs/4450744-machine-learning-engineer"
+  ];
+  function openAll(){ urls.forEach(function(u){ window.open(u, "_blank"); }); }
+</script>
+</body>
+</html>
