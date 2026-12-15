@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-15</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--ink);color:#fff;padding:28px 20px}
+  header h1{margin:0;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#cbd5e1;margin-top:6px;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:30px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .card.q .n{color:var(--green)} .card.r .n{color:var(--yellow)} .card.s .n{color:var(--red)}
+  .notice{background:#fff7ed;border:1px solid #fed7aa;border-left:6px solid #f97316;border-radius:12px;padding:18px 20px;margin:18px 0}
+  .notice h2{margin:0 0 8px;font-size:17px;color:#9a3412}
+  .notice p{margin:6px 0;font-size:14px}
+  .notice code{background:#fff;border:1px solid #fed7aa;border-radius:5px;padding:1px 6px;font-size:13px}
+  .cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+  .cta a{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;padding:14px 12px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s}
+  .cta a:hover{background:#1e293b}
+  .cta a small{display:block;color:#94a3b8;font-weight:400;font-size:11px;margin-top:3px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+  section h2{margin:0 0 4px;font-size:18px}
+  section .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .sec-green{border-top:4px solid var(--green)}
+  .sec-yellow{border-top:4px solid var(--yellow)}
+  .sec-red{border-top:4px solid var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+  .pill.v{background:#fef9c3;color:#854d0e}
+  .pill.g{background:#dcfce7;color:#166534}
+  a.job{color:#2563eb;text-decoration:none;font-weight:600}
+  a.job:hover{text-decoration:underline}
+  .empty{color:var(--muted);font-style:italic;padding:10px 0}
+  .trend{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar .b{width:70%;background:var(--green);border-radius:6px 6px 0 0;min-height:3px}
+  .bar .cap{font-size:11px;color:var(--muted);margin-top:6px;text-align:center}
+  .bar .val{font-size:12px;font-weight:700;margin-bottom:4px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+  @media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-15</h1>
+  <div class="sub">Morning scan for Bhumi Bhatt · Backend / Full-Stack (Java, Spring Boot, Node.js) · Delhi NCR · Immediate joiner</div>
+</header>
+
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card"><div class="n">0</div><div class="l">Fresh Jobs Found (&lt;24h)</div></div>
+    <div class="card q"><div class="n">0</div><div class="l">Qualified</div></div>
+    <div class="card r"><div class="n">0</div><div class="l">Review</div></div>
+    <div class="card s"><div class="n">0</div><div class="l">Fraud Detected</div></div>
+  </div>
+
+  <div class="notice">
+    <h2>⚠️ No new jobs could be confirmed today — the discovery data source is unavailable</h2>
+    <p><strong>What happened:</strong> Today's scan ran <strong>7 web searches</strong> across backend, full-stack, SWE and AI/ML roles in Delhi NCR / Gurugram / Noida / Remote. The web-search engine available to this routine is <strong>US-region and cannot read India's live last-24-hour job feeds</strong> (LinkedIn / Naukri / Foundit). Every result came back as an aggregator index page with stale or mixed dates — the <em>freshest</em> verifiable posting found was dated <strong>4–11 Dec 2026 (4–11 days old)</strong>, none within the last 24 hours, and none a clean fit for an entry-level Java/Node backend profile.</p>
+    <p><strong>Why the August run worked and today didn't:</strong> The successful 2026-08-05 scan pulled live, &lt;24h postings from the <strong>JSearch API (RapidAPI)</strong> — a proper job-data API — not from web search. That API key is not configured in this run, so the routine fell back to web search, which can't do the job for the India market.</p>
+    <p><strong>To restore daily results:</strong> re-add a job-data API (JSearch/RapidAPI, Adzuna, or similar) to this routine's environment, OR run discovery from a connector with India coverage. Per routine Rule&nbsp;#2, <strong>no listings were fabricated</strong> to fill the dashboard.</p>
+    <p style="margin-top:10px"><strong>Note:</strong> the <code>ntfy.sh</code> push channel remains disabled per your earlier instruction — this report is delivered via the routine's push/email notification instead.</p>
+  </div>
+
+  <section>
+    <h2>✅ Apply now — live, pre-filtered boards (manual, 1 click each)</h2>
+    <p class="hint">Until automated discovery is restored, these links open each board already filtered to your roles and the <em>Past 24 hours</em> / <em>Past Week</em> window. Open them and apply in a few minutes.</p>
+    <div class="cta">
+      <a href="https://www.linkedin.com/jobs/search/?keywords=backend%20developer%20java%20spring%20boot&location=Delhi%20NCR%2C%20India&f_TPR=r86400&f_E=2" target="_blank" rel="noopener">LinkedIn · Backend (Java)<small>Delhi NCR · past 24h · entry level</small></a>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=full%20stack%20developer%20react%20node&location=Delhi%20NCR%2C%20India&f_TPR=r86400&f_E=2" target="_blank" rel="noopener">LinkedIn · Full Stack<small>Delhi NCR · past 24h · entry level</small></a>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=software%20engineer&location=Delhi%20NCR%2C%20India&f_TPR=r86400&f_E=2" target="_blank" rel="noopener">LinkedIn · Software Engineer<small>Delhi NCR · past 24h · entry level</small></a>
+      <a href="https://www.naukri.com/java-backend-developer-jobs-in-delhi-ncr?experience=1&jobAge=1" target="_blank" rel="noopener">Naukri · Java Backend<small>Delhi NCR · last 1 day · 1 yr</small></a>
+      <a href="https://cutshort.io/jobs/backend-developer-jobs-in-delhi-ncr-gurgaon-noida" target="_blank" rel="noopener">Cutshort · Backend NCR<small>Delhi NCR · recent first</small></a>
+      <a href="https://internshala.com/jobs/backend-development-jobs-in-delhi/" target="_blank" rel="noopener">Internshala · Backend<small>Delhi · fresher-friendly</small></a>
+    </div>
+  </section>
+
+  <section class="sec-green">
+    <h2>Qualified Jobs <span class="pill g">score ≥ 65 · trust ≥ 60</span></h2>
+    <p class="hint">Jobs verified as posted in the last 24 hours and matched to the resume.</p>
+    <div class="empty">No jobs qualified today — no &lt;24h postings could be confirmed from the available data source (see notice above).</div>
+  </section>
+
+  <section class="sec-yellow">
+    <h2>Market snapshot — recent but NOT fresh / NOT ideal fit <span class="pill v">reference only</span></h2>
+    <p class="hint">Real postings surfaced by today's searches, shown for context. None are within the last 24h and none are clean entry-level Java/Node matches, so none were qualified. Verify each on the employer's own site before applying.</p>
+    <table>
+      <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Location</th><th>Posted</th><th>Why not qualified</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Euphoric Thought Technologies</td><td>.NET / Azure Developer (Immediate Joiner)</td><td>Noida</td><td>4 Dec 2026</td><td>Off-stack (.NET/C#, not Java/JS) · 3–5 yrs</td></tr>
+        <tr><td>2</td><td>Deqode</td><td>Java / Gen-AI Engineer</td><td>Remote (listed NCR via aggregator)</td><td>~11 Dec 2026</td><td>Could not confirm an NCR posting; live listings show 5+ yrs, RAG/Azure focus</td></tr>
+        <tr><td>3</td><td>Orange Technologies</td><td>Backend Developer (Java, Spring Boot)</td><td>Gurugram</td><td>~4 Dec 2026</td><td>Asks 2–4 yrs (she has 1.5); 16–25 LPA band — worth a stretch check</td></tr>
+        <tr><td>4</td><td>Sentiaflow</td><td>Agent Application Engineer (Backend / Agentic AI) L1</td><td>NCR + remote</td><td>11 Aug 2026</td><td>Old posting; asks 3–8 yrs</td></tr>
+        <tr><td>5</td><td>TravClan</td><td>SDE-1 (Backend Developer)</td><td>New Delhi (Connaught Place)</td><td>recurring listing</td><td>Already in your log (2026-08-05, ready_to_apply) — may still be open; re-check status</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec-red">
+    <h2>Skipped / Fraud</h2>
+    <div class="empty">Nothing to skip — no qualifying candidates entered the pipeline today, so no fraud or low-match filtering was triggered.</div>
+  </section>
+
+  <section>
+    <h2>Top recommendations</h2>
+    <p class="hint">Highest-value actions for today.</p>
+    <ol style="font-size:14px;margin:0;padding-left:20px">
+      <li style="margin-bottom:8px"><strong>Restore the job-data API for this routine.</strong> The single thing that makes this dashboard useful again. The Aug run used JSearch (RapidAPI); re-adding that key (or Adzuna) brings back live &lt;24h discovery. Without it, daily scans will keep returning zero.</li>
+      <li style="margin-bottom:8px"><strong>Use the "Apply now" board links above.</strong> The LinkedIn links are pre-filtered to Delhi NCR · past 24h · entry level for Backend, Full-Stack and SWE — a 5-minute manual pass covers what the routine can't fetch today.</li>
+      <li style="margin-bottom:8px"><strong>Re-check TravClan SDE-1.</strong> It keeps resurfacing in searches and was your one qualified match in August (89/100). If still open, apply with your backend variant — cover letter already generated on 2026-08-05.</li>
+      <li style="margin-bottom:8px"><strong>Consider the Orange Technologies Java backend role (Gurugram)</strong> as a stretch — it wants 2–4 yrs vs your 1.5, but the stack (Java, Spring Boot, Microservices, REST) is a near-exact fit and the band is 16–25 LPA.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Weekly trend — qualified jobs per scan</h2>
+    <p class="hint">Based on dashboards saved in this routine's history.</p>
+    <div class="trend">
+      <div class="bar"><div class="val">1</div><div class="b" style="height:40%"></div><div class="cap">2026-08-05<br>(JSearch API)</div></div>
+      <div class="bar"><div class="val">0</div><div class="b" style="height:3%;background:#cbd5e1"></div><div class="cap">2026-12-15<br>(web search only)</div></div>
+    </div>
+    <p class="hint" style="margin-top:10px">Only two scans exist in history (a &gt;4-month gap). The drop to 0 reflects the missing data source, not the market — Delhi NCR backend hiring is active (Naukri/Hirist list 500+ open NCR backend roles this month).</p>
+  </section>
+
+  <section>
+    <h2>Cover letters</h2>
+    <p class="hint">Generated only for jobs with match ≥ 75 and trust ≥ 60.</p>
+    <div class="empty">None generated today (no qualifying jobs). Your most recent letter — TravClan SDE-1 (2026-08-05) — is saved at <code>cover_letters/2026-08-05_travclan_sde_1__backend_developer.txt</code>.</div>
+  </section>
+
+</div>
+
+<footer>
+  Generated by the LinkedIn Smart Apply routine · 2026-12-15 · 7 searches run · 0 fabricated listings ·
+  push/email delivery (ntfy disabled)
+</footer>
+
+</body>
+</html>
