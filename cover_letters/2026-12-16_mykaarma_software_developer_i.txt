@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Software Developer I role at myKaarma, where building cloud-based microservices for automotive dealerships maps directly to the backend work I do every day.
+
+At Primathon I engineer custom admin APIs and backend syncing automation across seven merchant systems, and during my Paytm internship I built microservices powering the real-time QR-code transaction lifecycle for multiple merchants. My core stack — Java, Spring Boot, microservices, REST APIs, Kafka, Redis, MySQL and MongoDB, containerized with Docker on AWS — lines up closely with myKaarma's engineering environment, and my research and AI-driven alerting projects give me a head start on your OpenAI/Gemini/Claude integrations.
+
+As an immediate joiner with 1.5 years of production backend experience and a 5-Star Gold HackerRank Java rating, I can contribute to your Noida team from day one and ramp quickly on Kubernetes and the parts of your stack that are new to me.
+
+Best regards,
+Bhumi Bhatt

@@ -1,15 +1,20 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-16",
   "run_type": "linkedin-morning-scan",
   "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "data_source": "WebSearch discovery (15 queries across 5 batches: backend, full-stack, software-eng, AI/ML, platform/cloud) + per-posting verification by fetching the employer ATS. No live LinkedIn 24h feed is available via public search; only postings confirmed open on the employer ATS were included.",
+  "resume_source": "repo resumes/resume_master.pdf (read OK)",
+  "notification_channel": "routine push (PushNotification). ntfy.sh attempted per routine; see notes.",
+  "jobs_evaluated": 9,
+  "jobs_qualified": 2,
+  "jobs_review": 2,
+  "jobs_skipped": 5,
+  "fraud_detected": 0,
+  "duplicates_vs_log": 0,
+  "avg_match_qualified": 88.5,
+  "qualified": [
+    {"company": "myKaarma", "title": "Software Developer I", "location": "Noida", "match": 92, "trust": 90},
+    {"company": "Docyt", "title": "Associate Product Engineer", "location": "Noida", "match": 85, "trust": 82}
+  ],
+  "notes": "Top pick myKaarma SDE I (92) is an exact 1-2 yr, Java/Spring/microservices/Docker/AWS fit. Docyt (85) is a Java/Spring Boot fintech backend role, closes 2027-02-03. Both apply links verified live on 2026-12-16. Reality check: WebSearch returns mostly stale aggregator boards, not fresh LinkedIn postings, so coverage is limited to ATS-verifiable openings rather than a true 24h LinkedIn sweep."
 }

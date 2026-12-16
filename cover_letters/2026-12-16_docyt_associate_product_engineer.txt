@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I am writing to express my strong interest in the Associate Product Engineer role at Docyt, where shipping backend features that automate real financial workflows is exactly the kind of impact I want to have.
+
+My experience fits your stack well: at Primathon I build Java and Spring Boot backend automations and AWS data pipelines, and I architected a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant and Vault services. I work daily with SQL and MongoDB, Redis and message queues, and I handle front-end changes in React and JavaScript when a feature needs them — so I can move comfortably across the Spring Boot, React/TypeScript and PostgreSQL work your team describes, and pick up Ruby on Rails quickly.
+
+As an immediate joiner with a payments and fintech background and a habit of using AI tooling to ship faster, I would bring production-ready backend skills to Docyt's Noida team right away and grow fast in a product-focused environment.
+
+Best regards,
+Bhumi Bhatt
