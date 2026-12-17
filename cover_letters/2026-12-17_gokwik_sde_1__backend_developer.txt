@@ -1,0 +1,14 @@
+Dear Hiring Manager,
+
+I'm writing to apply for the SDE-1 (Backend) role at GoKwik, whose work powering checkout and conversion for D2C commerce maps directly to the payment and merchant systems I build day to day.
+
+At Primathon I engineer backend syncing automation and custom admin APIs across seven merchant systems, and I architected a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant, and Vault services. My stack lines up closely with yours: I work in Node.js and Express alongside Java and Spring Boot, with MongoDB, MySQL, Redis, Kafka, and AWS (EC2, S3, Lambda) in production, and React on the front end. I hold an AWS Developer Associate certification and a 5-Star Java rating on HackerRank (250+ DSA problems solved).
+
+As an immediate joiner with a 0-day notice period, I can start contributing to GoKwik's scaling backend from week one, and I pick up new tooling (NestJS, TypeScript) quickly.
+
+Best regards,
+Bhumi Bhatt
+
+---
+NOTE (2026-12-17): GoKwik's July SDE-1 listing now shows "no longer accepting applications."
+Check https://gokwik.keka.com/careers for a current opening before sending. This letter is tailored to GoKwik's Node.js backend stack and reusable for any current GoKwik SDE-1/backend role.

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-17</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444; --blue:#3b82f6;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:28px 20px}
+  header h1{margin:0 0 4px;font-size:22px;letter-spacing:.3px}
+  header .sub{color:#94a3b8;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px}
+  .alert{background:#fef2f2;border:1px solid var(--red);border-left:6px solid var(--red);border-radius:10px;padding:16px 18px;margin:18px 0}
+  .alert h2{margin:0 0 6px;font-size:16px;color:#b91c1c}
+  .alert p{margin:6px 0;font-size:14px;color:#7f1d1d}
+  .alert code{background:#fee2e2;padding:1px 6px;border-radius:4px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:30px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .btn{display:inline-block;border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;color:#fff;background:var(--blue);text-decoration:none}
+  .btn:hover{filter:brightness(1.05)}
+  .btn-lg{width:100%;padding:18px;font-size:18px;background:linear-gradient(135deg,#2563eb,#1d4ed8);margin:6px 0 2px}
+  .btn-sm{padding:6px 10px;font-size:13px}
+  .btn-ghost{background:#334155}
+  .btn-green{background:var(--green)}
+  .hint{font-size:12px;color:var(--muted);margin:4px 0 0}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+  h2.sec{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .dot.g{background:var(--green)} .dot.y{background:var(--yellow)} .dot.r{background:var(--red)} .dot.b{background:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+  .tag.y{background:#fef9c3;color:#854d0e}
+  .tag.r{background:#fee2e2;color:#991b1b}
+  .tag.b{background:#dbeafe;color:#1e40af}
+  .scroll{overflow-x:auto}
+  .rec{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;background:#f8fafc}
+  .rec h3{margin:0 0 6px;font-size:15px}
+  .rec .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .cl{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;background:#f8fafc}
+  .cl pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:8px 0 0}
+  .bar{display:flex;align-items:flex-end;gap:18px;height:160px;padding:10px 4px;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+  .bar .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1}
+  .bar .fill{width:46px;background:var(--green);border-radius:6px 6px 0 0;min-height:4px}
+  .bar .cap{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
+  .bar .val{font-size:12px;font-weight:700;margin-bottom:4px}
+  a{color:var(--blue)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+  @media(max-width:640px){header h1{font-size:19px}.card .n{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-17</h1>
+    <div class="sub">Daily job scan for Bhumi Bhatt · Backend / Full-Stack / SDE · Delhi NCR · Immediate joiner</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="alert">
+    <h2>⚠️ Data-pipeline alert — live-jobs feed is down</h2>
+    <p>Today's run could <strong>not</strong> verify any currently-open, entry-level, freshly-posted match. This is a tooling problem, not an empty market:</p>
+    <p>• The live-jobs API that powered the strong 05-Aug run (<code>JSearch / RapidAPI</code>) returned <code>not subscribed</code> for every jobs endpoint — <strong>the RapidAPI subscription has lapsed and needs renewing.</strong><br>
+    • Plain web search now surfaces mostly <strong>undated / stale aggregator pages</strong>; direct verification (WebFetch) is <strong>403-blocked</strong> on Foundit, offcampusjobs4u, etc.<br>
+    • Every strong candidate I could actually open was <strong>already closed or deleted</strong> (see Closed/Stale table).</p>
+    <p><strong>Action for Bhumi:</strong> renew the JSearch (RapidAPI) subscription so tomorrow's run returns dated, live postings again. Until then, use the <em>Open live searches</em> button below — those links are the most reliable path to current openings today.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">8</div><div class="l">Searches run</div></div>
+    <div class="card"><div class="n">5</div><div class="l">Real leads found</div></div>
+    <div class="card"><div class="n" style="color:var(--green)">0</div><div class="l">Verified-open qualified</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">5</div><div class="l">Leads to verify</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">5</div><div class="l">Closed / stale</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">0</div><div class="l">Fraud blocked</div></div>
+  </div>
+
+  <section>
+    <h2 class="sec"><span class="dot b"></span>Fastest path today — open live, pre-filtered searches</h2>
+    <p class="hint" style="margin-bottom:10px">Because no direct apply links could be verified today, this button opens <strong>live job searches already filtered to your criteria</strong> (entry-level backend / full-stack / SDE, Delhi NCR + remote, posted recently). Pick what's genuinely open and apply.</p>
+    <button class="btn btn-lg" onclick="openAll()">🔎 OPEN ALL 6 LIVE SEARCHES</button>
+    <p class="hint">Opens LinkedIn &amp; Naukri in new tabs. If your browser blocks pop-ups, allow them for this page, or use the individual links below.</p>
+    <div class="scroll" style="margin-top:12px">
+      <table id="liveTbl">
+        <thead><tr><th>#</th><th>Source</th><th>What it shows</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="dot y"></span>Leads to verify &amp; apply (real companies, recency unconfirmed)</h2>
+    <p class="hint" style="margin-bottom:10px">These companies and roles are genuinely surfaced by today's search and fit your profile. I could not confirm each is still open (aggregator pages block verification), so <strong>check the listing is live before applying.</strong> None is confirmed posted in the last 24h.</p>
+    <div class="scroll">
+      <table id="leadTbl">
+        <thead><tr><th>#</th><th>Match</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Exp.</th><th>Variant</th><th>Status / verify</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="dot r"></span>Closed / stale (checked and ruled out)</h2>
+    <div class="scroll">
+      <table id="skipTbl">
+        <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Why ruled out</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="dot g"></span>Top recommendations</h2>
+    <div id="recs"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="dot b"></span>Weekly / run trend — qualified per run</h2>
+    <div class="bar" id="trend"></div>
+    <p class="hint">Only two data points so far: 05-Aug (JSearch feed live → 1 qualified) and 17-Dec (feed down → 0 verified). Renewing the API should restore daily qualified counts.</p>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="dot g"></span>Cover letter (ready to reuse)</h2>
+    <p class="hint" style="margin-bottom:8px">Tailored to GoKwik's Node.js backend stack. Their July listing now shows "no longer accepting" — reuse this for a current GoKwik or similar Node/Java backend SDE-1 role.</p>
+    <div class="cl">
+      <strong>GoKwik — SDE-1 (Backend Developer)</strong>
+      <button class="btn btn-sm btn-green" style="float:right" onclick="copyCL('cl1',this)">COPY</button>
+      <pre id="cl1">Dear Hiring Manager,
+
+I'm writing to apply for the SDE-1 (Backend) role at GoKwik, whose work powering checkout and conversion for D2C commerce maps directly to the payment and merchant systems I build day to day.
+
+At Primathon I engineer backend syncing automation and custom admin APIs across seven merchant systems, and I architected a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant, and Vault services. My stack lines up closely with yours: I work in Node.js and Express alongside Java and Spring Boot, with MongoDB, MySQL, Redis, Kafka, and AWS (EC2, S3, Lambda) in production, and React on the front end. I hold an AWS Developer Associate certification and a 5-Star Java rating on HackerRank (250+ DSA problems solved).
+
+As an immediate joiner with a 0-day notice period, I can start contributing to GoKwik's scaling backend from week one, and I pick up new tooling (NestJS, TypeScript) quickly.
+
+Best regards,
+Bhumi Bhatt</pre>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Generated 2026-12-17 · Honest run: no live-jobs API, recency unverifiable. Leads are real companies but must be confirmed open before applying.
+</footer>
+
+<script>
+  // Live, pre-filtered search links (f_TPR=r86400 = posted in last 24h on LinkedIn)
+  var liveSearches = [
+    {src:"LinkedIn", what:"Backend/Java/Spring Boot, Delhi NCR, last 24h, entry level",
+     url:"https://www.linkedin.com/jobs/search/?keywords=Backend%20Developer%20Java%20Spring%20Boot&location=Delhi%20NCR%2C%20India&f_TPR=r86400&f_E=1%2C2"},
+    {src:"LinkedIn", what:"Full-Stack / MERN, Delhi NCR, last 24h, entry level",
+     url:"https://www.linkedin.com/jobs/search/?keywords=Full%20Stack%20Developer%20React%20Node&location=Delhi%20NCR%2C%20India&f_TPR=r86400&f_E=1%2C2"},
+    {src:"LinkedIn", what:"SDE / Software Engineer, Delhi NCR, last 24h, entry level",
+     url:"https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer%20SDE&location=Delhi%20NCR%2C%20India&f_TPR=r86400&f_E=1%2C2"},
+    {src:"LinkedIn", what:"Backend/Full-Stack, Remote India, last 24h, entry level",
+     url:"https://www.linkedin.com/jobs/search/?keywords=Backend%20Full%20Stack%20Developer&location=India&f_TPR=r86400&f_E=1%2C2&f_WT=2"},
+    {src:"Naukri", what:"Java backend developer, Delhi/Gurgaon/Noida, 1-2 yrs",
+     url:"https://www.naukri.com/java-backend-developer-jobs-in-delhi-ncr?experience=1&jobAge=1"},
+    {src:"Naukri", what:"Full stack / Node.js developer, Delhi NCR, 1 yr, last 1 day",
+     url:"https://www.naukri.com/full-stack-developer-jobs-in-delhi-ncr?experience=1&jobAge=1"}
+  ];
+
+  var leads = [
+    {m:70,t:85,co:"GoKwik",role:"SDE-1 (Node.js backend / full-stack)",loc:"Gurugram / Bengaluru",exp:"1–3 yr",v:"fullstack",
+     st:"Real, well-funded D2C-commerce co; strong stack fit (Node, AWS, Mongo, React). July listing now shows 'no longer accepting' — check current openings.",
+     url:"https://gokwik.keka.com/careers"},
+    {m:72,t:70,co:"Unthinkable Solutions",role:"Software Engineer (freshers / 0–3 yr)",loc:"Gurugram",exp:"0–3 yr",v:"backend",
+     st:"Established services firm (Daffodil group). Foundit snippet said 'posted 5h ago' but page is 403-blocked — verify on Foundit/LinkedIn.",
+     url:"https://www.linkedin.com/company/unthinkable-solutions/jobs/"},
+    {m:68,t:60,co:"NuvoRetail",role:"Junior Full Stack Developer (React + Node/Python)",loc:"Delhi",exp:"1+ yr",v:"fullstack",
+     st:"Real e-commerce analytics company; 1+ yr fits you. Foundit listing unverifiable (403) — confirm it's still open.",
+     url:"https://www.linkedin.com/company/nuvoretail/jobs/"},
+    {m:64,t:45,co:"DigitalXNode",role:"Fresher Software Engineer (Java, SQL, Git)",loc:"Gurugram",exp:"Fresher",v:"backend",
+     st:"Skills fit, but small/low-profile company — run a fraud/reviews check (AmbitionBox/Glassdoor) before applying.",
+     url:"https://www.linkedin.com/jobs/search/?keywords=DigitalXNode%20software%20engineer"},
+    {m:52,t:55,co:"CodeFire Technologies",role:"Junior GenAI / AI Research Engineer",loc:"Noida",exp:"Junior",v:"ai_ml",
+     st:"AI interest fit, but Python+LLM-centric (off your Java/JS core) and lightly verified. Stretch — verify before applying.",
+     url:"https://www.linkedin.com/jobs/search/?keywords=CodeFire%20Technologies%20AI%20engineer"}
+  ];
+
+  var skipped = [
+    {co:"Successive Software",role:"AI Engineer (0–2 yr, Python/LLM), Noida",why:"Listing checked — DELETED from their ATS ('posting not available anymore'). Also off your core stack."},
+    {co:"Digital India Corporation",role:"Developer (Backend, Node.js), Delhi/NCR",why:"Closed — application deadline was 27-Aug-2026 (verified on the official listing)."},
+    {co:"Urban Company",role:"SDE-1 (Growth), Gurugram",why:"Closed — all 2026 SDE-1 off-campus drives ended (windows May–Jun 2026). No open drive today."},
+    {co:"Hudle",role:"Full Stack Developer (JS/PHP/SQL/React), Delhi",why:"Stale — 'posted ~2 months ago'; PHP-centric, partial fit to your Java/JS stack."},
+    {co:"aijobs.net (Gen AI, Noida)",role:"Gen AI Engineer",why:"Stale — listing removed; page now 301-redirects to the aggregator homepage."}
+  ];
+
+  var recs = [
+    {h:"Renew the JSearch (RapidAPI) feed first", m:"Highest-leverage action. With the live API back, tomorrow's run returns dated, in-last-24h postings with direct apply links — the way 05-Aug produced TravClan (match 89). Everything below is a manual stopgap."},
+    {h:"GoKwik — best real stack fit", m:"Node.js + AWS + MongoDB + React backend at a funded D2C-commerce company matches your Primathon payment/merchant work almost one-to-one. The July role closed, so check gokwik.keka.com/careers for a current SDE-1; the tailored cover letter below is ready."},
+    {h:"Unthinkable Solutions — freshers welcome", m:"An established services firm actively hiring at 0–3 yrs in Gurugram. Lower pay ceiling than a product company, but a realistic, in-range entry-level backend role worth verifying today."},
+    {h:"NuvoRetail — junior full-stack, 1+ yr", m:"React + Node/Python junior role in Delhi that explicitly wants 1+ yr — right at your level. Confirm it's live, then apply with the full-stack resume variant."},
+    {h:"Run the 6 live searches above", m:"The LinkedIn links are filtered to 'posted last 24h' + 'entry level' for your exact keywords and location. This is the most reliable way to see genuinely fresh openings until the API is restored."}
+  ];
+
+  var trend = [
+    {cap:"05-Aug (API live)", val:1},
+    {cap:"17-Dec (API down)", val:0}
+  ];
+
+  function el(tag,html){var e=document.createElement(tag);if(html!=null)e.innerHTML=html;return e;}
+
+  // live searches table
+  (function(){
+    var tb=document.querySelector("#liveTbl tbody");
+    liveSearches.forEach(function(s,i){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+(i+1)+"</td><td><span class='tag b'>"+s.src+"</span></td><td>"+s.what+
+        "</td><td><a class='btn btn-sm' href='"+s.url+"' target='_blank' rel='noopener'>Open</a></td>";
+      tb.appendChild(tr);
+    });
+  })();
+
+  // leads table
+  (function(){
+    var tb=document.querySelector("#leadTbl tbody");
+    leads.forEach(function(j,i){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+(i+1)+"</td><td><strong>"+j.m+"</strong></td><td>"+j.t+"</td><td><strong>"+j.co+
+        "</strong></td><td>"+j.role+"</td><td>"+j.loc+"</td><td>"+j.exp+"</td><td><span class='tag y'>"+j.v+
+        "</span></td><td>"+j.st+" <a href='"+j.url+"' target='_blank' rel='noopener'>verify ↗</a></td>";
+      tb.appendChild(tr);
+    });
+  })();
+
+  // skipped table
+  (function(){
+    var tb=document.querySelector("#skipTbl tbody");
+    skipped.forEach(function(s,i){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+(i+1)+"</td><td><strong>"+s.co+"</strong></td><td>"+s.role+
+        "</td><td><span class='tag r'>"+s.why+"</span></td>";
+      tb.appendChild(tr);
+    });
+  })();
+
+  // recommendations
+  (function(){
+    var box=document.getElementById("recs");
+    recs.forEach(function(r,i){
+      var d=document.createElement("div");d.className="rec";
+      d.innerHTML="<h3>"+(i+1)+". "+r.h+"</h3><div>"+r.m+"</div>";
+      box.appendChild(d);
+    });
+  })();
+
+  // trend bars (scale: 1 qualified = 120px)
+  (function(){
+    var box=document.getElementById("trend");
+    trend.forEach(function(t){
+      var h=Math.max(4,t.val*120);
+      var c=document.createElement("div");c.className="col";
+      c.innerHTML="<div class='val'>"+t.val+"</div><div class='fill' style='height:"+h+"px'></div><div class='cap'>"+t.cap+"</div>";
+      box.appendChild(c);
+    });
+  })();
+
+  function openAll(){
+    var opened=0;
+    liveSearches.forEach(function(s){ if(window.open(s.url,"_blank")) opened++; });
+    if(opened===0) alert("Pop-ups appear blocked. Allow pop-ups for this page, or click the Open links in the table.");
+  }
+
+  function copyCL(id,btn){
+    var txt=document.getElementById(id).innerText;
+    function done(){var o=btn.innerText;btn.innerText="COPIED ✓";setTimeout(function(){btn.innerText=o;},1500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){fallback(txt);done();});
+    }else{fallback(txt);done();}
+  }
+  function fallback(txt){
+    var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>

@@ -1,15 +1,16 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-17",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "status": "completed_degraded",
+  "data_source": "WebSearch only (8 queries across backend/full-stack/SDE/AI-ML). JSearch/RapidAPI subscription LAPSED — every jobs endpoint returned 'not subscribed'. WebFetch 403-blocked on Foundit/offcampusjobs4u; reachable listings were closed or deleted.",
+  "resume_source": "repo resumes/resume_master.pdf (read OK)",
+  "ntfy": "attempted best-effort; primary notification via routine push/email channel (ntfy disabled per prior user instruction and previously egress-blocked)",
+  "action_required": "Renew the JSearch (RapidAPI) subscription so future runs return dated, in-last-24h postings with direct apply links.",
+  "jobs_found": 10,
+  "jobs_qualified": 0,
+  "jobs_review": 5,
+  "jobs_skipped": 5,
+  "fraud_detected": 0,
+  "avg_match_qualified": null,
+  "notes": "No currently-open, entry-level, freshly-posted match could be VERIFIED today due to the degraded data pipeline. 5 real-company leads logged as 'review' (recency unconfirmed): GoKwik SDE-1, Unthinkable Solutions, NuvoRetail, DigitalXNode, CodeFire. 5 checked and ruled out as closed/stale: Successive (ATS listing deleted), Digital India Corp (deadline 27-Aug passed), Urban Company (2026 drives ended), Hudle (stale+PHP), aijobs.net GenAI (listing removed). One tailored GoKwik cover letter generated. Dashboard includes 6 live pre-filtered LinkedIn/Naukri searches as the stopgap action."
 }
