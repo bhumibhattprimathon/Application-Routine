@@ -1,15 +1,22 @@
 {
-  "run_date": "2026-08-05",
+  "run_date": "2026-12-18",
   "run_type": "linkedin-morning-scan",
-  "status": "completed",
-  "data_source": "JSearch API (RapidAPI) \u2014 10 queries, date_posted=today, country=in; all jobs posted within last 24h",
-  "resume_source": "uploaded by user (persisted to repo resumes/resume_master.pdf)",
-  "ntfy": "disabled per user instruction; report via routine push/email channel",
-  "jobs_found": 17,
-  "jobs_qualified": 1,
-  "jobs_review": 6,
-  "jobs_skipped": 10,
-  "fraud_detected": 2,
-  "avg_match_qualified": 89.0,
-  "notes": "Replaces the earlier WebSearch run whose LinkedIn links were stale/expired. All 17 discovered jobs were posted <24h ago with live apply links; only 1 clean entry-level backend match today (TravClan SDE-1), 6 stretch/verify, 10 skipped incl. 2 course-ad spam."
+  "status": "blocked_degraded",
+  "reason": "No fresh-job source available. (1) Primary source JSearch (RapidAPI) /search endpoint returned HTTP 404 'Endpoint does not exist' on every attempt; the key is still valid (/job-details and /estimated-salary returned 200), indicating the JSearch subscription/plan for this key lapsed or lost access to the search endpoint. (2) LinkedIn guest-jobs fallback (f_TPR=r86400, last 24h) was blocked by Claude Code auto-mode permission guard ('Unauthorized Access'). (3) Plain WebSearch fallback returned only aggregator pages and stale listings, none verifiable as posted within 24h (e.g. One Impression SDE-1 was removed 2025-11-26).",
+  "data_source": "none (all fresh-job discovery sources unavailable)",
+  "ntfy": "disabled per user instruction; reported via routine push/email channel",
+  "jobs_found": 0,
+  "jobs_qualified": 0,
+  "jobs_review": 0,
+  "jobs_skipped": 0,
+  "fraud_detected": 0,
+  "log_modified": false,
+  "cover_letters_generated": 0,
+  "dashboard": "dashboards/dashboard_2026-12-18.html",
+  "salary_reference_captured": true,
+  "action_required": [
+    "Renew/verify the JSearch subscription in the RapidAPI dashboard so the /search endpoint is accessible again (recommended; restores the proven pipeline with no other changes).",
+    "OR approve the LinkedIn guest-jobs fetch step so the last-24h fallback can run unattended in the routine."
+  ],
+  "notes": "No fabricated listings were created and applications_log.json was left fully intact to preserve de-duplication for the next run. Only real data was captured: live entry-level market salary reference (Backend Delhi ~5.0 LPA median, Java Gurgaon ~11.3 LPA, Full Stack Noida ~6.0 LPA, SWE Delhi ~7.3 LPA; Glassdoor via JSearch /estimated-salary)."
 }

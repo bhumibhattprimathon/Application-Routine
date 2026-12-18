@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Smart Apply Dashboard — 2026-12-18</title>
+<style>
+  :root{
+    --green:#22c55e; --yellow:#eab308; --red:#ef4444;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --card:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#eef2f7}
+  header{background:#0f172a;color:#fff;padding:28px 20px}
+  header .wrap{max-width:1080px;margin:0 auto}
+  header h1{margin:0;font-size:22px;letter-spacing:.3px}
+  header p{margin:6px 0 0;color:#94a3b8;font-size:14px}
+  main{max-width:1080px;margin:0 auto;padding:20px}
+  .banner{border-radius:12px;padding:18px 20px;margin:18px 0;border-left:6px solid var(--yellow);background:#fffbeb}
+  .banner.red{border-left-color:var(--red);background:#fef2f2}
+  .banner h2{margin:0 0 6px;font-size:18px}
+  .banner p{margin:4px 0;color:#334155;font-size:14px;line-height:1.5}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .card .n{font-size:30px;font-weight:700}
+  .card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+  section h3{margin:0 0 10px;font-size:16px}
+  ol,ul{margin:8px 0 8px 18px;padding:0}
+  li{margin:7px 0;line-height:1.5;font-size:14px}
+  code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{background:var(--card);font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  .trend{display:flex;align-items:flex-end;gap:18px;height:140px;padding:10px 4px;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+  .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;width:70px}
+  .bar .fill{width:46px;border-radius:6px 6px 0 0;background:var(--green)}
+  .bar .fill.zero{height:4px;background:var(--red)}
+  .bar .cap{font-size:12px;color:var(--muted);text-align:center}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  footer{max-width:1080px;margin:10px auto 40px;padding:0 20px;color:var(--muted);font-size:12px}
+  @media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>LINKEDIN SMART APPLY DASHBOARD — December 18, 2026</h1>
+    <p>Daily morning scan for Bhumi Bhatt · Backend / Full-Stack / SDE · Delhi NCR · Gurugram · Noida · Remote</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="banner red">
+    <h2>⚠ Scan degraded — no fresh jobs could be verified today</h2>
+    <p>Today's run could not discover any jobs confirmed as <strong>posted in the last 24 hours</strong>, because every reliable fresh-listing source was unavailable. <strong>No jobs were fabricated, and the application log was left untouched</strong> so tomorrow's de-duplication stays correct. Details and the two things you can do to fix it are below.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n">0</div><div class="l">Jobs Found</div></div>
+    <div class="card"><div class="n" style="color:var(--green)">0</div><div class="l">Qualified</div></div>
+    <div class="card"><div class="n" style="color:var(--red)">0</div><div class="l">Skipped</div></div>
+    <div class="card"><div class="n" style="color:var(--yellow)">0</div><div class="l">Fraud Detected</div></div>
+  </div>
+
+  <section>
+    <h3>What happened (diagnostics)</h3>
+    <ol>
+      <li><strong>Primary source — JSearch API (RapidAPI) is down for search.</strong> The <code>/search</code> endpoint returned <code>HTTP 404 — "Endpoint '/search' does not exist"</code> on every attempt. The API key itself is still valid: <code>/job-details</code> and <code>/estimated-salary</code> both returned <code>HTTP 200 OK</code>. This points to the <strong>JSearch subscription/plan for this key having lapsed or lost access to the search endpoint</strong> — not a key or network problem. JSearch was the source that produced the last good run (2026-08-05).</li>
+      <li><strong>Fallback — LinkedIn "last 24h" jobs feed was blocked.</strong> The automated LinkedIn guest-jobs request (the one that filters to jobs posted in the last 24 hours) was stopped by Claude Code's <strong>auto-mode permission guard</strong> ("Unauthorized Access"). It needs your approval to run in an unattended routine.</li>
+      <li><strong>Last-resort — plain web search returned only stale / aggregator pages.</strong> General web search surfaced mostly job-board index pages and individual postings that are weeks-to-months old and could not be verified as recent. Example checked today: an "SDE 1 Backend" result (One Impression, Gurugram) was in fact <strong>removed on Nov 26, 2025</strong> — over a year old. Presenting results like these as "apply now" would waste your time on dead links, so they were excluded.</li>
+    </ol>
+    <p class="note">This is the same "stale/expired links" problem that caused the routine to switch from web search to the JSearch API back in August — so with JSearch search offline, there is no dependable fresh-jobs source left to fall back on today.</p>
+  </section>
+
+  <section>
+    <h3>✅ Action needed — pick one to restore daily scans</h3>
+    <ol>
+      <li><strong>Renew the JSearch subscription (recommended — fastest fix).</strong> In your RapidAPI dashboard, open <em>JSearch</em> and confirm the plan is active and includes the <code>/search</code> endpoint. The key already works for other JSearch endpoints, so re-subscribing/upgrading the plan should bring search back immediately, and the proven pipeline resumes with no other changes.</li>
+      <li><strong>Or approve the LinkedIn fallback for the routine.</strong> If you'd rather use LinkedIn's own "posted in the last 24h" feed as the source, approve/allow that fetch step so the routine can run it unattended. Reply here and I can wire it in as the primary discovery method.</li>
+    </ol>
+    <p class="note">Until one of these is in place, each morning run will produce a status report like this one rather than a job list — by design, to avoid handing you fabricated or dead listings.</p>
+  </section>
+
+  <section>
+    <h3>Market salary reference (entry level, &lt;1 yr) — live data captured today</h3>
+    <p class="note">Pulled from the one JSearch endpoint still working (<code>/estimated-salary</code>, sourced from Glassdoor). Useful context for negotiating against your 5.5–12 LPA target even on a no-jobs day.</p>
+    <table>
+      <thead><tr><th>Role</th><th>Location</th><th>Low</th><th>Median</th><th>High</th></tr></thead>
+      <tbody>
+        <tr><td>Backend Developer</td><td>New Delhi</td><td>₹2.3 LPA</td><td>₹5.0 LPA</td><td>₹7.3 LPA</td></tr>
+        <tr><td>Java Developer</td><td>Gurgaon</td><td>₹6.9 LPA</td><td>₹11.3 LPA</td><td>₹23.5 LPA</td></tr>
+        <tr><td>Full Stack Developer</td><td>Noida</td><td>₹3.6 LPA</td><td>₹6.0 LPA</td><td>₹9.0 LPA</td></tr>
+        <tr><td>Software Engineer</td><td>New Delhi</td><td>₹4.1 LPA</td><td>₹7.3 LPA</td><td>₹12.5 LPA</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Glassdoor aggregates across titles, so the upper figures (esp. Java/Gurgaon) skew high; treat the median column as the realistic entry-level anchor.</p>
+  </section>
+
+  <section>
+    <h3>Run history</h3>
+    <div class="trend">
+      <div class="bar"><div class="fill" style="height:90px"></div><div class="cap">Aug 5<br>1 qualified</div></div>
+      <div class="bar"><div class="fill zero"></div><div class="cap">Dec 18<br>0 — blocked</div></div>
+    </div>
+    <p class="note">Only two recorded runs exist. The Aug 5 run (JSearch live) qualified 1 job (TravClan SDE-1) out of 17 found. Today's run was blocked at discovery. The gap reflects the routine not having run successfully in between.</p>
+  </section>
+
+  <section>
+    <h3>Status</h3>
+    <p>
+      <span class="pill bad">Discovery: unavailable</span>
+      <span class="pill bad">JSearch /search: 404</span>
+      <span class="pill ok">JSearch key: valid</span>
+      <span class="pill bad">LinkedIn fallback: blocked by auto-mode</span>
+      <span class="pill ok">Application log: intact</span>
+    </p>
+    <p class="note">applications_log.json was deliberately <strong>not modified</strong> — no new entries were added, so no fabricated or stale jobs can pollute tomorrow's de-duplication.</p>
+  </section>
+
+</main>
+
+<footer>
+  Generated automatically by the LinkedIn Morning Scan routine · 2026-12-18 · Notifications via the routine push/email channel (ntfy disabled per your instruction).
+</footer>
+</body>
+</html>
