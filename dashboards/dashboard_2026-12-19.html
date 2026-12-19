@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Smart Apply — 2026-12-19</title>
+<style>
+:root{--green:#22c55e;--yellow:#eab308;--red:#ef4444;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:28px 20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+h1{margin:0 0 4px;font-size:1.5rem;letter-spacing:.3px}
+.sub{color:#94a3b8;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}
+.card .n{font-size:1.9rem;font-weight:700}
+.card .l{font-size:.78rem;color:#cbd5e1;text-transform:uppercase;letter-spacing:.5px}
+.card.g .n{color:var(--green)} .card.y .n{color:var(--yellow)} .card.r .n{color:var(--red)}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.section h2{margin:0 0 14px;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%}.dot.g{background:var(--green)}.dot.y{background:var(--yellow)}.dot.r{background:var(--red)}
+.openall{display:block;width:100%;padding:18px;font-size:1.15rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#16a34a,#22c55e);border:none;border-radius:14px;cursor:pointer;box-shadow:0 4px 14px rgba(34,197,94,.4);transition:transform .1s}
+.openall:hover{transform:translateY(-1px)} .openall:active{transform:translateY(0)}
+.hint{text-align:center;color:var(--mut);font-size:.8rem;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);background:#f8fafc}
+.num{color:var(--mut);font-weight:600} .co{font-weight:600}
+.score{display:inline-block;min-width:34px;text-align:center;padding:3px 7px;border-radius:7px;font-weight:700;color:#fff}
+.s-green{background:var(--green)}.s-yellow{background:var(--yellow)}
+.trust{display:inline-block;min-width:30px;text-align:center;padding:3px 6px;border-radius:7px;background:#e0f2fe;color:#0369a1;font-weight:600;font-size:.82rem}
+.pill{background:#ede9fe;color:#6d28d9;padding:2px 8px;border-radius:20px;font-size:.76rem;font-weight:600}
+.reason{color:#475569;font-size:.84rem;max-width:520px}
+.act{white-space:nowrap}
+.btn{display:inline-block;border:none;border-radius:8px;padding:7px 11px;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;margin:2px 3px 2px 0}
+.btn.open{background:#2563eb;color:#fff} .btn.open:hover{background:#1d4ed8}
+.btn.open.sm{padding:5px 10px;font-size:.76rem}
+.btn.copy{background:#f1f5f9;color:#0f172a;border:1px solid var(--line)} .btn.copy:hover{background:#e2e8f0}
+.clrow td{padding:0;border:none} .clbox{max-height:0;overflow:hidden;transition:max-height .25s ease;background:#f8fafc}
+.clbox.show{max-height:600px;padding:14px;border-bottom:1px solid var(--line)}
+.cltext{white-space:pre-wrap;font-size:.84rem;color:#334155}
+.rec{border-left:4px solid var(--green);background:#f0fdf4;padding:12px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.rec-h{font-size:.98rem} .rank{background:var(--green);color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:.85rem}
+.rec-meta{color:var(--mut);font-size:.8rem;font-weight:500;display:block;margin-top:3px}
+.rec p{margin:8px 0 0;font-size:.88rem;color:#334155}
+.trend{display:flex;gap:14px;align-items:flex-end;height:210px;padding:10px 4px;overflow-x:auto}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px}
+.bar{width:46px;background:linear-gradient(180deg,#60a5fa,#2563eb);border-radius:8px 8px 0 0;display:flex;align-items:flex-start;justify-content:center;position:relative}
+.bar.today{background:linear-gradient(180deg,#4ade80,#16a34a)}
+.barval{color:#fff;font-weight:700;font-size:.82rem;margin-top:5px} .barlbl{font-size:.76rem;color:var(--mut)}
+.clcard{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.clcard-h{background:#f8fafc;padding:10px 12px;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.clcard pre{margin:0;padding:14px;white-space:pre-wrap;font-family:system-ui,sans-serif;font-size:.85rem;color:#334155}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#854d0e;border-radius:10px;padding:12px 14px;font-size:.84rem;margin:14px 0}
+@media(max-width:640px){table{font-size:.8rem} th,td{padding:7px 6px} .reason{max-width:none}}
+</style></head>
+<body data-qualified="5">
+<header><div class="wrap">
+<h1>LINKEDIN SMART APPLY DASHBOARD — 2026-12-19</h1>
+<div class="sub">Bhumi Bhatt · Backend / Full-Stack Engineer · Delhi NCR · Immediate joiner · Target 5.5–12 LPA</div>
+<div class="cards">
+<div class="card"><div class="n">143</div><div class="l">Fresh Jobs Found (&lt;24h)</div></div>
+<div class="card g"><div class="n">5</div><div class="l">Qualified</div></div>
+<div class="card y"><div class="n">3</div><div class="l">Review</div></div>
+<div class="card r"><div class="n">14</div><div class="l">Skipped</div></div>
+<div class="card"><div class="n">0</div><div class="l">Fraud Detected</div></div>
+<div class="card"><div class="n">87.0</div><div class="l">Avg Match (Qualified)</div></div>
+<div class="card"><div class="n">~9.5</div><div class="l">Avg Salary Est. (LPA)</div></div>
+</div></div></header>
+<main>
+<div class="section">
+<button class="openall" onclick="openAll()">OPEN ALL 5 QUALIFIED JOBS</button>
+<div class="hint">Opens each qualified LinkedIn posting in a new tab. If your browser blocks pop-ups, allow them for this page, or use the individual "Open Job" buttons below.</div>
+</div>
+
+<div class="note"><b>How today's list was built:</b> 143 unique LinkedIn postings from the last 24 hours (posted 18–19 Dec 2026) were pulled via LinkedIn's public jobs API, filtered to Delhi NCR / Noida / Gurugram / Remote and entry–associate seniority, then each strong candidate's full job description was fetched and scored against Bhumi's resume. 22 roles are documented below; the rest were senior, outside her target cities, or off-stack. Salary figures are estimates unless the posting stated a range.</div>
+
+<div class="section">
+<h2><span class="dot g"></span>Qualified — Ready to Apply</h2>
+<table><thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Salary Est.</th><th>Resume</th><th>Apply</th><th>Actions</th></tr></thead>
+<tbody><tr>
+<td class="num">1</td><td><span class="score s-green">91</span></td><td><span class="trust">97</span></td>
+<td class="co">Cognizant</td><td>Full Stack Developer (Mid) – Java &amp; React.js – Cards &amp; Payments</td><td>Noida, UP</td><td>7–11 LPA (est)</td>
+<td><span class="pill">fullstack</span></td><td>Apply on LinkedIn</td>
+<td class="act"><a class="btn open" href="https://in.linkedin.com/jobs/view/full-stack-developer-mid-java-react-js-cards-payments-at-cognizant-4502990895" target="_blank" rel="noopener">Open Job</a>
+<button class="btn copy" onclick="copyCL('cl1',this)">Copy Cover Letter</button></td></tr>
+<tr class="clrow"><td colspan="10"><div class="clbox" id="clbox1"><div id="cl1" class="cltext">Dear Hiring Manager,
+
+I am writing to apply for the Full Stack Developer (Java &amp; React.js – Cards &amp; Payments) role at Cognizant in Noida, where my payments background maps directly onto your mandate.
+
+At Paytm I built and optimised microservices managing the QR-code lifecycle that powered real-time merchant transaction notifications, and I architected a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant and Vault services using Java, Spring Boot and Java 8. That work pairs well with your stack of Java Spring Boot, microservices, React.js and PL/SQL, and with the root-cause analysis and performance tuning this role calls for — I previously raised backend service reliability by 67% through a cleaner microservice architecture.
+
+On the front end I work with React.js and JavaScript (ES6+) to integrate user-facing components with secure server-side logic.
+
+As an immediate joiner with a 0-day notice period, I can contribute to your cards and payments applications from day one and ramp quickly on your codebase.
+
+Best regards,
+Bhumi Bhatt</div></div></td></tr><tr>
+<td class="num">2</td><td><span class="score s-green">89</span></td><td><span class="trust">98</span></td>
+<td class="co">Optum India</td><td>Full Stack Engineer – Java and React</td><td>Noida, UP</td><td>8–14 LPA (est)</td>
+<td><span class="pill">fullstack</span></td><td>Apply on LinkedIn</td>
+<td class="act"><a class="btn open" href="https://in.linkedin.com/jobs/view/full-stack-engineer-java-and-react-at-optum-india-4504175967" target="_blank" rel="noopener">Open Job</a>
+<button class="btn copy" onclick="copyCL('cl2',this)">Copy Cover Letter</button></td></tr>
+<tr class="clrow"><td colspan="10"><div class="clbox" id="clbox2"><div id="cl2" class="cltext">Dear Hiring Manager,
+
+I am excited to apply for the Full Stack Engineer (Java and React) position at Optum India in Noida, and to help build healthcare applications that improve real outcomes.
+
+My day-to-day work is a close fit for your stack. I develop RESTful web services and microservices with Spring Boot, applying REST and JSON integration patterns, and I build client components in React.js with JavaScript (ES6+). In my distributed payment gateway project I designed 30 REST APIs across four Spring Boot microservices with an emphasis on scalability and fault tolerance, and at Primathon I ship production microservices and automated backend workflows that cut manual effort by 70%.
+
+I also bring hands-on cloud and testing experience — AWS (S3, Lambda, Timestream) pipelines plus JUnit and Mockito for unit and integration tests — which aligns with your Agile, two-week release cadence and quality focus.
+
+Available to join immediately with a 0-day notice period, I am eager to contribute to your single-page apps and microservices and to grow with your engineering team.
+
+Best regards,
+Bhumi Bhatt</div></div></td></tr><tr>
+<td class="num">3</td><td><span class="score s-green">86</span></td><td><span class="trust">80</span></td>
+<td class="co">BillCut</td><td>Full Stack Developer</td><td>Nehru Place, New Delhi</td><td>6–9 LPA (est)</td>
+<td><span class="pill">backend</span></td><td>Apply on LinkedIn</td>
+<td class="act"><a class="btn open" href="https://in.linkedin.com/jobs/view/full-stack-developer-at-billcut-4502508115" target="_blank" rel="noopener">Open Job</a>
+<button class="btn copy" onclick="copyCL('cl3',this)">Copy Cover Letter</button></td></tr>
+<tr class="clrow"><td colspan="10"><div class="clbox" id="clbox3"><div id="cl3" class="cltext">Dear Hiring Manager,
+
+I would like to apply for the Full Stack Developer role at BillCut in Nehru Place, New Delhi — a fintech mission I find genuinely compelling.
+
+Your role centres on Node.js backend services and AWS serverless, which is exactly where I work. At Primathon I integrate AWS S3 and Lambda into backend pipelines for real-time data ingestion and scalable event handling, and I build REST APIs and backend automation with Node.js and Express.js. I am comfortable with NoSQL data modelling from my MongoDB work, which transfers directly to designing DynamoDB tables, queries and indexes, and I use Git daily for version control and code reviews.
+
+Having also built QR-code payment microservices at Paytm and a distributed payment gateway, I understand the performance, scalability and security demands of financial applications that your product depends on.
+
+I am an immediate joiner with a 0-day notice period and a quick learner, ready to design and ship serverless, cloud-native features for BillCut right away.
+
+Best regards,
+Bhumi Bhatt</div></div></td></tr><tr>
+<td class="num">4</td><td><span class="score s-green">85</span></td><td><span class="trust">95</span></td>
+<td class="co">Flight Centre Travel Group (FCM)</td><td>Junior Software Engineer – Fullstack</td><td>Noida, UP</td><td>6–10 LPA (est)</td>
+<td><span class="pill">fullstack</span></td><td>Apply on LinkedIn</td>
+<td class="act"><a class="btn open" href="https://in.linkedin.com/jobs/view/junior-software-engineer-fullstack-at-flight-centre-travel-group-4504134669" target="_blank" rel="noopener">Open Job</a>
+<button class="btn copy" onclick="copyCL('cl4',this)">Copy Cover Letter</button></td></tr>
+<tr class="clrow"><td colspan="10"><div class="clbox" id="clbox4"><div id="cl4" class="cltext">Dear Hiring Manager,
+
+I am applying for the Junior Software Engineer – Fullstack position at FCM (Flight Centre Travel Group) in Noida, and I am keen to build travel-tech products used across your 97-country network.
+
+This role&#x27;s core — Node.js on the backend, React.js on the front end, and REST API integration — matches how I work today. I develop backend services and REST APIs with Node.js and Express.js, build interfaces with React.js and JavaScript (ES6+), and write clean, reviewable code; at CodeAlpha I optimised 30+ REST API endpoints and automated build pipelines. My SABRE Travel migration project, which re-implemented core backend modules for a travel solution, gives me useful context for your domain.
+
+I take testing and troubleshooting seriously, using JUnit, Mockito and Postman to keep services reliable.
+
+As an immediate joiner with a 0-day notice period, I would bring energy and ownership to your full-stack team and ramp up quickly on your proprietary client solutions.
+
+Best regards,
+Bhumi Bhatt</div></div></td></tr><tr>
+<td class="num">5</td><td><span class="score s-green">84</span></td><td><span class="trust">70</span></td>
+<td class="co">Flexiple (for a fintech product)</td><td>Software Engineer (Full Stack)</td><td>Noida, UP</td><td>9–15 LPA (est)</td>
+<td><span class="pill">fullstack</span></td><td>Apply on LinkedIn</td>
+<td class="act"><a class="btn open" href="https://in.linkedin.com/jobs/view/software-engineer-full-stack-at-flexiple-4504129601" target="_blank" rel="noopener">Open Job</a>
+<button class="btn copy" onclick="copyCL('cl5',this)">Copy Cover Letter</button></td></tr>
+<tr class="clrow"><td colspan="10"><div class="clbox" id="clbox5"><div id="cl5" class="cltext">Dear Hiring Manager,
+
+I am writing to apply for the Software Engineer (Full Stack) role you are hiring for through Flexiple, building end-to-end features for a fintech product in Noida.
+
+I thrive on owning features from spec to production. At Primathon I engineer custom admin APIs and backend syncing automation across seven merchant systems, taking changes through implementation, testing and deployment — the kind of full ownership your &quot;spec to production&quot; expectation describes. My stack lines up well with your requirement of one modern frontend plus one backend: React.js on the front end, and Java with Spring Boot and Node.js with Express.js on the backend, backed by MySQL and MongoDB for data modelling and API design.
+
+My fintech experience is directly relevant: QR-code payment microservices at Paytm and a self-architected distributed payment gateway of 30 REST APIs. I am comfortable in a small, fast-moving team wearing multiple hats.
+
+With a 0-day notice period I can start immediately and ship real features for your product quickly.
+
+Best regards,
+Bhumi Bhatt</div></div></td></tr></tbody></table></div>
+
+<div class="section">
+<h2><span class="dot y"></span>Review — Promising but Verify First</h2>
+<table><thead><tr><th>#</th><th>Score</th><th>Trust</th><th>Company</th><th>Role</th><th>Location</th><th>Reason to Review</th><th></th></tr></thead>
+<tbody><tr><td class="num">1</td><td><span class="score s-yellow">81</span></td><td><span class="trust">45</span></td>
+<td class="co">Dimiverse</td><td>Full Stack Engineer</td><td>Delhi</td><td class="reason">Modern, well-matched stack (Node.js/NestJS, React/Next.js, PostgreSQL, Redis, AWS) — but no independent web presence found (no website, reviews or employee data corroborated), and it asks 3+ yrs vs her 1.5. Verify the company before applying.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/full-stack-engineer-at-dimiverse-4502946060" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">2</td><td><span class="score s-yellow">72</span></td><td><span class="trust">60</span></td>
+<td class="co">Mobfountain Media</td><td>Back End Developer (Node.js)</td><td>Noida (Sec-62)</td><td class="reason">Node.js backend, CTC 6–8 LPA stated (in range). But requires 3–4 yrs (she has 1.5) and is an iGaming/online-casino games company — fine if that sector is acceptable to her; otherwise skip.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/back-end-developer-node-js-at-mobfountain-media-4503960040" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">3</td><td><span class="score s-yellow">66</span></td><td><span class="trust">90</span></td>
+<td class="co">NIIT</td><td>Associate Software Engineer</td><td>Gurugram</td><td class="reason">0–1 yr (freshers eligible) is a perfect experience fit and NIIT is a trusted listed company — but it&#x27;s a 1-year contract with rotational/night shifts and likely pays below her 5.5 LPA floor. Salary risk; consider only if open to a contract.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/associate-software-engineer-at-niit-4503997746" target="_blank" rel="noopener">Open</a></td></tr></tbody></table></div>
+
+<div class="section">
+<h2><span class="dot r"></span>Skipped — With Reasons</h2>
+<table><thead><tr><th>#</th><th>Company</th><th>Role</th><th>Location</th><th>Skip Reason</th><th></th></tr></thead>
+<tbody><tr><td class="num">1</td><td class="co">Accenture in India</td><td>Custom Software Engineer</td><td>Gurugram</td><td class="reason">Experience: requires minimum 5+ yrs. (Skills are a bullseye — Spring Boot, AWS, API Management, React.js — worth keeping Accenture in mind for later.)</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/custom-software-engineer-at-accenture-in-india-4503984069" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">2</td><td class="co">Cognizant</td><td>ASP.Net Developer (Mid) – Cards &amp; Payments</td><td>Noida</td><td class="reason">Skill: ASP.NET / C# stack — not on Bhumi&#x27;s Java/JavaScript resume.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/asp-net-developer-mid-cards-payments-at-cognizant-4502965149" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">3</td><td class="co">Thales</td><td>Software Engineer</td><td>Noida</td><td class="reason">Experience: requires 3–6 yrs (aerospace/defense). Beyond 1.5 yrs.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/software-engineer-at-thales-4488123096" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">4</td><td class="co">Scoutit</td><td>Java Application Support Analyst</td><td>Delhi</td><td class="reason">Role type: application *support* analyst, not core development — off her build-focused track.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/java-application-support-analyst-at-scoutit-4503973085" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">5</td><td class="co">Tata Consultancy Services</td><td>Automation Anywhere Developer</td><td>Delhi</td><td class="reason">Skill + experience: RPA (Automation Anywhere), 7+ yrs. Off-stack and too senior.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/tcs-delhi-is-hiring-for-automation-anywhere-developer-at-tata-consultancy-services-4502936062" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">6</td><td class="co">Archer</td><td>AI Native Software Engineer (Vertex AI, 2–4 yrs)</td><td>Gurugram</td><td class="reason">Skill: GCP Vertex AI model development — ML-platform focus off her Java/Node backend stack.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/ai-native-software-engineer-google-cloud-vertex-ai-model-development-2-4-yrs-at-archer-4502087316" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">7</td><td class="co">30 Sundays</td><td>Software Engineer – Applied AI</td><td>Gurugram</td><td class="reason">Experience + focus: Mid-Senior, applied-AI/LLM product work. Above level and off core stack.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/software-engineer-applied-ai-at-30-sundays-4503976794" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">8</td><td class="co">VLink Inc</td><td>Python Developer</td><td>Gurugram</td><td class="reason">Skill: Python-centric role — not Bhumi&#x27;s core (Java/JS). Low overlap.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/python-developer-at-vlink-inc-4503939643" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">9</td><td class="co">Debound</td><td>Full Stack AI Developer (2-month contract)</td><td>Delhi</td><td class="reason">2-month contract + requires hands-on LangGraph/RAG/LLM agent experience not on her resume.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/full-stack-ai-developer-full-time-role-for-2-months-at-debound-4503955629" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">10</td><td class="co">Talent to Job</td><td>MERN Stack Developer (Remote)</td><td>Remote</td><td class="reason">Salary + trust: &#x27;performance-based, up to ₹30,000&#x27; (~3.6 LPA max, below her floor) posted by a generic recruiter. Low trust, sub-target pay.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/mern-stack-developer-at-talent-to-job-4504150548" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">11</td><td class="co">UNVII Ltd</td><td>PHP Laravel Backend Developer</td><td>Noida</td><td class="reason">Skill: PHP/Laravel, 3–5 yrs — off-stack and above level.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/php-laravel-backend-developer-at-unvii-ltd-4502915921" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">12</td><td class="co">SabPaisa</td><td>Android Developer</td><td>Delhi</td><td class="reason">Skill: native Android/mobile — not backend/full-stack web.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/android-developer-at-sabpaisa-4504159450" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">13</td><td class="co">Crystal Hues Limited</td><td>.Net Developer</td><td>Noida</td><td class="reason">Skill: .NET, 3–7 yrs — off-stack and above level.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/net-developer-at-crystal-hues-limited-4502570365" target="_blank" rel="noopener">Open</a></td></tr><tr><td class="num">14</td><td class="co">Philodesign Technologies</td><td>Full Stack Developer (.NET Core + React/Angular)</td><td>Delhi</td><td class="reason">Skill + level: .NET Core backend, tagged Director, 4–6 yrs. Off-stack and too senior.</td>
+<td><a class="btn open sm" href="https://in.linkedin.com/jobs/view/full-stack-developer-net-core-%2B-react-angular-at-philodesign-technologies-inc-4502088571" target="_blank" rel="noopener">Open</a></td></tr></tbody></table></div>
+
+<div class="section">
+<h2>⭐ Top 5 Recommendations</h2>
+<div class="rec"><div class="rec-h"><span class="rank">#1</span> <b>Full Stack Developer (Mid) – Java &amp; React.js – Cards &amp; Payments</b> — Cognizant <span class="rec-meta">Match 91 · Trust 97 · 7–11 LPA (est) · Noida, UP</span></div><p>The single best fit today. Java 8, Spring Boot, microservices, PL/SQL and React.js on a cards-and-payments product — the exact overlap of Bhumi&#x27;s Paytm QR-payments work and her self-built distributed payment gateway. &#x27;Mid / 2+ yrs&#x27; is a mild stretch over 1.5 yrs, but her payments domain depth more than closes it. Cognizant is a NASDAQ-100 IT major (trust 97).</p></div><div class="rec"><div class="rec-h"><span class="rank">#2</span> <b>Full Stack Engineer – Java and React</b> — Optum India <span class="rec-meta">Match 89 · Trust 98 · 8–14 LPA (est) · Noida, UP</span></div><p>Spring Boot + React/Angular microservices and RESTful services on a 2-week Agile cadence — a textbook match for Bhumi&#x27;s microservices and REST experience, with JUnit/Mockito testing she already uses. Optum (UnitedHealth Group, Fortune 5) is about as safe and well-paid as entry/mid roles get in Noida (trust 98).</p></div><div class="rec"><div class="rec-h"><span class="rank">#3</span> <b>Full Stack Developer</b> — BillCut <span class="rec-meta">Match 86 · Trust 80 · 6–9 LPA (est) · Nehru Place, New Delhi</span></div><p>Node.js backend + AWS serverless (Lambda, S3, DynamoDB) — directly mirrors Bhumi&#x27;s Primathon AWS/Lambda pipelines and Node/Express APIs; MongoDB experience transfers to DynamoDB modelling. A genuine Delhi fintech (Billplan Fintech, 2022, ex-Paytm COO as co-promoter, ~$1M raised) with a real product and press coverage (trust 80). Delhi location suits her.</p></div><div class="rec"><div class="rec-h"><span class="rank">#4</span> <b>Junior Software Engineer – Fullstack</b> — Flight Centre Travel Group (FCM) <span class="rec-meta">Match 85 · Trust 95 · 6–10 LPA (est) · Noida, UP</span></div><p>An explicitly *Junior* full-stack role on Node.js + React.js + REST APIs — the seniority label fits her 1.5 yrs well, and the stack is her Node/Express/React core. Her SABRE travel-migration project gives domain context. ASX-listed global travel group, Great Place to Work certified (trust 95).</p></div><div class="rec"><div class="rec-h"><span class="rank">#5</span> <b>Software Engineer (Full Stack)</b> — Flexiple (for a fintech product) <span class="rec-meta">Match 84 · Trust 70 · 9–15 LPA (est) · Noida, UP</span></div><p>End-to-end ownership at a funded fintech product, needing one modern frontend (React) + one backend (Node/Java) — both squarely Bhumi&#x27;s. Her &#x27;spec-to-production&#x27; work across 7 merchant systems at Primathon is exactly the ownership they want. Hired via Flexiple, a reputable dev-talent marketplace (trust 70); the end client is undisclosed, so confirm who it is before interviewing.</p></div></div>
+
+<div class="section">
+<h2>📈 Weekly Trend — Qualified per Run</h2>
+<div class="trend"><div class="bar-wrap"><div class="bar" style="height:58px"><span class="barval">1</span></div><div class="barlbl">08-05</div></div><div class="bar-wrap"><div class="bar today" style="height:178px"><span class="barval">5</span></div><div class="barlbl">12-19</div></div></div>
+<div class="hint" style="text-align:left">Qualified counts from dashboards saved in this folder. (Prior run: 5 Aug 2026.)</div></div>
+
+<div class="section">
+<h2>✉️ Cover Letters</h2>
+<div class="hint" style="text-align:left;margin-bottom:6px">One tailored letter per qualified role. Click COPY, then paste into the application.</div>
+<div class="clcard"><div class="clcard-h"><b>Cognizant</b> — Full Stack Developer (Mid) – Java &amp; React.js – Cards &amp; Payments<button class="btn copy" onclick="copyCL('clb1',this)">COPY</button></div><pre id="clb1">Dear Hiring Manager,
+
+I am writing to apply for the Full Stack Developer (Java &amp; React.js – Cards &amp; Payments) role at Cognizant in Noida, where my payments background maps directly onto your mandate.
+
+At Paytm I built and optimised microservices managing the QR-code lifecycle that powered real-time merchant transaction notifications, and I architected a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant and Vault services using Java, Spring Boot and Java 8. That work pairs well with your stack of Java Spring Boot, microservices, React.js and PL/SQL, and with the root-cause analysis and performance tuning this role calls for — I previously raised backend service reliability by 67% through a cleaner microservice architecture.
+
+On the front end I work with React.js and JavaScript (ES6+) to integrate user-facing components with secure server-side logic.
+
+As an immediate joiner with a 0-day notice period, I can contribute to your cards and payments applications from day one and ramp quickly on your codebase.
+
+Best regards,
+Bhumi Bhatt</pre></div><div class="clcard"><div class="clcard-h"><b>Optum India</b> — Full Stack Engineer – Java and React<button class="btn copy" onclick="copyCL('clb2',this)">COPY</button></div><pre id="clb2">Dear Hiring Manager,
+
+I am excited to apply for the Full Stack Engineer (Java and React) position at Optum India in Noida, and to help build healthcare applications that improve real outcomes.
+
+My day-to-day work is a close fit for your stack. I develop RESTful web services and microservices with Spring Boot, applying REST and JSON integration patterns, and I build client components in React.js with JavaScript (ES6+). In my distributed payment gateway project I designed 30 REST APIs across four Spring Boot microservices with an emphasis on scalability and fault tolerance, and at Primathon I ship production microservices and automated backend workflows that cut manual effort by 70%.
+
+I also bring hands-on cloud and testing experience — AWS (S3, Lambda, Timestream) pipelines plus JUnit and Mockito for unit and integration tests — which aligns with your Agile, two-week release cadence and quality focus.
+
+Available to join immediately with a 0-day notice period, I am eager to contribute to your single-page apps and microservices and to grow with your engineering team.
+
+Best regards,
+Bhumi Bhatt</pre></div><div class="clcard"><div class="clcard-h"><b>BillCut</b> — Full Stack Developer<button class="btn copy" onclick="copyCL('clb3',this)">COPY</button></div><pre id="clb3">Dear Hiring Manager,
+
+I would like to apply for the Full Stack Developer role at BillCut in Nehru Place, New Delhi — a fintech mission I find genuinely compelling.
+
+Your role centres on Node.js backend services and AWS serverless, which is exactly where I work. At Primathon I integrate AWS S3 and Lambda into backend pipelines for real-time data ingestion and scalable event handling, and I build REST APIs and backend automation with Node.js and Express.js. I am comfortable with NoSQL data modelling from my MongoDB work, which transfers directly to designing DynamoDB tables, queries and indexes, and I use Git daily for version control and code reviews.
+
+Having also built QR-code payment microservices at Paytm and a distributed payment gateway, I understand the performance, scalability and security demands of financial applications that your product depends on.
+
+I am an immediate joiner with a 0-day notice period and a quick learner, ready to design and ship serverless, cloud-native features for BillCut right away.
+
+Best regards,
+Bhumi Bhatt</pre></div><div class="clcard"><div class="clcard-h"><b>Flight Centre Travel Group (FCM)</b> — Junior Software Engineer – Fullstack<button class="btn copy" onclick="copyCL('clb4',this)">COPY</button></div><pre id="clb4">Dear Hiring Manager,
+
+I am applying for the Junior Software Engineer – Fullstack position at FCM (Flight Centre Travel Group) in Noida, and I am keen to build travel-tech products used across your 97-country network.
+
+This role&#x27;s core — Node.js on the backend, React.js on the front end, and REST API integration — matches how I work today. I develop backend services and REST APIs with Node.js and Express.js, build interfaces with React.js and JavaScript (ES6+), and write clean, reviewable code; at CodeAlpha I optimised 30+ REST API endpoints and automated build pipelines. My SABRE Travel migration project, which re-implemented core backend modules for a travel solution, gives me useful context for your domain.
+
+I take testing and troubleshooting seriously, using JUnit, Mockito and Postman to keep services reliable.
+
+As an immediate joiner with a 0-day notice period, I would bring energy and ownership to your full-stack team and ramp up quickly on your proprietary client solutions.
+
+Best regards,
+Bhumi Bhatt</pre></div><div class="clcard"><div class="clcard-h"><b>Flexiple (for a fintech product)</b> — Software Engineer (Full Stack)<button class="btn copy" onclick="copyCL('clb5',this)">COPY</button></div><pre id="clb5">Dear Hiring Manager,
+
+I am writing to apply for the Software Engineer (Full Stack) role you are hiring for through Flexiple, building end-to-end features for a fintech product in Noida.
+
+I thrive on owning features from spec to production. At Primathon I engineer custom admin APIs and backend syncing automation across seven merchant systems, taking changes through implementation, testing and deployment — the kind of full ownership your &quot;spec to production&quot; expectation describes. My stack lines up well with your requirement of one modern frontend plus one backend: React.js on the front end, and Java with Spring Boot and Node.js with Express.js on the backend, backed by MySQL and MongoDB for data modelling and API design.
+
+My fintech experience is directly relevant: QR-code payment microservices at Paytm and a self-architected distributed payment gateway of 30 REST APIs. I am comfortable in a small, fast-moving team wearing multiple hats.
+
+With a 0-day notice period I can start immediately and ship real features for your product quickly.
+
+Best regards,
+Bhumi Bhatt</pre></div></div>
+
+</main>
+<script>
+var urls=["https://in.linkedin.com/jobs/view/full-stack-developer-mid-java-react-js-cards-payments-at-cognizant-4502990895","https://in.linkedin.com/jobs/view/full-stack-engineer-java-and-react-at-optum-india-4504175967","https://in.linkedin.com/jobs/view/full-stack-developer-at-billcut-4502508115","https://in.linkedin.com/jobs/view/junior-software-engineer-fullstack-at-flight-centre-travel-group-4504134669","https://in.linkedin.com/jobs/view/software-engineer-full-stack-at-flexiple-4504129601"];
+function openAll(){ urls.forEach(function(u){ window.open(u,'_blank','noopener'); }); }
+function copyCL(id,btn){
+  var el=document.getElementById(id); var txt=el.innerText;
+  var box=el.closest('.clbox'); if(box){ box.classList.toggle('show'); }
+  navigator.clipboard.writeText(txt).then(function(){
+    var o=btn.innerText; btn.innerText='Copied ✓'; setTimeout(function(){btn.innerText=o;},1600);
+  }).catch(function(){
+    var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');}catch(e){} document.body.removeChild(t);
+    var o=btn.innerText; btn.innerText='Copied ✓'; setTimeout(function(){btn.innerText=o;},1600);
+  });
+}
+</script>
+</body></html>

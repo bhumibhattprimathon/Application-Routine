@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I am writing to apply for the Full Stack Developer (Java & React.js – Cards & Payments) role at Cognizant in Noida, where my payments background maps directly onto your mandate.
+
+At Paytm I built and optimised microservices managing the QR-code lifecycle that powered real-time merchant transaction notifications, and I architected a distributed payment gateway of 30 REST APIs across Order, Payment, Merchant and Vault services using Java, Spring Boot and Java 8. That work pairs well with your stack of Java Spring Boot, microservices, React.js and PL/SQL, and with the root-cause analysis and performance tuning this role calls for — I previously raised backend service reliability by 67% through a cleaner microservice architecture.
+
+On the front end I work with React.js and JavaScript (ES6+) to integrate user-facing components with secure server-side logic.
+
+As an immediate joiner with a 0-day notice period, I can contribute to your cards and payments applications from day one and ramp quickly on your codebase.
+
+Best regards,
+Bhumi Bhatt

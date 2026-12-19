@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I am excited to apply for the Full Stack Engineer (Java and React) position at Optum India in Noida, and to help build healthcare applications that improve real outcomes.
+
+My day-to-day work is a close fit for your stack. I develop RESTful web services and microservices with Spring Boot, applying REST and JSON integration patterns, and I build client components in React.js with JavaScript (ES6+). In my distributed payment gateway project I designed 30 REST APIs across four Spring Boot microservices with an emphasis on scalability and fault tolerance, and at Primathon I ship production microservices and automated backend workflows that cut manual effort by 70%.
+
+I also bring hands-on cloud and testing experience — AWS (S3, Lambda, Timestream) pipelines plus JUnit and Mockito for unit and integration tests — which aligns with your Agile, two-week release cadence and quality focus.
+
+Available to join immediately with a 0-day notice period, I am eager to contribute to your single-page apps and microservices and to grow with your engineering team.
+
+Best regards,
+Bhumi Bhatt

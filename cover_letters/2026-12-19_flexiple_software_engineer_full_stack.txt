@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I am writing to apply for the Software Engineer (Full Stack) role you are hiring for through Flexiple, building end-to-end features for a fintech product in Noida.
+
+I thrive on owning features from spec to production. At Primathon I engineer custom admin APIs and backend syncing automation across seven merchant systems, taking changes through implementation, testing and deployment — the kind of full ownership your "spec to production" expectation describes. My stack lines up well with your requirement of one modern frontend plus one backend: React.js on the front end, and Java with Spring Boot and Node.js with Express.js on the backend, backed by MySQL and MongoDB for data modelling and API design.
+
+My fintech experience is directly relevant: QR-code payment microservices at Paytm and a self-architected distributed payment gateway of 30 REST APIs. I am comfortable in a small, fast-moving team wearing multiple hats.
+
+With a 0-day notice period I can start immediately and ship real features for your product quickly.
+
+Best regards,
+Bhumi Bhatt

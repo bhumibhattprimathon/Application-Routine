@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I would like to apply for the Full Stack Developer role at BillCut in Nehru Place, New Delhi — a fintech mission I find genuinely compelling.
+
+Your role centres on Node.js backend services and AWS serverless, which is exactly where I work. At Primathon I integrate AWS S3 and Lambda into backend pipelines for real-time data ingestion and scalable event handling, and I build REST APIs and backend automation with Node.js and Express.js. I am comfortable with NoSQL data modelling from my MongoDB work, which transfers directly to designing DynamoDB tables, queries and indexes, and I use Git daily for version control and code reviews.
+
+Having also built QR-code payment microservices at Paytm and a distributed payment gateway, I understand the performance, scalability and security demands of financial applications that your product depends on.
+
+I am an immediate joiner with a 0-day notice period and a quick learner, ready to design and ship serverless, cloud-native features for BillCut right away.
+
+Best regards,
+Bhumi Bhatt

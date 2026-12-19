@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+I am applying for the Junior Software Engineer – Fullstack position at FCM (Flight Centre Travel Group) in Noida, and I am keen to build travel-tech products used across your 97-country network.
+
+This role's core — Node.js on the backend, React.js on the front end, and REST API integration — matches how I work today. I develop backend services and REST APIs with Node.js and Express.js, build interfaces with React.js and JavaScript (ES6+), and write clean, reviewable code; at CodeAlpha I optimised 30+ REST API endpoints and automated build pipelines. My SABRE Travel migration project, which re-implemented core backend modules for a travel solution, gives me useful context for your domain.
+
+I take testing and troubleshooting seriously, using JUnit, Mockito and Postman to keep services reliable.
+
+As an immediate joiner with a 0-day notice period, I would bring energy and ownership to your full-stack team and ramp up quickly on your proprietary client solutions.
+
+Best regards,
+Bhumi Bhatt
